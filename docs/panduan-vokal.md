@@ -49,7 +49,7 @@ Di daerah nada setinggi ini, huruf **a** jauh lebih mudah dibelting daripada **i
 
 - m**a**-war, de-ng**a**r, na-m**a**-ku, h**a**-rus, ca-ha-y**a**-nya, A-i-sy**a**h, **a**-khir.
 - Kata yang berakhir “i” dan “u”, seperti “huni”, “pergi”, dan “bibirmu”, dibuat rendah atau pendek.
-- Ada dua pengecualian: “**ku**” di “namaku” dan “**mu**” di “lilinmu” jatuh di A4. Lepaskan lebih cepat, atau buka mulutnya sedikit ke arah “o”.
+- Pengecualiannya “na-ma-**ku**”, “li-lin-**mu**”, dan “a-**khir**”, yang jatuh di A4. Lepaskan lebih cepat, atau buka mulutnya sedikit: “u” ke arah “o”, “i” ke arah “e”.
 
 Ini juga menjaga lirik tetap jelas saat vokalnya paling keras.
 
