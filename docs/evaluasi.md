@@ -40,7 +40,7 @@ Yang paling rawan adalah Final. Band yang belum hafal akan otomatis memainkannya
 
 Tidak ada yang diubah. Urutannya dari yang paling penting.
 
-1. **“Mungkin akulah monsternya. / Mungkin kaulah cahayanya.”** Pasangan terlemah di lagu ini. Monster dan cahaya adalah perbandingan yang sudah sering dipakai, sementara gambar lain di lagu ini khas: nama di sela gigi, pahat di batu, lilin yang ditiup. Masalahnya, baris ini ada di nada tertinggi. Aransemen sudah membantu dengan akor gelap lalu terang, tetapi kalau hanya satu tempat yang boleh direvisi, tempatnya di sini.
+1. **“Mungkin akulah monsternya. / Mungkin kaulah cahayanya.”** Pasangan terlemah di lagu ini. Monster dan cahaya adalah perbandingan yang sudah sering dipakai, sementara gambar lain di lagu ini khas: nama di sela gigi, pahat di batu, lilin yang ditiup. Masalahnya, baris ini ada di puncak nada Bridge, jadi paling terdengar. Aransemen sudah membantu dengan akor gelap lalu terang, tetapi kalau hanya satu tempat yang boleh direvisi, tempatnya di sini.
 2. **Judul ada di baris keempat Chorus.** Judul biasanya ditaruh di awal atau akhir chorus supaya gampang diingat. Tidak perlu dipindah, tapi ruang dua birama setelah “namaku” jangan pernah dipotong.
 3. **“Kutatah”** mudah terdengar “kutata” saat dinyanyikan. Artinya jadi menata, bukan memahat. Cukup diselesaikan di pengucapan.
 4. **Pre-Chorus kedua** sama persis dengan yang pertama. Musiknya sudah dibuat lebih berat. Kalau durasi perlu dipotong, ini kandidat pertama.

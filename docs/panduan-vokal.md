@@ -48,7 +48,8 @@ Lakukan ini sebelum merekam instrumen apa pun.
 Di daerah nada setinggi ini, huruf **a** jauh lebih mudah dibelting daripada **i** dan **u** ([penjelasan akustiknya](https://vocology.utah.edu/_resources/documents/formant_frequency_shifts_titze.pdf)). Karena itu nada panjang ditaruh di suku kata “a”:
 
 - m**a**-war, de-ng**a**r, na-m**a**-ku, h**a**-rus, ca-ha-y**a**-nya, A-i-sy**a**h, **a**-khir.
-- Kata yang berakhir “i” dan “u”, seperti “huni”, “pergi”, dan “bibirmu”, dibuat rendah atau pendek. Jangan ditahan tinggi.
+- Kata yang berakhir “i” dan “u”, seperti “huni”, “pergi”, dan “bibirmu”, dibuat rendah atau pendek.
+- Ada dua pengecualian: “**ku**” di “namaku” dan “**mu**” di “lilinmu” jatuh di A4. Lepaskan lebih cepat, atau buka mulutnya sedikit ke arah “o”.
 
 Ini juga menjaga lirik tetap jelas saat vokalnya paling keras.
 
@@ -100,7 +101,7 @@ Ini juga menjaga lirik tetap jelas saat vokalnya paling keras.
 [Dengar](https://langit177.github.io/seribu-makam/produksi.html#t=160).
 
 - “Mungkin akulah monsternya”: belting berwarna gelap. Mulutnya bulat.
-- “Mungkin kaulah caha**ya**nya”: nada bersih tertinggi di lagu ini, C5. Nyalakan warnanya.
+- “Mungkin kaulah caha**ya**nya”: nada bersih tertinggi sebelum Final, C5. Nyalakan warnanya.
 - “Selamat ulang tahun, sayang”: **jangan diteriakkan.** Ini kalimat paling lembut di lagu, dan justru karena itu paling menyakitkan. Hampir tanpa tenaga. Kalau suaranya pecah di “sana”, simpan rekamannya.
 - “Na-mun”: dua suku kata, dua hantaman.
 - “Untuk hantu sepertiku berdiri”: memanjat. “**Han**tu” belting di C5, “berdiri” menjadi scream. Buka huruf “i” sedikit ke arah “e”.
