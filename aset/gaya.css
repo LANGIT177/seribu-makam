@@ -1,0 +1,16 @@
+/* Gedung teater yang gelap. Warna latar (--lampu) berganti seperti lampu panggung mengikuti bagian lagu. */
+@font-face{font-family:Limelight;src:url(huruf/limelight.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alegreya;src:url(huruf/alegreya.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Alegreya;src:url(huruf/alegreya-miring.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@property --lampu{syntax:"<color>";inherits:true;initial-value:#1d0c12}
+:root{--tulang:#f5eadb;--redup:#c9b8ae;--api:#ffc873;--mawar:#f0788b;--merah:#c42743;--judul:Limelight,"Abril Fatface",Georgia,serif;--teks:Alegreya,Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;background:var(--lampu);color:var(--tulang);font:400 18px/1.6 var(--teks);overflow-x:clip}
+h1,h2,h3{margin:0;font-family:var(--judul);font-weight:400;line-height:1.08}
+p{margin:0}
+a{color:var(--api);text-underline-offset:.18em;text-decoration-thickness:1px}
+button,input{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent;cursor:pointer}
+:focus-visible{outline:2px solid var(--api);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catatan produksi: Seribu Makam di Bawah Namaku</title>
+<meta name="description" content="Arah musikal, blueprint aransemen, dan panduan vokal.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catatan produksi: Seribu Makam di Bawah Namaku">
+<meta property="og:description" content="Arah musikal, blueprint aransemen, dan panduan vokal.">
+<meta property="og:url" content="https://langit177.github.io/seribu-makam/produksi.html">
+<meta property="og:image" content="https://langit177.github.io/seribu-makam/og.jpg">
+<meta name="theme-color" content="#1d0c12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a0c18'/%3E%3Cpath d='M9 28V16a7 7 0 0 1 14 0v12z' fill='%23170a0e'/%3E%3Cpath d='M16 3c2.6 4.2 3.4 6.6 2.6 8.4s-4.4 1.8-5.2 0S13.4 7.2 16 3z' fill='%23ffc873'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="aset/gaya.css">
+<style>
+:root{--garis:rgba(245,234,219,.2);--tiga:#c98a2e;--empat:#5b8fc9}
+body{padding-bottom:96px}
+.wadah{max-width:46rem;margin:0 auto;padding:0 max(22px,env(safe-area-inset-right,0px)) 0 max(22px,env(safe-area-inset-left,0px))}
+.atas{padding-top:calc(env(safe-area-inset-top,0px) + 34px)}
+.atas h1{font-size:clamp(36px,9.5vw,58px);margin:18px 0 10px}
+.atas p{max-width:34em;color:var(--redup)}
+.unduh{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:2px}
+.unduh a{display:inline-block;padding:7px 0}
+.unduh span{color:var(--redup)}
+.tab{position:sticky;top:0;z-index:3;margin-top:34px;background:var(--lampu);border-bottom:1px solid var(--garis)}
+.tab div{display:flex;gap:clamp(14px,4vw,30px);overflow-x:auto;scrollbar-width:none}
+.tab button{flex:none;border:0;background:none;padding:14px 0 12px;font-size:18px;color:var(--redup);border-bottom:3px solid transparent}
+.tab button[aria-selected=true]{color:var(--tulang);border-color:var(--api)}
+#isi{padding-top:34px;padding-bottom:40px;min-height:60vh}
+#isi h1{display:none}
+#isi h2{font-size:29px;margin:2.1em 0 .7em}
+#isi h2:first-of-type{margin-top:1.2em}
+#isi h3{font:700 21px/1.3 var(--teks);margin:1.8em 0 .5em;color:#fff3e0}
+#isi p,#isi li{max-width:39em}
+#isi p{margin:0 0 1em}
+#isi ul,#isi ol{margin:0 0 1.2em;padding-left:1.2em}
+#isi li{margin-bottom:.45em}
+#isi li::marker{color:var(--mawar)}
+#isi blockquote{margin:0 0 1.6em;padding:0;font-size:24px;line-height:1.42;font-style:italic;color:#ffe3b8}
+#isi strong{font-weight:700;color:#fff6ea}
+#isi table{font-variant-numeric:lining-nums;width:100%;border-collapse:collapse;margin:0 0 1.6em;font-size:17px;line-height:1.42}
+#isi th{text-align:left;font-weight:600;color:var(--api);padding:8px 14px 8px 0;border-bottom:1px solid var(--garis);vertical-align:bottom}
+#isi td{padding:9px 14px 9px 0;border-bottom:1px solid rgba(245,234,219,.1);vertical-align:top}
+.main-dari{position:relative;border:0;background:none;padding:0;color:var(--api);display:inline-flex;align-items:baseline;gap:7px;font-variant-numeric:tabular-nums lining-nums}
+.main-dari::after{content:"";position:absolute;inset:-9px -12px}
+.main-dari svg{fill:currentColor;flex:none}
+.main-dari:hover span{text-decoration:underline;text-underline-offset:.2em}
+@media (max-width:620px){
+ #isi table:not(.lebar){font-size:16px}#isi table:not(.lebar) th,#isi table:not(.lebar) td{padding-right:9px}
+ #isi table.lebar thead{position:absolute;clip-path:inset(50%)}
+ #isi table.lebar tr{display:block;padding:12px 0;border-bottom:1px solid var(--garis)}
+ #isi table.lebar td{display:grid;grid-template-columns:6.2em 1fr;gap:10px;padding:3px 0;border:0}
+ #isi table.lebar td::before{content:attr(data-k);color:var(--api)}
+ #isi table.lebar td:first-child{display:block;font-weight:700;font-size:19px}#isi table.lebar td:first-child::before{content:none}
+}
+figure{margin:0 0 1.8em}
+figure svg,.baca{font-variant-numeric:lining-nums}
+figure svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--teks);touch-action:pan-y}
+figcaption{font-size:16px;line-height:1.45;color:var(--redup);margin-top:10px}
+.ket-g{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:16px;color:var(--redup);margin-bottom:10px}
+.ket-g i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:7px}
+.baca{min-height:1.5em;font-size:16px;color:var(--tulang);font-variant-numeric:tabular-nums}
+.pemutar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#12070b;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.pemutar div{max-width:46rem;margin:0 auto;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center}
+.pp{width:48px;height:48px;border:0;border-radius:50%;background:var(--merah);display:grid;place-items:center}.pp svg{fill:currentColor}
+.ip2{display:none}.on .ip1{display:none}.on .ip2{display:block}
+#pos{width:100%;height:26px;margin:0;accent-color:var(--api)}
+#wkt{font-variant-numeric:tabular-nums lining-nums;color:var(--redup);font-size:16px;white-space:nowrap}
+@media print{:root{--lampu:#fff;--tulang:#000;--redup:#333;--api:#7a4a00;--garis:#999}body{background:#fff;color:#000;font-size:11pt}.tab,.pemutar,.unduh,.baca{display:none}#isi strong,#isi h3,#isi blockquote{color:#000}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="wadah atas">
+<a href="./">Kembali ke lirik</a>
+<h1>Catatan produksi</h1>
+<p>Untuk penyanyi, pemain, dan produser <em>Seribu Makam di Bawah Namaku</em>. Tombol waktu di dalam dokumen memutar bagian lagunya.</p>
+<ul class="unduh">
+<li><a href="audio/demo-instrumental.mp3" download>Unduh instrumental</a> <span>MP3, 6 MB, untuk latihan dan merekam vokal</span></li>
+<li><a href="audio/demo-dengan-melodi.mp3" download>Unduh demo dengan melodi</a> <span>MP3, 6 MB</span></li>
+<li><a href="audio/seribu-makam.mid" download>Unduh MIDI lengkap</a> <span>semua instrumen, melodi vokal, dan lirik per suku kata</span></li>
+</ul>
+</header>
+<nav class="tab" aria-label="Dokumen"><div class="wadah" role="tablist">
+<button role="tab" id="t-arah" data-f="arah-musikal" aria-controls="isi">Arah musikal</button>
+<button role="tab" id="t-blueprint" data-f="blueprint-aransemen" aria-controls="isi">Aransemen</button>
+<button role="tab" id="t-vokal" data-f="panduan-vokal" aria-controls="isi">Panduan vokal</button>
+</div></nav>
+<main class="wadah" id="isi" role="tabpanel" tabindex="-1"></main>
+<div class="pemutar" role="region" aria-label="Pemutar demo"><div>
+<button class="pp" id="pp" type="button" aria-label="Putar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="ip1" d="M8 5.5v13l11-6.5z"/><path class="ip2" d="M7 5h3.600v14H7zM13.400 5H17v14h-3.6z"/></svg></button>
+<input id="pos" type="range" min="0" max="300" step="1" value="0" aria-label="Posisi demo"><span id="wkt">0:00</span></div></div>
+<audio id="a" preload="none" src="audio/demo-dengan-melodi.mp3"></audio>
+<script src="aset/lagu.js"></script>
+<script>
+{
+const D=window.LAGU;
+const $=i=>document.getElementById(i), A=$('a'), pp=$('pp'), pos=$('pos'), isi=$('isi');
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+pos.max=Math.floor(D.dur);
+/* ---------- pemutar ---------- */
+let seret=false;
+function dari(t){ const f=()=>{ A.currentTime=t; }; if(A.readyState>=1) f(); else A.addEventListener('loadedmetadata',f,{once:true}); A.play().catch(()=>{}); }
+pp.onclick=()=>A.paused?A.play().catch(()=>{}):A.pause();
+for(const e of ['play','pause','ended']) A.addEventListener(e,()=>{ pp.classList.toggle('on',!A.paused); pp.setAttribute('aria-label',A.paused?'Putar':'Jeda'); });
+A.addEventListener('timeupdate',()=>{ if(!seret) pos.value=A.currentTime; $('wkt').textContent=fmt(A.currentTime); garis(A.currentTime); });
+pos.oninput=()=>{ seret=true; $('wkt').textContent=fmt(+pos.value); }; pos.onchange=()=>{ seret=false; dari(+pos.value); };
+/* ---------- markdown sederhana ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const IK='<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M3 1.8v8.400L10 6z"/></svg>';
+const inl=s=>esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>{ const w=/#t=(\d+)$/.exec(u); return w?`<button type="button" class="main-dari" data-t="${w[1]}" aria-label="Putar dari ${t==='Dengar'?fmt(+w[1]):t}">${IK}<span>${t}</span></button>`:`<a href="${u}"${/^https?:/.test(u)?' rel="noopener"':''}>${t}</a>`; })
+  .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[\s(])\*([^*]+)\*/g,'$1<em>$2</em>');
+function md(s){
+  const L=s.replace(/\r/g,'').split('\n'), o=[]; let i=0;
+  const sel=r=>r.replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
+  while(i<L.length){ const l=L[i]; let m;
+    if(!l.trim()){ i++; continue; }
+    if(m=/^<!--grafik:(\w+)-->/.exec(l)){ o.push(`<figure data-g="${m[1]}"></figure>`); i++; continue; }
+    if(m=/^(#{1,3})\s+(.*)/.exec(l)){ o.push(`<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`); i++; continue; }
+    if(l[0]==='>'){ const b=[]; while(i<L.length&&L[i][0]==='>') b.push(L[i++].replace(/^>\s?/,'')); o.push(`<blockquote>${inl(b.join(' '))}</blockquote>`); continue; }
+    if(l[0]==='|'){ const r=[]; while(i<L.length&&L[i][0]==='|') r.push(sel(L[i++])); const h=r[0], b=r.slice(2), n=b.flat().reduce((a,x)=>a+x.replace(/\(http[^)]*\)/g,'').length,0)/(b.length*h.length);
+      o.push(`<table${n>21?' class="lebar"':''}><thead><tr>${h.map(x=>`<th scope="col">${inl(x)}</th>`).join('')}</tr></thead><tbody>${b.map(c=>`<tr>${c.map((x,k)=>`<td data-k="${esc(h[k])}">${inl(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`); continue; }
+    if(/^(-|\d+\.)\s/.test(l)){ const ol=/^\d/.test(l), b=[]; while(i<L.length&&/^(-|\d+\.)\s/.test(L[i])) b.push(L[i++].replace(/^(-|\d+\.)\s+/,'')); o.push(`<${ol?'ol':'ul'}>${b.map(x=>`<li>${inl(x)}</li>`).join('')}</${ol?'ol':'ul'}>`); continue; }
+    const b=[]; while(i<L.length&&L[i].trim()&&!/^(#|>|\||-\s|\d+\.\s|<!--)/.test(L[i])) b.push(L[i++]); o.push(`<p>${inl(b.join(' '))}</p>`);
+  } return o.join('\n');
+}
+/* ---------- grafik ---------- */
+const NS='http://www.w3.org/2000/svg', TL='#f5eadb', RD='#c9b8ae', GR='rgba(245,234,219,.2)', BG='#1d0c12';
+const el=(p,n,a,t)=>{ const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); if(t!=null) e.textContent=t; p.append(e); return e; };
+let peta=null;
+const cari=(L,t)=>{ let r=L[0]; for(const x of L){ if(x.t>t+.001) break; r=x; } return r; };
+const G={
+ peta(f){
+  const W=Math.max(300,f.clientWidth), H=236, x=t=>t/D.dur*W, s=document.createElementNS(NS,'svg'); s.setAttribute('viewBox',`0 0 ${W} ${H}`); s.setAttribute('role','img'); s.setAttribute('aria-label','Peta lagu: volume demo, hitungan, dan tempo dari awal sampai akhir. Data lengkapnya ada di tabel di bawah.');
+  f.innerHTML='<div class="ket-g"><span><i style="background:var(--tiga)"></i>hitungan 3</span><span><i style="background:var(--empat)"></i>hitungan 4</span><span><i style="background:rgba(245,234,219,.35)"></i>bebas</span></div>'; f.append(s);
+  el(s,'text',{x:0,y:12,fill:RD,'font-size':14},'Volume demo'); const y0=112,h=84; let d=`M0 ${y0}`,ln=''; D.energy.forEach((e,i)=>{ const X=x(i/2).toFixed(1),Y=(y0-e*h).toFixed(1); d+=`L${X} ${Y}`; ln+=(i?'L':'M')+X+' '+Y; }); el(s,'path',{d:d+`L${W} ${y0}Z`,fill:TL,opacity:.14}); el(s,'path',{d:ln,fill:'none',stroke:TL,'stroke-width':1.6,'stroke-linejoin':'round',opacity:.85}); el(s,'path',{d:`M0 ${y0}H${W}`,stroke:GR});
+  D.scream.forEach((t,i)=>{ el(s,'path',{d:`M${x(t)-4} 17h8l-4 7z`,fill:'#f0788b'}); }); el(s,'text',{x:x(D.scream[0])-9,y:26,fill:TL,'font-size':14,'text-anchor':'end'},'scream');
+  D.hitung.forEach((m,i)=>{ const a=x(m.t), b=x(i+1<D.hitung.length?D.hitung[i+1].t:D.dur); el(s,'rect',{x:a+(i?1:0),y:y0+8,width:Math.max(1,b-a-(i?2:1)),height:12,rx:2,fill:m.n===3?'var(--tiga)':m.n===4?'var(--empat)':'rgba(245,234,219,.35)'}); });
+  let akhir=-9; D.nama.forEach((m,i)=>{ const a=x(m.t); if(i) el(s,'path',{d:`M${a} ${y0+24}v6`,stroke:GR}); const w=m.s.length*6.6; const b=x(i+1<D.nama.length?D.nama[i+1].t:D.dur); if(a>=akhir&&b-a>w-2){ el(s,'text',{x:a+2,y:y0+41,fill:TL,'font-size':14},m.s); akhir=a+w+4; } });
+  el(s,'text',{x:0,y:y0+66,fill:RD,'font-size':14},'Tempo (BPM)'); const ty=b=>232-(b-80)/115*46; let td=''; D.bpm.forEach((b,i)=>{ const X=x(b[0]).toFixed(1), Y=ty(b[1]).toFixed(1); td+=i?`H${X}V${Y}`:`M${X} ${Y}`; }); el(s,'path',{d:td+`H${W}`,fill:'none',stroke:TL,'stroke-width':2,'stroke-linejoin':'round'});
+  el(s,'text',{x:x(60),y:ty(156)-7,fill:TL,'font-size':14},'156'); el(s,'text',{x:x(222),y:ty(190)-6,fill:TL,'font-size':14,'text-anchor':'middle'},'190');
+  const g=el(s,'path',{d:'',stroke:'#ffc873','stroke-width':1.5}); const r=document.createElement('p'); r.className='baca'; f.append(r); const c=document.createElement('figcaption'); c.textContent='Volume diukur dari demo instrumental. Sentuh atau klik peta untuk mendengar bagian itu.'; f.append(c);
+  const tulis=t=>{ const n=cari(D.nama,t), m=cari(D.hitung,t), b=D.bpm.filter(z=>z[0]<=t+.01).pop()||D.bpm[0]; r.textContent=`${fmt(t)} ${n.l}, ${m.n?'hitungan '+m.n:'bebas'}, ${b[1]} BPM`; };
+  peta={x,g,H}; const ke=e=>{ const q=s.getBoundingClientRect(); return Math.max(0,Math.min(D.dur-1,(e.clientX-q.left)/q.width*D.dur)); };
+  s.style.cursor='pointer'; s.addEventListener('pointermove',e=>{ const t=ke(e); g.setAttribute('d',`M${x(t)} 16V${H-2}`); tulis(t); }); s.addEventListener('pointerleave',()=>{ garis(A.currentTime); }); s.addEventListener('click',e=>{ const t=ke(e); tulis(t); dari(t); }); tulis(A.currentTime||0);
+ },
+ nama(f){
+  const W=Math.max(300,f.clientWidth), H=190, s=document.createElementNS(NS,'svg'); s.setAttribute('viewBox',`0 0 ${W} ${H}`); s.setAttribute('role','img'); s.setAttribute('aria-label','Jauh lompatan nada di setiap kata nama, dalam semitone, menurut urutan lagu. Angkanya ada di tabel di bawah.'); f.append(s);
+  const n=D.lompat.length, w=W/n, b=Math.min(24,w*.6), y=v=>150-v/12*118; el(s,'path',{d:`M0 150H${W}`,stroke:GR});
+  const r=document.createElement('p'); r.className='baca'; const awal='Lompatan nada pada kata “nama”, dalam semitone.'; r.textContent=awal;
+  D.lompat.forEach((q,i)=>{ const X=w*i+w/2, Y=y(q.v), g=el(s,'g',{tabindex:0,role:'button','aria-label':`${fmt(q.t)} ${q.l}: ${q.v} semitone`}); g.style.cursor='pointer'; el(g,'rect',{x:w*i,y:8,width:w,height:H-8,fill:'transparent'});
+    if(q.v){ el(g,'path',{d:`M${X-b/2} 150V${Y+4}q0-4 4-4h${b-8}q4 0 4 4V150Z`,fill:q.v===12?'#f0788b':'#b9596b'}); } else el(g,'rect',{x:X-b/2,y:148,width:b,height:2.5,fill:'#b9596b'});
+    el(g,'text',{x:X,y:Y-7,fill:TL,'font-size':15,'text-anchor':'middle'},q.v); el(g,'text',{x:X,y:168,fill:TL,'font-size':14,'text-anchor':'middle'},q.s); el(g,'text',{x:X,y:185,fill:RD,'font-size':13,'text-anchor':'middle'},fmt(q.t));
+    const on=()=>{ r.textContent=`${fmt(q.t)} “${q.l}” ${q.v} semitone`; }; g.addEventListener('pointerenter',on); g.addEventListener('focus',on); g.addEventListener('pointerleave',()=>{ r.textContent=awal; }); const go=()=>{ on(); dari(Math.max(0,q.t-2)); }; g.addEventListener('click',go); g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); });
+  f.append(r);
+ },
+ nada(f){
+  const W=Math.max(300,f.clientWidth), H=236, s=document.createElementNS(NS,'svg'); s.setAttribute('viewBox',`0 0 ${W} ${H}`); s.setAttribute('role','img'); s.setAttribute('aria-label','Jangkauan nada vokal per bagian. Angkanya ada di tabel di bawah.'); f.append(s);
+  const kiri=34, w=(W-kiri)/D.jangkau.length, b=Math.min(22,w*.5), y=v=>206-(v-56)/19*190;
+  for(const [v,t] of [[57,'A3'],[62,'D4'],[69,'A4'],[74,'D5']]){ el(s,'path',{d:`M${kiri} ${y(v)}H${W}`,stroke:GR}); el(s,'text',{x:0,y:y(v)+5,fill:RD,'font-size':14},t); }
+  const r=document.createElement('p'); r.className='baca'; const awal='Balok: nada yang dinyanyikan. Garis terang: pusatnya. Kotak kosong: scream.'; r.textContent=awal;
+  D.jangkau.forEach((q,i)=>{ const X=kiri+w*i+w/2, g=el(s,'g',{}); el(g,'rect',{x:X-w/2,y:0,width:w,height:H,fill:'transparent'}); if(q.x) el(g,'rect',{x:X-b/2+.75,y:y(q.x),width:b-1.5,height:y(q.b)-y(q.x)-2,rx:3,fill:'none',stroke:'#f0788b','stroke-width':1.5}); el(g,'rect',{x:X-b/2,y:y(q.b),width:b,height:y(q.a)-y(q.b),rx:4,fill:'#b9596b'}); el(g,'rect',{x:X-b/2,y:y(q.p)-1.5,width:b,height:3,fill:'#fff3e0'}); el(s,'text',{x:X,y:228,fill:TL,'font-size':W<480?12.5:14,'text-anchor':'middle'},W<480?q.k:q.s);
+    g.addEventListener('pointerenter',()=>{ r.textContent=`${q.s}: ${q.na} sampai ${q.nb}${q.x?', scream D5':''}, pusat ${q.np}`; }); g.addEventListener('pointerleave',()=>{ r.textContent=awal; }); });
+  f.append(r);
+ }
+};
+function garis(t){ if(peta&&peta.g.isConnected&&t>0) peta.g.setAttribute('d',`M${peta.x(t)} 16V${peta.H-2}`); }
+function grafik(){ for(const f of isi.querySelectorAll('figure[data-g]')){ f.innerHTML=''; G[f.dataset.g](f); } }
+/* ---------- dokumen ---------- */
+const tab=[...document.querySelectorAll('[role=tab]')], simpan={};
+async function buka(b,gulir){
+  for(const x of tab){ x.setAttribute('aria-selected',x===b); x.tabIndex=x===b?0:-1; } isi.setAttribute('aria-labelledby',b.id); const f='docs/'+b.dataset.f+'.md';
+  try{ if(!simpan[f]){ const r=await fetch(f); if(!r.ok) throw 0; simpan[f]=await r.text(); } if(b.getAttribute('aria-selected')!=='true') return; isi.innerHTML=md(simpan[f]); grafik(); }
+  catch(e){ isi.innerHTML='<p>Dokumen ini tidak bisa dimuat. <a href="https://github.com/langit177/seribu-makam/blob/main/'+f+'">Baca di GitHub</a>.</p>'; }
+  if(gulir){ const y=document.querySelector('.tab').offsetTop; if(scrollY>y) scrollTo(0,y); }
+}
+for(const b of tab){ b.onclick=()=>{ history.replaceState(null,'','#'+b.id.slice(2)); buka(b,true); }; b.onkeydown=e=>{ const k={ArrowRight:1,ArrowLeft:-1}[e.key]; if(k){ const n=tab[(tab.indexOf(b)+k+tab.length)%tab.length]; n.focus(); n.click(); } }; }
+isi.addEventListener('click',e=>{ const b=e.target.closest('.main-dari'); if(b) dari(+b.dataset.t); });
+let rz=0, lw=innerWidth; addEventListener('resize',()=>{ if(innerWidth===lw) return; lw=innerWidth; clearTimeout(rz); rz=setTimeout(grafik,150); });
+const m=/^#t=(\d+)$/.exec(location.hash); if(m){ pos.value=m[1]; $('wkt').textContent=fmt(+m[1]); A.preload='metadata'; A.addEventListener('loadedmetadata',()=>{ A.currentTime=+m[1]; },{once:true}); }
+buka(tab.find(b=>'#'+b.id.slice(2)===location.hash)||tab[0]);
+}
+</script>
+</body>
+</html>

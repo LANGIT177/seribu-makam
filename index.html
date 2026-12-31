@@ -13,728 +13,401 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#140d12">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a1120'/%3E%3Cpath d='M16 4c3 5 4 8 3 10s-5 2-6 0 0-5 3-10z' fill='%23ffb35a'/%3E%3Crect x='13' y='15' width='6' height='13' rx='1.5' fill='%23efe5d6'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;1,400&family=Grenze+Gotisch:wght@500;700&display=swap">
+<meta name="theme-color" content="#1d0c12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a0c18'/%3E%3Cpath d='M9 28V16a7 7 0 0 1 14 0v12z' fill='%23170a0e'/%3E%3Cpath d='M16 3c2.6 4.2 3.4 6.6 2.6 8.4s-4.4 1.8-5.2 0S13.4 7.2 16 3z' fill='%23ffc873'/%3E%3C/svg%3E">
+<link rel="preload" href="aset/huruf/limelight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="aset/gaya.css">
 <style>
-/* Night cemetery poster: plum-black ground, oxblood sky, bone type, rose accent; candlelight lives only in the drawing. */
-:root{--night:#140d12;--bone:#efe7da;--dim:#b9aba5;--ash:#9a8b87;--rose:#c8243f;--rose2:#e45a72;--lit:rgba(228,90,114,.7)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24vh}
-body{margin:0;background:var(--night);color:var(--bone);color-scheme:dark;font:17px/1.6 Alegreya,Georgia,"Times New Roman",serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-body[data-mood=bridge],body[data-mood=build]{--lit:rgba(255,196,120,.62)}
-body[data-mood=final]{--lit:rgba(255,72,96,.8)}
-body[data-mood=outro]{--lit:rgba(239,231,218,.4)}
-h1,h2{margin:0;font-family:"Grenze Gotisch",Alegreya,Georgia,serif}
-button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
-#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+:root{--bar:76px;--kursi:150px;--tepi:max(24px,calc((100vw - 1060px)/2))}
+@supports (height:1svh){:root{--kursi:clamp(112px,19svh,190px)}}
+body{transition:--lampu 1s linear}
+/* lampu panggung per bagian */
+body[data-lampu=cermin]{--lampu:#26120f}
+body[data-lampu=dingin]{--lampu:#171c26}
+body[data-lampu=senja]{--lampu:#2b1626}
+body[data-lampu=merah]{--lampu:#6a1226}
+body[data-lampu=lilin]{--lampu:#2a1a0c}
+body[data-lampu=luka]{--lampu:#450b19}
+body[data-lampu=hening]{--lampu:#120b0a}
+body[data-lampu=bara]{--lampu:#611021}
+body[data-lampu=api]{--lampu:#971831}
+body[data-lampu=redup]{--lampu:#17100f}
+body[data-lampu=padam]{--lampu:#0a0607}
+
+#makam{position:fixed;left:0;right:0;bottom:calc(var(--bar) + env(safe-area-inset-bottom,0px));width:100%;height:var(--kursi);z-index:2;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--lampu) 30px)}
+
+/* panggung */
+.panggung{position:relative;z-index:1;min-height:560px;min-height:calc(100svh - var(--kursi) - var(--bar) - env(safe-area-inset-bottom,0px));padding:calc(env(safe-area-inset-top,0px) + clamp(30px,6.5svh,72px)) var(--tepi) 22px;overflow:clip;display:grid;align-content:start;justify-items:start}
+#sorot{position:absolute;right:calc(var(--tepi) - 60px);bottom:-6px;height:min(100%,720px);width:auto;z-index:-1;overflow:visible}
+.panggung h1{font-size:min(11.3vw,8.8svh);line-height:1.02}
+.panggung h1 span{display:block}
+.panggung h1 .nama{font-size:1.72em;line-height:.98;margin-left:-.03em}
+.en{margin:.55em 0 0;font-style:italic;font-size:19px;color:var(--redup)}
+.aksi{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:0 30px}
+.go b{font-weight:600}
+.go{margin:0 0 0 -6px;display:inline-flex;align-items:center;gap:14px;border:0;background:none;padding:6px 14px 6px 6px;border-radius:40px;font-size:21px;font-weight:600}
+.go i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--merah)}
+svg.ik{fill:currentColor;display:block}
+.ip2{display:none}.main .ip1{display:none}.main .ip2{display:block}
+.versi{margin:0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:0 24px;font-size:17px}
+.versi label{display:inline-flex;align-items:center;gap:9px;min-height:40px;cursor:pointer;color:var(--redup)}
+.versi input{appearance:none;width:17px;height:17px;margin:0;border:1.5px solid currentColor;border-radius:50%}
+.versi input:checked{border-color:var(--api);background:radial-gradient(circle,var(--api) 0 42%,transparent 48%)}
+.versi label:has(input:checked){color:var(--tulang)}
+.ket{margin-top:6px;max-width:21em;font-size:16px;line-height:1.45;color:var(--redup)}
+
+#api{transform-box:fill-box;transform-origin:50% 100%;animation:goyang 2.1s ease-in-out infinite alternate}
+@keyframes goyang{0%{transform:scale(1) skewX(0)}35%{transform:scale(.95,1.06) skewX(2deg)}70%{transform:scale(1.03,.95) skewX(-2.5deg)}100%{transform:scale(.98,1.03) skewX(1deg)}}
+.nyala{transition:opacity 1.6s}
+#asap{opacity:0}
+.padam .nyala{opacity:0}
+.padam #asap{animation:asap 5s ease-out forwards}
+@keyframes asap{0%{opacity:0;transform:translateY(4px)}18%{opacity:.7}100%{opacity:0;transform:translateY(-60px)}}
+
+/* lirik: besar huruf mengikuti kerasnya vokal */
+main{position:relative;z-index:1;padding:26px var(--tepi) 0}
+.opsi{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;margin-bottom:44px;font-size:17px}
+.tombol{border:0;background:none;padding:8px 0;min-height:44px;color:var(--api);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.sec{position:relative;margin:0 0 clamp(64px,11svh,104px);max-width:36rem}
+.sec h2{margin:0 0 16px -8px}
+.jump{display:inline-flex;align-items:baseline;gap:12px;min-height:44px;padding:6px 8px;border:0;background:none;color:var(--tulang);font-size:25px;line-height:1.15;text-align:left}
+.jump b{font-weight:400}
+.jump svg{flex:none;transform:translateY(-1px);color:var(--mawar)}
+.jump span{font:italic 400 17px/1.2 var(--teks);color:var(--redup);white-space:nowrap}
+@media (hover:hover){.jump:hover{color:var(--api)}}
+.ln{--u:21px;font-size:var(--u);line-height:1.38;padding:.2em 0;color:var(--tulang);text-wrap:pretty}
+.ln.n1{--u:20px}
+.ln.c{--u:25px;font-weight:700;line-height:1.24}
+.ln.c2{--u:24px;font-weight:600;line-height:1.26}
+.ln.f{--u:29px;font-weight:800;line-height:1.16}
+.ln.ff{--u:33px;font-weight:900;line-height:1.1}
+.ln.l{font-style:italic;color:#ffe3b8}
+.ln.r{--u:20px;color:#e6d8cb}
+.ln small{font-size:20px;font-weight:400;font-style:italic;letter-spacing:.01em}
+.ln.r small,.ln.n1 small{font-size:.9em}
+.ln.h1{margin-top:2.4em}.ln.h2{margin-top:4.8em}
+/* saat lagu berjalan */
+body{--nanti:.64;--lalu:.52}
+body[data-lampu=merah],body[data-lampu=bara],body[data-lampu=api]{--nanti:.8;--lalu:.66}
+.putar .ln{color:rgba(245,234,219,var(--nanti))}
+.putar .ln.lalu,.putar .ln.kini{color:rgba(245,234,219,var(--lalu))}
+.putar .ln.kini .s{color:#fffaf2}
+.putar .ln.l.kini .s{color:var(--api)}
+.k{transition:color .18s}
+
+/* arahan musik */
+.cue,.tanda{display:none}
+.arahan .cue{display:block;margin:0 0 20px;padding:12px 0 14px;border-top:1px solid rgba(255,200,115,.4);border-bottom:1px solid rgba(255,200,115,.4);font-size:16px;line-height:1.45;color:#f0dcc0}
+.cue div{display:grid;grid-template-columns:4.6em 1fr;gap:0 10px}
+.cue dt{color:var(--api)}.cue dd{margin:0}.cue div+div{margin-top:5px}
+.arahan .tanda{display:block;font:italic 400 15.5px/1.35 var(--teks);letter-spacing:0;color:var(--api);padding-top:1px}
+@media (min-width:1020px){
+ .sec{max-width:41rem}
+ .ln{font-size:calc(var(--u)*1.18)}
+ .arahan .cue{position:absolute;left:calc(100% + 48px);top:58px;width:min(22rem,calc(100vw - 2*var(--tepi) - 41rem - 48px));margin:0}
+}
+@media (min-width:640px){.panggung h1{font-size:clamp(40px,min(7vw,10svh),96px)}}
+@media (max-width:639px){
+ #sorot{right:-52px;height:min(100%,600px)}
+ .aksi{display:block;margin-top:16px}.versi{margin-top:12px;flex-direction:column}.versi label{min-height:38px}
+ .ket{max-width:11.4em}
+ .jump{display:grid;grid-template-columns:auto 1fr;gap:2px 11px}.jump span{grid-column:2}
+}
+@media (max-height:640px){:root{--kursi:84px}.panggung{min-height:min(430px,calc(100svh - 160px))}}
+
+.kaki{position:relative;z-index:1;padding:20px var(--tepi) calc(var(--kursi) + var(--bar) + 60px + env(safe-area-inset-bottom,0px));font-size:17px;color:var(--redup)}
+.kaki p{max-width:34em;margin-bottom:14px}
+
+/* pemutar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;min-height:calc(var(--bar) + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:center;padding:8px max(16px,env(safe-area-inset-right,0px),calc((100vw - 1060px)/2)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px),calc((100vw - 1060px)/2));background:#12070b}
+.pp{width:48px;height:48px;border:0;border-radius:50%;background:var(--merah);display:grid;place-items:center}
+.baris{display:flex;justify-content:space-between;gap:12px;font-size:16px;line-height:1.3}
+#now{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+#time{color:var(--redup);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.gel{position:relative;height:30px;margin-top:3px}
+#gel{position:absolute;inset:0;width:100%;height:100%}
+#seek{position:absolute;inset:-4px 0;width:100%;height:38px;margin:0;opacity:0;cursor:pointer}
+.gel:has(#seek:focus-visible){outline:2px solid var(--api);outline-offset:3px;border-radius:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-mood="quiet">
-<canvas id="fx" aria-hidden="true"></canvas>
+<body data-lampu="awal">
+<canvas id="makam" aria-hidden="true"></canvas>
 
-<style>
-.hero{position:relative;z-index:1;isolation:isolate;overflow:hidden;min-height:92vh;min-height:clamp(560px,92svh,880px);display:grid;align-content:start;justify-items:center;text-align:center;padding:calc(env(safe-area-inset-top,0px) + clamp(28px,7vh,88px)) max(16px,5vw,env(safe-area-inset-right,0px)) 0 max(16px,5vw,env(safe-area-inset-left,0px))}
-#art{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
-@media (max-aspect-ratio:4/5){#art{left:-17%;right:auto;width:134%}}
-.hero h1{font-size:clamp(36px,9vw,52px);line-height:1.05;font-weight:700;max-width:14ch;text-wrap:balance}
-.sub{margin:.55em 0 0;font-style:italic;color:var(--dim)}
-.go{margin-top:clamp(18px,3.5vh,32px);display:inline-flex;align-items:center;gap:14px;border:0;background:none;cursor:pointer;padding:6px 16px 6px 6px;border-radius:40px}
-.go i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 6px rgba(200,36,63,.2),0 8px 30px rgba(200,36,63,.35)}
-.go b{font-weight:500;font-size:19px}
-.hint{margin:.5em 0 0;font-size:15px;color:var(--ash)}
-.go svg,.pp svg,.jump svg{fill:currentColor}
-.ip2{display:none}.on .ip1{display:none}.on .ip2{display:block}
-#flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.9s ease-in-out infinite alternate}
-#halo{animation:halo 2.6s ease-in-out infinite alternate}
-@keyframes flick{0%{transform:scale(1,1) skewX(0)}35%{transform:scale(.95,1.06) skewX(2deg)}70%{transform:scale(1.03,.95) skewX(-2.5deg)}100%{transform:scale(.98,1.03) skewX(1deg)}}
-@keyframes halo{from{opacity:.75}to{opacity:1}}
-.lit{transition:opacity .6s}
-.dusk{opacity:0;transition:opacity 1.4s}
-#smoke{opacity:0}
-#art.out .lit{opacity:0;transition:opacity 1.2s}
-#art.out .dusk{opacity:.6}
-#art.out #smoke{animation:smoke 4.5s ease-out forwards}
-@keyframes smoke{0%{opacity:0;transform:translateY(4px)}15%{opacity:.75}100%{opacity:0;transform:translateY(-70px)}}
-</style>
-<header class="hero">
-<svg id="art" viewBox="0 0 400 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<header class="panggung" id="panggung">
+<svg id="sorot" viewBox="0 0 420 720" aria-hidden="true">
 <defs>
-<linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="-260" x2="0" y2="420">
-<stop offset="0" stop-color="#160a10"/><stop offset=".55" stop-color="#3a1120"/><stop offset="1" stop-color="#5e2532"/>
-</linearGradient>
-<radialGradient id="glow" cx="200" cy="452" r="170" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#ffc77a" stop-opacity=".5"/><stop offset=".35" stop-color="#ff9a5a" stop-opacity=".17"/><stop offset="1" stop-color="#ff8a50" stop-opacity="0"/>
-</radialGradient>
-<radialGradient id="face" cx="200" cy="474" r="150" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#5d3734"/><stop offset=".6" stop-color="#2e1b20"/><stop offset="1" stop-color="#1c1015"/>
-</radialGradient>
-<pattern id="far" width="130" height="48" patternUnits="userSpaceOnUse" x="-20" y="346">
-<path d="M12 48V30q0-8 7-8t7 8v18zM56 48V24h-6v-4h6v-6h4v6h6v4h-6v24zM92 48V34q0-6 8-6t8 6v14z" fill="#3b1a25"/>
-</pattern>
-<pattern id="mid" width="210" height="90" patternUnits="userSpaceOnUse" x="-60" y="364">
-<path d="M20 90V52q0-12 13-12t13 12v38zM92 90V47H82v-7h10V28h8v12h10v7h-10v43zM150 90l-3-40q0-10 11-11t12 9l3 42z" fill="#2a1720"/>
-<path d="M35 40q11 1 11 12v38H35zM96 28h4v12h10v7h-10v43h-4zM160 39q10 0 10 9l3 42h-11z" fill="#1b0e15"/>
-<path d="M20 62V52q0-12 13-12M82 40h10V28h8M147 50q0-10 11-11" fill="none" stroke="#6c3b46" stroke-width="1.4"/>
-</pattern>
-<clipPath id="stone"><path d="M128 552V404q0-44 72-46q72 2 72 46v148z"/></clipPath>
+<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2b0" stop-opacity=".34"/><stop offset=".55" stop-color="#ffcf90" stop-opacity=".13"/><stop offset="1" stop-color="#ffc37a" stop-opacity=".16"/></linearGradient>
+<radialGradient id="lantai"><stop offset="0" stop-color="#ffd79a" stop-opacity=".62"/><stop offset=".6" stop-color="#ffb868" stop-opacity=".26"/><stop offset="1" stop-color="#ff9f50" stop-opacity="0"/></radialGradient>
+<radialGradient id="pijar"><stop offset="0" stop-color="#ffd38a" stop-opacity=".75"/><stop offset=".4" stop-color="#ff9d4d" stop-opacity=".22"/><stop offset="1" stop-color="#ff8a40" stop-opacity="0"/></radialGradient>
+<linearGradient id="logam" x1="0" x2="1"><stop offset="0" stop-color="#3b2a2b"/><stop offset=".35" stop-color="#d9c3ab"/><stop offset=".6" stop-color="#7d6660"/><stop offset="1" stop-color="#241617"/></linearGradient>
+<filter id="lembut" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation="9"/></filter>
 </defs>
-<rect x="-1200" y="-900" width="2800" height="1500" fill="url(#sky)"/>
-<rect x="-1200" y="346" width="2800" height="48" fill="url(#far)"/>
-<path d="M-1200 600V392Q-400 386 200 392T1600 392V600Z" fill="#33161f"/>
-<ellipse cx="200" cy="397" rx="760" ry="20" fill="#6b2d3b" opacity=".35"/>
-<rect x="-1200" y="364" width="2800" height="90" fill="url(#mid)"/>
-<path d="M-1200 600V452Q200 436 1600 452V600Z" fill="#20111a"/>
-<path d="M128 552V404q0-44 72-46q72 2 72 46v148z" fill="url(#face)"/>
-<g clip-path="url(#stone)"><path d="M236 340H300V560H236Z" fill="#0f080c" opacity=".55"/></g>
-<path d="M152 522V420q0-28 48-30q48 2 48 30v102z" fill="#150b10" opacity=".45"/>
-<path d="M152 522h96" stroke="#6e4a44" stroke-width="1.4" opacity=".6"/>
-<path d="M128 552V404q0-44 72-46" fill="none" stroke="#a06e5a" stroke-width="2" opacity=".7"/>
-<path class="dusk" d="M128 552V404q0-44 72-46q72 2 72 46v148z" fill="#100a0d"/>
-<path d="M-1200 600V546Q200 530 1600 546V600Z" fill="#130b10"/>
-<g class="lit"><circle id="halo" cx="200" cy="452" r="170" fill="url(#glow)"/></g>
-<ellipse cx="150" cy="561" rx="34" ry="4" fill="#07040a" opacity=".5"/>
-<path d="M104 559c18-2 34-6 50-12" stroke="#2b3a21" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-<path d="M122 556c-8-8-2-16 8-14c-2 8-3 11-8 14z" fill="#34472a"/>
-<circle cx="160" cy="543" r="10" fill="#8c1027"/>
-<path d="M152 540c4-7 14-7 17 0c-4-3-11-3-17 0z" fill="#b7192f"/>
-<path d="M154 546c3 4 10 5 14 0c-5 2-10 2-14 0z" fill="#5c0918"/>
-<path d="M159 541c2-3 7-3 9 1c-3-1-6-1-9-1z" fill="#d6405a"/>
-<ellipse cx="177" cy="558" rx="3.4" ry="1.8" fill="#7b0d21" transform="rotate(-20 177 558)"/>
-<ellipse cx="131" cy="563" rx="3" ry="1.6" fill="#6d0b1c" transform="rotate(15 131 563)"/>
-<ellipse cx="200" cy="563" rx="30" ry="5" fill="#07040a" opacity=".6"/>
-<ellipse cx="200" cy="558" rx="19" ry="3.6" fill="#e2d4c1"/>
-<path d="M188 558V488q0-6 6-6h12q6 0 6 6v70z" fill="#efe5d6"/>
-<path d="M204 482h2q6 0 6 6v70h-8z" fill="#cbb9a6"/>
-<path d="M190 488q0 12 3 16q3-3 2-14zM207 486q1 8 3 10q2-2 1-9z" fill="#f7efe3"/>
-<path d="M200 482v-8" stroke="#2a1d17" stroke-width="1.6" stroke-linecap="round"/>
-<g class="lit"><g id="flame">
-<path d="M200 430c9 16 13 26 11 35c-2 9-20 9-22 0c-2-9 2-19 11-35z" fill="#ff9640" opacity=".9"/>
-<path d="M200 441c6 11 8 18 6 24c-2 6-10 6-12 0c-2-6 0-13 6-24z" fill="#ffd47e"/>
-<ellipse cx="200" cy="466" rx="3.2" ry="4.6" fill="#fff4da"/>
-</g></g>
-<g id="smoke" fill="none" stroke="#cdbfb6" stroke-width="1.6" stroke-linecap="round">
-<path d="M200 472c-6-9 6-17 0-26s6-17 0-26"/><path d="M203 468c5-8-4-14 1-22" opacity=".6"/>
-</g>
+<path d="M206 -60H254L352 694H92Z" fill="url(#cone)" filter="url(#lembut)"/>
+<ellipse cx="222" cy="694" rx="168" ry="24" fill="url(#lantai)"/>
+<path d="M-1400 716H1800V760H-1400Z" fill="#000" opacity=".22"/>
+<!-- mikrofon tanpa penyanyi -->
+<ellipse cx="226" cy="697" rx="46" ry="8" fill="#0b0506" opacity=".7"/>
+<ellipse cx="222" cy="692" rx="38" ry="7.5" fill="#1b1011"/><path d="M184 691a38 7.5 0 0 1 76 0" fill="none" stroke="#b99c86" stroke-width="1.3" opacity=".8"/>
+<rect x="219.5" y="420" width="5" height="270" fill="url(#logam)"/><rect x="218" y="536" width="8" height="15" rx="2" fill="#2a1a1b"/><path d="M219.500 536h2.200v15h-2.2z" fill="#c9ae97" opacity=".7"/>
+<g transform="rotate(-24 222 418)"><path d="M214 404h16l-3.5 50h-9z" fill="url(#logam)"/><rect x="212" y="397" width="20" height="8" rx="2" fill="#a88d7b"/><path d="M208 397v-13a14 15 0 0 1 28 0v13z" fill="#2c1d1e"/><path d="M208 390h28M208 383.5h28M210 377.5h24M214 397v-24M222 398v-29M230 397v-24" stroke="#cdb39d" stroke-width="1.1" opacity=".75"/><path d="M208.700 397v-13a13.400 14.4 0 0 1 13.3-14.4" fill="none" stroke="#fff0d8" stroke-width="1.8" opacity=".9"/></g>
+<path d="M224 442c22 30 34 62 20 104s-40 78-16 118 66 30 100 34" fill="none" stroke="#120809" stroke-width="3.6"/><path d="M225 441c22 30 34 62 20 104" fill="none" stroke="#8c7063" stroke-width=".9" opacity=".8"/>
+<!-- lilin dan mawar -->
+<g transform="translate(116 0)"><circle class="nyala" cx="40" cy="630" r="62" fill="url(#pijar)"/>
+<ellipse cx="40" cy="699" rx="17" ry="3.6" fill="#0a0506" opacity=".7"/><ellipse cx="40" cy="696" rx="13" ry="2.8" fill="#e6d8c4"/><path d="M31.500 696v-39q0-4 4-4h9q4 0 4 4v39z" fill="#f2e8d9"/><path d="M43 653h1.500q4 0 4 4v39H43z" fill="#cdbba6"/><path d="M33 657q0 9 2.2 11 1.9-2 1.3-9z" fill="#fffaf0"/>
+<path d="M40 653v-6" stroke="#2a1d17" stroke-width="1.3" stroke-linecap="round"/>
+<g class="nyala"><g id="api"><path d="M40 614c6.500 12 9 18.5 7.5 25-1.5 6.5-13.5 6.5-15 0-1.5-6.5 1-13 7.5-25z" fill="#ff9a45" opacity=".92"/><path d="M40 623c4 7.5 5.5 12.5 4 16.5s-6.6 4-8 0 0-9 4-16.5z" fill="#ffd885"/><ellipse cx="40" cy="640.5" rx="2.3" ry="3.3" fill="#fff7e4"/></g></g>
+<g id="asap" fill="none" stroke="#d6c8be" stroke-width="1.3" stroke-linecap="round"><path d="M40 645c-5-7 5-13 0-20s5-13 0-20"/></g></g>
+<g transform="translate(262 128) scale(.98)"><path d="M56 577c-18 2-34 1-49-6" stroke="#33482a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M38 577c7-8 2-14-6-12 1 7 2 10 6 12z" fill="#3d5531"/><circle cx="2" cy="567" r="9" fill="#97122c"/><path d="M-5 564c3.500-6 12-6 14.5 0-3.5-2.6-9.5-2.6-14.5 0z" fill="#cf2a45"/><path d="M-3 570c2.600 3.4 8.6 4.2 12 0-4.2 1.7-8.6 1.7-12 0z" fill="#650a1c"/><ellipse cx="-20" cy="577" rx="3.2" ry="1.6" fill="#8f1029" transform="rotate(-18 -20 577)"/></g>
 </svg>
-<h1>Seribu Makam di Bawah Namaku</h1>
-<p class="sub">A Thousand Graves Beneath My Name</p>
-<button class="go" id="go" type="button" aria-label="Putar lagu"><i><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path class="ip1" d="M8 5.5v13l11-6.5z"/><path class="ip2" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></i><b id="goLabel">Putar lagu</b></button>
-<p class="hint" id="hint">Nyalakan suara. Lirik menyala mengikuti musik.</p>
+<h1><span>Seribu Makam</span> <span>di Bawah</span> <span class="nama">Namaku</span></h1>
+<p class="en" lang="en">A Thousand Graves Beneath My Name</p>
+<div class="aksi"><button class="go" id="go" type="button"><i><svg class="ik" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path class="ip1" d="M8 5.5v13l11-6.5z"/><path class="ip2" d="M7 5h3.600v14H7zM13.400 5H17v14h-3.6z"/></svg></i><b id="goLabel">Putar lagu</b></button>
+<fieldset class="versi"><legend class="sr">Pilih versi demo</legend>
+<label><input type="radio" name="versi" value="melodi" checked>Dengan melodi vokal</label>
+<label><input type="radio" name="versi" value="instrumental">Instrumental saja</label></fieldset></div>
+<p class="ket" id="ket">Vokalnya belum direkam. Untuk sementara melodinya dimainkan gitar.</p>
 </header>
 
-<style>
-main{position:relative;z-index:1;padding:clamp(40px,8vh,80px) max(16px,5vw) 8px}
-.sec{max-width:34rem;margin:0 auto clamp(44px,8vh,76px);text-align:center}
-.sec h2{font-size:24px;line-height:1.1;font-weight:500;margin-bottom:12px}
-.jump{display:inline-block;min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:none;color:var(--rose2);cursor:pointer;text-wrap:balance}
-.jump svg{display:inline;vertical-align:.05em;margin-right:10px}
-@media (hover:hover){.jump:hover{background:rgba(200,36,63,.1)}}
-.ln{margin:0;padding:3px 0;font-size:19px;line-height:1.55;color:#c7b9b0;transition:color .45s,text-shadow .45s}
-.ln.past{color:#857770}
-.ln.on{color:#fff8ee;text-shadow:0 0 22px var(--lit),0 0 2px rgba(255,248,238,.35)}
-</style>
 <main id="lirik">
+<div class="opsi"><button class="tombol" id="arah" type="button" aria-pressed="false">Tampilkan arahan musik</button></div>
 <section class="sec" id="verse-1">
-<h2><button class="jump" type="button" data-b="8" aria-label="Putar dari Verse I"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z"/></svg>Verse I — The Mirror</button></h2>
-<p class="ln" data-b="8">Ada yang membusuk di ujung lidahku,</p>
-<p class="ln" data-b="10">Seribu kata yang mati sebelum terucap.</p>
-<p class="ln" data-b="12">Di cermin, ada yang memakai wajahku,</p>
-<p class="ln" data-b="14">Menghafal dosaku, lalu balas menatap.</p>
-<p class="ln" data-b="16">Kusimpan namamu di sela gigiku,</p>
-<p class="ln" data-b="18">Rahasia yang takut menjadi doa.</p>
-<p class="ln" data-b="20">Di kamar yang terkunci dari dalam,</p>
-<p class="ln" data-b="22">Kueja namamu tanpa suara.</p>
+<h2><button class="jump" type="button" data-t="4.82" aria-label="Putar dari Verse I, The Mirror"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Mirror</b> <span>Verse I</span></button></h2>
+<dl class="cue"><div><dt>Tempo</dt><dd>Hitungan 3, 156 BPM. Pindah ke hitungan 4 mulai “Kusimpan namamu”.</dd></div><div><dt>Band</dt><dd>Organ dan piano saja. Gitar baru terdengar di “balas menatap”, lalu band masuk dengan gitar diredam.</dd></div><div><dt>Vokal</dt><dd>Empat baris pertama tinggi tapi ditahan, seperti bicara ke cermin. Setelah itu rendah, dekat, sedikit serak.</dd></div></dl>
+<p class="ln">Ada yang membusuk di ujung lidahku,<span class="tanda">tinggi, tapi ditahan</span></p>
+<p class="ln">Seribu kata yang mati sebelum terucap.</p>
+<p class="ln">Di cermin, ada yang memakai wajahku,<span class="tanda">beri jeda sebelum “ada”</span></p>
+<p class="ln">Menghafal dosaku, lalu balas menatap.<span class="tanda">“menatap” ditahan sampai band masuk</span></p>
+<p class="ln n1">Kusimpan namamu di sela gigiku,<span class="tanda">dekat ke mikrofon, sedikit serak</span></p>
+<p class="ln n1">Rahasia yang takut menjadi doa.</p>
+<p class="ln n1">Di kamar yang terkunci dari dalam,</p>
+<p class="ln n1">Kueja namamu <small>tanpa suara.</small><span class="tanda">band berhenti, “tanpa suara” dibisikkan</span></p>
 </section>
 <section class="sec" id="pre-chorus-1">
-<h2><button class="jump" type="button" data-b="24" aria-label="Putar dari Pre-Chorus"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z"/></svg>Pre-Chorus — The Disappearance</button></h2>
-<p class="ln" data-b="24">Jika aku lenyap sebelum pagi tiba,</p>
-<p class="ln" data-b="26">Akankah kau ingat siapa aku dahulu?</p>
-<p class="ln" data-b="28">Saat foto-fotoku luruh menjadi abu,</p>
-<p class="ln" data-b="30">Masihkah kau mengenali wajah di baliknya?</p>
+<h2><button class="jump" type="button" data-t="41.38" aria-label="Putar dari Pre-Chorus, The Disappearance"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Disappearance</b> <span>Pre-Chorus</span></button></h2>
+<dl class="cue"><div><dt>Tempo</dt><dd>Hitungan 4, 156 BPM.</dd></div><div><dt>Band</dt><dd>Tom dan bas mendorong, gitar membesar tiap baris. Di baris keempat semuanya mundur.</dd></div><div><dt>Vokal</dt><dd>Makin terbuka tiap baris, lalu turun lagi. Jangan berteriak dulu.</dd></div></dl>
+<p class="ln">Jika aku lenyap sebelum pagi tiba,</p>
+<p class="ln">Akankah kau ingat siapa aku dahulu?</p>
+<p class="ln">Saat foto-fotoku luruh menjadi abu,<span class="tanda">makin terbuka</span></p>
+<p class="ln">Masihkah kau mengenali wajah di baliknya?<span class="tanda">mundur, hampir seperti bicara</span></p>
 </section>
 <section class="sec" id="chorus-1">
-<h2><button class="jump" type="button" data-b="32" aria-label="Putar dari Chorus"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z"/></svg>Chorus — The Lovers</button></h2>
-<p class="ln" data-b="32">Oh, kuburkan aku di bawah mawar,</p>
-<p class="ln" data-b="34">Biar akarnya tumbuh dari dosaku.</p>
-<p class="ln" data-b="36">Oh, Aisyah, sayang, bisa kau dengar?</p>
-<p class="ln" data-b="38">Ada seribu makam di bawah namaku.</p>
-<p class="ln" data-b="40">Dan jika Surga menutup pintu bagi kita,</p>
-<p class="ln" data-b="42">Simpanlah sekeping hatiku yang tersisa.</p>
-<p class="ln" data-b="44">Aku ’kan jadi gema di rumah yang kau huni,</p>
-<p class="ln" data-b="46">Suara yang tak tahu kapan harus pergi.</p>
+<h2><button class="jump" type="button" data-t="53.69" aria-label="Putar dari Chorus, The Lovers"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Lovers</b> <span>Chorus</span></button></h2>
+<dl class="cue"><div><dt>Tempo</dt><dd>Hitungan 4, 156 BPM. Cepat, bukan ballad.</dd></div><div><dt>Band</dt><dd>Dua gitar penuh, drum lurus. Di “namaku” band memukul sekali lalu memberi ruang dua birama.</dd></div><div><dt>Vokal</dt><dd>Terang dan lantang, seperti merayakan. Nada panjang ada di “mawar”, “dengar”, dan “namaku”.</dd></div></dl>
+<p class="ln c">Oh, kuburkan aku di bawah mawar,<span class="tanda">belting di “Oh”, panjang di “mawar”</span></p>
+<p class="ln c">Biar akarnya tumbuh dari dosaku.</p>
+<p class="ln c">Oh, Aisyah, sayang, bisa kau dengar?<span class="tanda">panggil namanya dengan terang</span></p>
+<p class="ln c">Ada seribu makam di bawah namaku.<span class="tanda">belting panjang di “na-MA-ku”</span></p>
+<p class="ln c2">Dan jika Surga menutup pintu bagi kita,<span class="tanda">mulai dari bawah lagi</span></p>
+<p class="ln c2">Simpanlah sekeping hatiku yang tersisa.</p>
+<p class="ln c2">Aku ’kan jadi gema di rumah yang kau huni,</p>
+<p class="ln c2">Suara yang tak tahu kapan harus pergi.<span class="tanda">belting di “harus”, jatuh di “pergi”</span></p>
 </section>
 <section class="sec" id="verse-2">
-<h2><button class="jump" type="button" data-b="52" aria-label="Putar dari Verse II"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z"/></svg>Verse II — The Disenchantment</button></h2>
-<p class="ln" data-b="52">Aku tak pernah pandai mengucap selamat tinggal,</p>
-<p class="ln" data-b="54">Kubiarkan hari-hari menguburnya.</p>
-<p class="ln" data-b="56">Kubangun dinding yang memisahkan kita,</p>
-<p class="ln" data-b="58">Kutatah namamu di setiap batunya.</p>
-<p class="ln" data-b="60">Dulu kau tiup lilin di sampingku,</p>
-<p class="ln" data-b="62">Berbisik doa yang tak pernah kau ceritakan.</p>
-<p class="ln" data-b="64">Adakah namaku di dalamnya,</p>
-<p class="ln" data-b="66">Atau kau hapus, seolah kita tak pernah ada?</p>
+<h2><button class="jump" type="button" data-t="87.54" aria-label="Putar dari Verse II, The Disenchantment"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Disenchantment</b> <span>Verse II</span></button></h2>
+<dl class="cue"><div><dt>Tempo</dt><dd>Hitungan 4. Mulai “Dulu kau tiup lilin” pindah ke hitungan 3, lalu kembali.</dd></div><div><dt>Band</dt><dd>Gitar diredam, lebih rapat dari Verse I. Di “Kutatah namamu” drum dan gitar memukul seperti pahat. Di bagian lilin tinggal kotak musik.</dd></div><div><dt>Vokal</dt><dd>Lebih tegang dari Verse I. Bagian lilin hampir seperti berbisik.</dd></div></dl>
+<p class="ln">Aku tak pernah pandai mengucap selamat tinggal,<span class="tanda">lebih tegang dari Verse I</span></p>
+<p class="ln">Kubiarkan hari-hari menguburnya.</p>
+<p class="ln">Kubangun dinding yang memisahkan kita,</p>
+<p class="ln">Kutatah namamu di setiap batunya.<span class="tanda">tekan tiap pukulan: ta-tah, na-ma, ti-ap, ba-tu</span></p>
+<p class="ln l">Dulu kau tiup lilin di sampingku,<span class="tanda">rapuh</span></p>
+<p class="ln l">Berbisik doa yang tak pernah kau ceritakan.<span class="tanda">rapuh, hampir bisik</span></p>
+<p class="ln">Adakah namaku di dalamnya,<span class="tanda">band kembali</span></p>
+<p class="ln">Atau kau hapus, seolah kita tak pernah ada?<span class="tanda">belting di “ada”, lalu hening</span></p>
 </section>
 <section class="sec" id="pre-chorus-2">
-<h2><button class="jump" type="button" data-b="68" aria-label="Putar dari Pre-Chorus kedua"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z"/></svg>Pre-Chorus — The Disappearance</button></h2>
-<p class="ln" data-b="68">Jika aku lenyap sebelum pagi tiba,</p>
-<p class="ln" data-b="70">Akankah kau ingat siapa aku dahulu?</p>
-<p class="ln" data-b="72">Saat foto-fotoku luruh menjadi abu,</p>
-<p class="ln" data-b="74">Masihkah kau mengenali wajah di baliknya?</p>
+<h2><button class="jump" type="button" data-t="116.77" aria-label="Putar dari Pre-Chorus, The Disappearance"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Disappearance</b> <span>Pre-Chorus</span></button></h2>
+<dl class="cue"><div><dt>Tempo</dt><dd>Hitungan 4, 156 BPM.</dd></div><div><dt>Band</dt><dd>Seperti yang pertama, tapi gitar sudah berat sejak awal.</dd></div><div><dt>Vokal</dt><dd>Lebih mendesak. Baris keempat tetap turun.</dd></div></dl>
+<p class="ln">Jika aku lenyap sebelum pagi tiba,<span class="tanda">lebih mendesak</span></p>
+<p class="ln">Akankah kau ingat siapa aku dahulu?</p>
+<p class="ln">Saat foto-fotoku luruh menjadi abu,</p>
+<p class="ln">Masihkah kau mengenali wajah di baliknya?<span class="tanda">mundur lagi</span></p>
 </section>
 <section class="sec" id="chorus-2">
-<h2><button class="jump" type="button" data-b="76" aria-label="Putar dari Chorus kedua"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z"/></svg>Chorus — The Lovers</button></h2>
-<p class="ln" data-b="76">Oh, kuburkan aku di bawah mawar,</p>
-<p class="ln" data-b="78">Biar akarnya tumbuh dari dosaku.</p>
-<p class="ln" data-b="80">Oh, Aisyah, sayang, bisa kau dengar?</p>
-<p class="ln" data-b="82">Ada seribu makam di bawah namaku.</p>
-<p class="ln" data-b="84">Dan jika Surga menutup pintu bagi kita,</p>
-<p class="ln" data-b="86">Simpanlah sekeping hatiku yang tersisa.</p>
-<p class="ln" data-b="88">Aku ’kan jadi gema di rumah yang kau huni,</p>
-<p class="ln" data-b="90">Suara yang tak tahu kapan harus pergi.</p>
+<h2><button class="jump" type="button" data-t="129.08" aria-label="Putar dari Chorus, The Lovers"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Lovers</b> <span>Chorus</span></button></h2>
+<dl class="cue"><div><dt>Tempo</dt><dd>Hitungan 4, 156 BPM.</dd></div><div><dt>Band</dt><dd>Ditambah gitar oktaf yang menjawab vokal.</dd></div><div><dt>Vokal</dt><dd>Suara mulai serak. Masih bernyanyi, belum berteriak.</dd></div></dl>
+<p class="ln c">Oh, kuburkan aku di bawah mawar,<span class="tanda">suara mulai serak</span></p>
+<p class="ln c">Biar akarnya tumbuh dari dosaku.</p>
+<p class="ln c">Oh, Aisyah, sayang, bisa kau dengar?</p>
+<p class="ln c">Ada seribu makam di bawah namaku.<span class="tanda">belting panjang di “na-MA-ku”</span></p>
+<p class="ln c2">Dan jika Surga menutup pintu bagi kita,</p>
+<p class="ln c2">Simpanlah sekeping hatiku yang tersisa.</p>
+<p class="ln c2">Aku ’kan jadi gema di rumah yang kau huni,</p>
+<p class="ln c2">Suara yang tak tahu kapan harus pergi.<span class="tanda">belting di “harus”, biarkan band berdengung</span></p>
 </section>
 <section class="sec" id="bridge">
-<h2><button class="jump" type="button" data-b="92" aria-label="Putar dari Bridge"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z"/></svg>Bridge — December 31</button></h2>
-<p class="ln" data-b="92">Mungkin akulah monsternya.</p>
-<p class="ln" data-b="94">Mungkin kaulah cahayanya.</p>
-<p class="ln" data-b="96">Selamat ulang tahun, sayang,</p>
-<p class="ln" data-b="98">Andai aku bisa di sana.</p>
-<p class="ln" data-b="100">Namun tak ada tempat di sisi lilinmu,</p>
-<p class="ln" data-b="102">Untuk hantu sepertiku berdiri.</p>
+<h2><button class="jump" type="button" data-t="160.20" aria-label="Putar dari Bridge, December 31"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">December 31</b> <span>Bridge</span></button></h2>
+<dl class="cue"><div><dt>Tempo</dt><dd>156 BPM. Drum setengah tempo, lalu hitungan 3, lalu hitungan 4 lagi.</dd></div><div><dt>Band</dt><dd>Penuh dengan organ, lalu hilang total di “Selamat ulang tahun”. Di “Namun” semuanya menghantam bersamaan.</dd></div><div><dt>Vokal</dt><dd>Belting, lalu pecah pelan, lalu memanjat sampai “berdiri” jadi teriakan.</dd></div></dl>
+<p class="ln f">Mungkin akulah monsternya.<span class="tanda">belting, warna gelap</span></p>
+<p class="ln f">Mungkin kaulah cahayanya.<span class="tanda">nada bersih tertinggi ada di “ca-ha-YA-nya”</span></p>
+<p class="ln l">Selamat ulang tahun, sayang,<span class="tanda">sangat pelan, suara boleh pecah</span></p>
+<p class="ln l">Andai aku bisa di sana.<span class="tanda">pecah di “sana”, lalu diam satu birama</span></p>
+<p class="ln f">Namun tak ada tempat di sisi lilinmu,<span class="tanda">“Na-mun” menghantam bersama band</span></p>
+<p class="ln f">Untuk hantu sepertiku berdiri.<span class="tanda">memanjat, “berdiri” jadi scream</span></p>
 </section>
 <section class="sec" id="final-chorus">
-<h2><button class="jump" type="button" data-b="108" aria-label="Putar dari Final Chorus"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z"/></svg>Final Chorus — The Last Confession</button></h2>
-<p class="ln" data-b="108">Oh, kuburkan aku di bawah mawar,</p>
-<p class="ln" data-b="110">Biar bunganya mekar dari dosaku.</p>
-<p class="ln" data-b="112">Oh, Aisyah, sayang, bisa kau dengar?</p>
-<p class="ln" data-b="114">Ada seribu makam di bawah namaku.</p>
-<p class="ln" data-b="116">Dan jika Surga menutup pintu bagi kita,</p>
-<p class="ln" data-b="118">Kau boleh simpan hatiku yang tersisa.</p>
-<p class="ln" data-b="120">Aku ’kan tetap jadi gema hingga akhir,</p>
-<p class="ln" data-b="122">Hanya ’tuk dengar namamu sekali lagi.</p>
+<h2><button class="jump" type="button" data-t="195.35" aria-label="Putar dari Final Chorus, The Last Confession"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Last Confession</b> <span>Final Chorus</span></button></h2>
+<dl class="cue"><div><dt>Tempo</dt><dd>Dipercepat dari 156 ke 190 selama teriakan “Oh”.</dd></div><div><dt>Band</dt><dd>Beat punk, akor turun setengah nada demi setengah nada. Baris lima dan enam jatuh ke setengah tempo. Band berhenti mendadak setelah “namamu”.</dd></div><div><dt>Vokal</dt><dd>Campuran clean, belting, dan scream. “Sekali lagi” dinyanyikan sendirian.</dd></div></dl>
+<p class="ln ff">Oh, kuburkan aku di bawah mawar,<span class="tanda">scream di “Oh”, sisanya diteriakkan bernada</span></p>
+<p class="ln ff">Biar bunganya mekar dari dosaku.<span class="tanda">teriak pendek di “bunganya”</span></p>
+<p class="ln ff">Oh, Aisyah, sayang, bisa kau dengar?<span class="tanda">scream di “Oh, Aisyah”, lalu suaranya pecah</span></p>
+<p class="ln ff">Ada seribu makam di bawah namaku.<span class="tanda">scream di “na-MA-ku”</span></p>
+<p class="ln c2">Dan jika Surga menutup pintu bagi kita,<span class="tanda">tiba-tiba clean, setengah tempo</span></p>
+<p class="ln c2">Kau boleh simpan hatiku yang tersisa.<span class="tanda">naik perlahan ke “tersisa”</span></p>
+<p class="ln ff">Aku ’kan tetap jadi gema hingga akhir,<span class="tanda">scream di “akhir”</span></p>
+<p class="ln ff">Hanya ’tuk dengar namamu <small>sekali lagi.</small><span class="tanda">belting sampai “namamu”, lalu band putus</span></p>
 </section>
 <section class="sec" id="outro">
-<h2><button class="jump" type="button" data-b="124" aria-label="Putar dari Outro"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 1.8v8.4L10 6z"/></svg>Outro — The Farewell</button></h2>
-<p class="ln" data-b="124">Jika kelak namaku singgah di bibirmu,</p>
-<p class="ln" data-b="126">Biarkan ia berlalu, jangan kau tahan.</p>
-<p class="ln" data-b="128">Tolong, pura-puralah kita tak pernah bertemu,</p>
-<p class="ln" data-b="130">Seolah kita tak pernah belajar saling kehilangan.</p>
-<p class="ln" data-b="132">Di kehidupan lain, mungkin akulah</p>
-<p class="ln" data-b="134">Yang menyalakan lilinmu.</p>
-<p class="ln" data-b="136">Namun bukan kali ini.</p>
-<p class="ln" data-b="138">Bukan kali ini.</p>
+<h2><button class="jump" type="button" data-t="244.35" aria-label="Putar dari Outro, The Farewell"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Farewell</b> <span>Outro</span></button></h2>
+<dl class="cue"><div><dt>Tempo</dt><dd>Hitungan 3, dari 144 terus melambat. Dua baris terakhir tanpa hitungan.</dd></div><div><dt>Band</dt><dd>Piano yang makin jarang. Kotak musik kembali di “Di kehidupan lain”, lalu mati di tengah jalan.</dd></div><div><dt>Vokal</dt><dd>Rapuh, napas pendek. Jeda antarbaris makin panjang.</dd></div></dl>
+<p class="ln r">Jika kelak namaku singgah di bibirmu,<span class="tanda">rapuh, nada rendah</span></p>
+<p class="ln r">Biarkan ia berlalu, jangan kau tahan.</p>
+<p class="ln r">Tolong, pura-puralah kita tak pernah bertemu,<span class="tanda">memohon</span></p>
+<p class="ln r">Seolah kita tak pernah belajar saling kehilangan.<span class="tanda">satu napas; kalau habis, biarkan terputus</span></p>
+<p class="ln r l">Di kehidupan lain, mungkin akulah<span class="tanda">kotak musik menemani</span></p>
+<p class="ln r l">Yang menyalakan lilinmu.</p>
+<p class="ln r h1">Namun bukan kali ini.<span class="tanda">tanpa musik</span></p>
+<p class="ln r h2">Bukan kali ini.<span class="tanda">bisik</span></p>
 </section>
 </main>
 
-<style>
-.foot{position:relative;z-index:1;max-width:30rem;margin:0 auto;padding:0 16px calc(140px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--ash);font-size:15px}
-.again{margin-top:6px;min-height:44px;padding:0 22px;border:1px solid #5a3a44;border-radius:24px;background:none;color:var(--bone);cursor:pointer;font-size:16px}
-</style>
-<footer class="foot">
-<p>Musik latarnya instrumental orisinal yang dimainkan langsung oleh browser, bukan rekaman.</p>
-<button class="again" id="again" type="button">Putar dari awal</button>
+<footer class="kaki">
+<p>Musik di halaman ini demo. Drum, gitar, bas, organ, dan pianonya memakai rekaman instrumen asli yang disusun lewat komputer, belum dimainkan band.</p>
+<p><a href="produksi.html">Catatan produksi</a> berisi arah musik, aransemen, dan panduan vokal, lengkap dengan unduhan instrumentalnya.</p>
 </footer>
 
-<style>
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px max(16px,calc((100% - 960px)/2),env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,calc((100% - 960px)/2),env(safe-area-inset-left,0px));background:#110a0f;border-top:1px solid #33212a}
-.pp{width:48px;height:48px;border:0;border-radius:50%;background:var(--rose);display:grid;place-items:center;cursor:pointer}
-.mid{display:grid}
-#now{font:500 16px/1.25 "Grenze Gotisch",Alegreya,Georgia,serif;color:var(--rose2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track{position:relative}
-.ticks i{position:absolute;top:3px;width:2px;height:6px;margin-left:-1px;border-radius:1px;background:#6a4450;pointer-events:none}
-#seek{-webkit-appearance:none;appearance:none;display:block;width:100%;height:26px;margin:0;background:transparent;cursor:pointer;--p:0%}
-#seek::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(var(--rose),var(--rose)) 0/var(--p) 100% no-repeat,#3a2830}
-#seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border:0;border-radius:50%;background:var(--bone)}
-#seek::-moz-range-track{height:4px;border-radius:2px;background:#3a2830}
-#seek::-moz-range-progress{height:4px;border-radius:2px;background:var(--rose)}
-#seek::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--bone)}
-.time{font-size:13px;color:var(--ash);font-variant-numeric:tabular-nums;white-space:nowrap}
-</style>
 <div class="bar" role="region" aria-label="Pemutar lagu">
-<button class="pp" id="pp" type="button" aria-label="Putar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="ip1" d="M8 5.5v13l11-6.5z"/><path class="ip2" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
-<div class="mid"><b id="now">Siap diputar</b><div class="track"><div class="ticks" id="ticks"></div><input id="seek" type="range" min="0" max="246" step="0.1" value="0" aria-label="Posisi lagu"></div></div>
-<span class="time" id="time">0:00 / 4:06</span>
+<button class="pp" id="pp" type="button" aria-label="Putar"><svg class="ik" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="ip1" d="M8 5.5v13l11-6.5z"/><path class="ip2" d="M7 5h3.600v14H7zM13.400 5H17v14h-3.6z"/></svg></button>
+<div><div class="baris"><span id="now">Siap diputar</span><span id="time">0:00 / 0:00</span></div>
+<div class="gel"><canvas id="gel" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="300" step="1" value="0" aria-label="Posisi lagu"></div></div>
 </div>
+<audio id="a" preload="metadata" src="audio/demo-dengan-melodi.mp3"></audio>
 
+<script src="aset/lagu.js"></script>
 <script>
 {
-/*ENGINE*/
-const BPM=140, BEAT=60/BPM, BAR=BEAT*4, E8=BEAT/2, S16=BEAT/4;
-const V=['Dm','Dm','Bb','Bb','F','F','C','C'], PRE=['Gm','Gm','Bb','Bb','C','C','A','A'],
-  CHO=['Bb','F','C','Dm','Bb','F','C','Dm','Gm','Bb','F','C','Gm','Bb','A','A'];
-const SEC=[
-  {name:'Intro',st:'intro',ch:['Dm','Bb','F','C','Dm','Bb','F','A']},
-  {name:'Verse I — The Mirror',st:'verse1',ch:V.concat(V)},
-  {name:'Pre-Chorus — The Disappearance',st:'pre',ch:PRE},
-  {name:'Chorus — The Lovers',st:'chorus',ch:CHO},
-  {name:'Interlude',st:'inter',ch:['Dm','Bb','F','C']},
-  {name:'Verse II — The Disenchantment',st:'verse2',ch:V.concat(V)},
-  {name:'Pre-Chorus — The Disappearance',st:'pre',ch:PRE},
-  {name:'Chorus — The Lovers',st:'chorus',ch:CHO,stop:1},
-  {name:'Bridge — December 31',st:'bridge',ch:['Dm','Dm','F','F','Bb','Bb','Gm','Gm','Bb','C','A','A']},
-  {name:'Menuju final chorus',st:'build',ch:['A','A','A','A'],keys:[0,0,2,2]},
-  {name:'Final Chorus — The Last Confession',st:'final',ch:CHO,key:2},
-  {name:'Outro — The Farewell',st:'outro',ch:['Dm','Dm','Bb','Bb','F','F','C','C','Dm','Dm','Bb','Bb','Gm','A','Dm','Dm'],key:2},
-  {name:'Outro — The Farewell',st:'end',ch:['Dm','Dm','Dm','Dm'],key:2}
-];
-let TOTAL=0; for(const s of SEC){ s.start=TOTAL; TOTAL+=s.ch.length; }
-const CH={Dm:[38,50,[62,65,69]],Bb:[34,46,[58,62,65]],F:[41,53,[60,65,69]],C:[36,48,[60,64,67]],Gm:[43,55,[58,62,67]],A:[45,45,[61,64,69]]};
-const MEL=[[[0,69,1],[1,72,1],[2,74,2]],[[0,77,1.5],[1.5,76,.5],[2,74,1],[3,72,1]],[[0,72,2],[2,69,1],[3,72,1]],[[0,67,1],[1,69,1],[2,64,2]]];
-function secAt(bar){ let s=SEC[0]; for(const x of SEC) if(x.start<=bar) s=x; return s; }
-
-function makeEngine(ctx){
-  const sr=ctx.sampleRate, R=Math.random, mtof=m=>440*Math.pow(2,(m-69)/12), LEVEL=.55;
-  const NOISE=ctx.createBuffer(1,sr*2,sr);
-  { const d=NOISE.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=R()*2-1; }
-  const ir=ctx.createBuffer(2,Math.floor(sr*2.2),sr);
-  for(let c=0;c<2;c++){ const d=ir.getChannelData(c), n=d.length; for(let i=0;i<n;i++) d[i]=(R()*2-1)*Math.pow(1-i/n,2.4); }
-  const comp=ctx.createDynamicsCompressor();
-  comp.threshold.value=-16; comp.knee.value=10; comp.ratio.value=3.5; comp.attack.value=.005; comp.release.value=.22;
-  const lim=ctx.createWaveShaper();
-  { const n=2048, c=new Float32Array(n); for(let i=0;i<n;i++){ const x=i*2/(n-1)-1, a=Math.abs(x); c[i]=a<=.85?x:Math.sign(x)*(.85+.15*Math.tanh((a-.85)/.15)); } lim.curve=c; lim.oversample='2x'; }
-  const master=ctx.createGain(); master.gain.value=.0001; const trim=ctx.createGain(); trim.gain.value=.94; master.connect(comp); comp.connect(lim); lim.connect(trim); trim.connect(ctx.destination);
-  const rev=ctx.createConvolver(); rev.buffer=ir;
-  const revOut=ctx.createGain(); revOut.gain.value=.8; rev.connect(revOut); revOut.connect(master);
-  const pan=(node,v)=>{ if(!ctx.createStereoPanner) return node; const p=ctx.createStereoPanner(); p.pan.value=v; node.connect(p); return p; };
-  const bus=(level,send,p)=>{ const g=ctx.createGain(); g.gain.value=level; const o=pan(g,p||0); o.connect(master); if(send){ const s=ctx.createGain(); s.gain.value=send; o.connect(s); s.connect(rev); } return g; };
-  const B={dr:bus(1.4,.1),ba:bus(.62,0),gt:bus(.75,.07),cl:bus(.9,.28,-.22),ke:bus(.62,.32,.08),pa:bus(.6,.38),le:bus(.55,.22,.12)};
-  const curve=k=>{ const n=2048, c=new Float32Array(n); for(let i=0;i<n;i++){ const x=i*2/(n-1)-1; c[i]=(1+k)*x/(1+k*Math.abs(x)); } return c; };
-  const chain=p=>{
-    const inp=ctx.createGain(), hp=ctx.createBiquadFilter(), drv=ctx.createGain(), sh=ctx.createWaveShaper(),
-      lp=ctx.createBiquadFilter(), cut=ctx.createBiquadFilter(), pk=ctx.createBiquadFilter(), out=ctx.createGain();
-    hp.type='highpass'; hp.frequency.value=100; drv.gain.value=7; sh.curve=curve(30); sh.oversample='2x';
-    lp.type='lowpass'; lp.frequency.value=4200; lp.Q.value=.8;
-    cut.type='peaking'; cut.frequency.value=420; cut.Q.value=1; cut.gain.value=-4;
-    pk.type='peaking'; pk.frequency.value=1600; pk.Q.value=1.1; pk.gain.value=3;
-    out.gain.value=.3;
-    inp.connect(hp); hp.connect(drv); drv.connect(sh); sh.connect(lp); lp.connect(cut); cut.connect(pk); pk.connect(out);
-    pan(out,p).connect(B.gt);
-    return {inp,lp};
-  };
-  const GL=chain(-.6), GR=chain(.6);
-  const LD=ctx.createGain();
-  { const drv=ctx.createGain(), sh=ctx.createWaveShaper(), lp=ctx.createBiquadFilter(), out=ctx.createGain(),
-      dl=ctx.createDelay(1), fb=ctx.createGain(), dlp=ctx.createBiquadFilter(), wet=ctx.createGain();
-    drv.gain.value=5; sh.curve=curve(18); sh.oversample='2x'; lp.type='lowpass'; lp.frequency.value=3300; out.gain.value=.32;
-    dl.delayTime.value=BEAT*.75; fb.gain.value=.3; dlp.type='lowpass'; dlp.frequency.value=2200; wet.gain.value=.45;
-    LD.connect(drv); drv.connect(sh); sh.connect(lp); lp.connect(out); out.connect(B.le);
-    out.connect(dl); dl.connect(dlp); dlp.connect(fb); fb.connect(dl); dlp.connect(wet); wet.connect(B.le); }
-
-  function session(){
-    const mk=d=>{ const g=ctx.createGain(); g.connect(d); return g; };
-    return {dr:mk(B.dr),ba:mk(B.ba),gl:mk(GL.inp),gr:mk(GR.inp),cl:mk(B.cl),ke:mk(B.ke),pa:mk(B.pa),le:mk(LD)};
-  }
-  function kill(S){
-    const t=ctx.currentTime;
-    for(const c of [GL,GR]) c.lp.frequency.cancelScheduledValues(t);
-    if(!S) return;
-    for(const k in S){
-      const g=S[k];
-      try{ g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(1,t); g.gain.linearRampToValueAtTime(0,t+.04); }catch(e){}
-      setTimeout(()=>{ try{ g.disconnect(); }catch(e){} },150);
-    }
-  }
-
-  // Repeated hits inside one bar share one source and one envelope, so a dense bar stays light on phones.
-  let D=null;
-  function merge(h){ h.sort((a,b)=>a[0]-b[0]); const o=[]; for(const x of h){ const l=o[o.length-1]; if(l&&x[0]-l[0]<.004){ if(x[1]>l[1]) o[o.length-1]=x; } else o.push(x); } return o; }
-  function pulse(p,h,att,rel){
-    for(let i=0;i<h.length;i++){
-      const x=h[i], s=x[0], pk=Math.max(x[1],.0002), nx=i+1<h.length?h[i+1][0]:1e9,
-        a=Math.min(x[4]||att,(nx-s)*.4), end=Math.min(s+(x[2]||0)+(x[3]||rel),nx-.002), hold=Math.min(s+(x[2]||0),end-.004);
-      p.setValueAtTime(.0001,s); p.exponentialRampToValueAtTime(pk,s+a);
-      if(hold>s+a) p.setValueAtTime(pk,hold);
-      p.exponentialRampToValueAtTime(.0001,Math.max(end,s+a+.002));
-    }
-  }
-  function nsrc(st,end,type,f,q,dest){
-    const s=ctx.createBufferSource(), fl=ctx.createBiquadFilter(), g=ctx.createGain();
-    s.buffer=NOISE; s.loop=true; fl.type=type; fl.frequency.value=f; if(q) fl.Q.value=q; g.gain.value=0;
-    s.connect(fl); fl.connect(g); g.connect(dest); s.start(st,R()*1.4); s.stop(end); return g.gain;
-  }
-  function kicksP(S,h){
-    if(!h.length) return; h=merge(h);
-    const st=h[0][0], end=h[h.length-1][0]+.45, o=ctx.createOscillator(), g=ctx.createGain(); g.gain.value=0;
-    for(const x of h){ o.frequency.setValueAtTime(150,x[0]); o.frequency.exponentialRampToValueAtTime(44,x[0]+.12); }
-    pulse(g.gain,h,.003,.37); o.connect(g); g.connect(S.dr); o.start(st); o.stop(end);
-    pulse(nsrc(st,end,'highpass',3000,0,S.dr),h.map(x=>[x[0],x[1]*.25]),.001,.015);
-  }
-  function snaresP(S,h){
-    if(!h.length) return; h=merge(h);
-    const st=h[0][0], end=h[h.length-1][0]+.3, o=ctx.createOscillator(), g=ctx.createGain(); o.type='triangle'; g.gain.value=0;
-    pulse(nsrc(st,end,'bandpass',1900,.8,S.dr),h.map(x=>[x[0],x[1]*.7]),.001,.2);
-    pulse(nsrc(st,end,'highpass',5000,0,S.dr),h.map(x=>[x[0],x[1]*.35]),.001,.09);
-    for(const x of h){ o.frequency.setValueAtTime(230,x[0]); o.frequency.linearRampToValueAtTime(170,x[0]+.06); }
-    pulse(g.gain,h.map(x=>[x[0],x[1]*.5]),.002,.11); o.connect(g); g.connect(S.dr); o.start(st); o.stop(end);
-  }
-  function hatsP(S,h){
-    if(!h.length) return; h=merge(h);
-    pulse(nsrc(h[0][0],h[h.length-1][0]+.4,'highpass',7800,0,S.dr),h.map(x=>[x[0],x[1]*.22,0,x[2]?.3:.045]),.001,.045);
-  }
-  function powersP(S,root,h){
-    if(!h.length) return; h.sort((a,b)=>a[0]-b[0]);
-    for(const [d,side] of [[S.gl,-1],[S.gr,1]]){
-      const off=side>0?.006:0, g=ctx.createGain(); let end=0;
-      for(const x of h) end=Math.max(end,x[0]+off+x[1]+.1);
-      g.gain.value=0; pulse(g.gain,h.map(x=>[x[0]+off,x[2]*.13,Math.max(0,x[1]-.04),.05,x[3]]),.004,.05); g.connect(d);
-      for(const iv of [0,7,12]){ const o=ctx.createOscillator(); o.type='sawtooth'; o.frequency.value=mtof(root+iv); o.detune.value=side*5+R()*6-3; o.connect(g); o.start(h[0][0]+off); o.stop(end); }
-    }
-  }
-  function bassesP(S,m,h){
-    if(!h.length) return; h.sort((a,b)=>a[0]-b[0]);
-    const f=mtof(m), a=ctx.createOscillator(), b=ctx.createOscillator(), fl=ctx.createBiquadFilter(), bg=ctx.createGain(), g=ctx.createGain();
-    a.type='sawtooth'; a.frequency.value=f; b.frequency.value=f; bg.gain.value=.8; fl.type='lowpass'; fl.Q.value=1.5; g.gain.value=0;
-    for(let i=0;i<h.length;i++){ const s=h[i][0], nx=i+1<h.length?h[i+1][0]:1e9; fl.frequency.setValueAtTime(1100,s); fl.frequency.exponentialRampToValueAtTime(420,s+Math.min(.18,(nx-s)*.8)); }
-    pulse(g.gain,h.map(x=>[x[0],x[2]*.42,Math.max(0,x[1]-.03),.06]),.005,.06);
-    a.connect(fl); fl.connect(g); b.connect(bg); bg.connect(g); g.connect(S.ba);
-    let end=0; for(const x of h) end=Math.max(end,x[0]+x[1]+.12);
-    a.start(h[0][0]); b.start(h[0][0]); a.stop(end); b.stop(end);
-  }
-  const kick=(S,t,v)=>{ D.k.push([t,v]); };
-  const snare=(S,t,v)=>{ D.s.push([t,v]); };
-  const hat=(S,t,v,open)=>{ D.h.push([t,v,open]); };
-  const power=(S,t,root,dur,v,att)=>{ D.g.push([t,dur,v,att||.004]); };
-  const bass=(S,t,m,dur,v)=>{ D.b.push([t,dur,v]); };
-
-  function env(g,t,v,a,d){ g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(Math.max(v,.0002),t+a); g.gain.exponentialRampToValueAtTime(.0001,t+a+d); }
-  function noise(t,dur,v,type,f,dest,q){
-    const s=ctx.createBufferSource(), fl=ctx.createBiquadFilter(), g=ctx.createGain();
-    s.buffer=NOISE; fl.type=type; fl.frequency.value=f; if(q) fl.Q.value=q;
-    g.gain.setValueAtTime(Math.max(v,.0002),t); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-    s.connect(fl); fl.connect(g); g.connect(dest); s.start(t,R()*.5); s.stop(t+dur+.05);
-  }
-  const crash=(S,t,v)=>{ noise(t,2.4,v*.36,'highpass',4200,S.dr); noise(t,.9,v*.18,'bandpass',3000,S.dr,.6); };
-  function tom(S,t,f,v){
-    const o=ctx.createOscillator(), g=ctx.createGain();
-    o.frequency.setValueAtTime(f*1.5,t); o.frequency.exponentialRampToValueAtTime(f,t+.06);
-    env(g,t,v*.7,.004,.45); o.connect(g); g.connect(S.dr); o.start(t); o.stop(t+.5);
-    noise(t,.05,v*.15,'bandpass',1200,S.dr,1);
-  }
-  function tone(t,f){ for(const c of [GL,GR]) c.lp.frequency.setValueAtTime(f,t); }
-  function pluck(S,t,m,v,dur){
-    const o=ctx.createOscillator(), fl=ctx.createBiquadFilter(), g=ctx.createGain();
-    o.type='sawtooth'; o.frequency.value=mtof(m); fl.type='lowpass'; fl.Q.value=2;
-    fl.frequency.setValueAtTime(3400,t); fl.frequency.exponentialRampToValueAtTime(650,t+.3);
-    env(g,t,v*.6,.003,dur); o.connect(fl); fl.connect(g); g.connect(S.cl); o.start(t); o.stop(t+dur+.02);
-  }
-  function piano(S,t,m,v,dur){
-    const f=mtof(m), a=ctx.createOscillator(), b=ctx.createOscillator(), bg=ctx.createGain(), fl=ctx.createBiquadFilter(), g=ctx.createGain();
-    a.type='triangle'; a.frequency.value=f; b.frequency.value=f*2.003; bg.gain.value=.3;
-    fl.type='lowpass'; fl.frequency.setValueAtTime(Math.min(9000,f*9),t); fl.frequency.exponentialRampToValueAtTime(Math.max(500,f*2.2),t+.9);
-    a.connect(fl); b.connect(bg); bg.connect(fl); fl.connect(g);
-    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v*.26,t+.004);
-    g.gain.exponentialRampToValueAtTime(v*.1,t+.35); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-    g.connect(S.ke); a.start(t); b.start(t); a.stop(t+dur+.05); b.stop(t+dur+.05);
-  }
-  function bell(S,t,m,v){
-    const f=mtof(m), c=ctx.createOscillator(), mo=ctx.createOscillator(), mg=ctx.createGain(), g=ctx.createGain();
-    c.frequency.value=f; mo.frequency.value=f*3.5;
-    mg.gain.setValueAtTime(f*2.6,t); mg.gain.exponentialRampToValueAtTime(f*.05,t+1.4);
-    mo.connect(mg); mg.connect(c.frequency); env(g,t,v*.11,.003,2.4); c.connect(g); g.connect(S.ke);
-    c.start(t); mo.start(t); c.stop(t+2.5); mo.stop(t+2.5);
-  }
-  function pad(S,t,notes,dur,v){
-    const fl=ctx.createBiquadFilter(), g=ctx.createGain(), a=Math.min(.6,dur*.4), pk=Math.max(v*.05,.0002);
-    fl.type='lowpass'; fl.frequency.value=1500; fl.Q.value=.4;
-    for(const m of notes) for(const d of [-8,8]){ const o=ctx.createOscillator(); o.type='sawtooth'; o.frequency.value=mtof(m); o.detune.value=d; o.connect(fl); o.start(t); o.stop(t+dur+1.2); }
-    fl.connect(g); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(pk,t+a);
-    g.gain.setValueAtTime(pk,t+dur); g.gain.exponentialRampToValueAtTime(.0001,t+dur+1.1); g.connect(S.pa);
-  }
-  function lead(S,t,m,dur,v){
-    const f=mtof(m), o=ctx.createOscillator(), o2=ctx.createOscillator(), o2g=ctx.createGain(), lfo=ctx.createOscillator(), lg=ctx.createGain(), g=ctx.createGain();
-    o.type='sawtooth'; o2.type='square'; o.frequency.value=f; o2.frequency.value=f; o2.detune.value=7; o2g.gain.value=.4;
-    lfo.frequency.value=5.6; lg.gain.setValueAtTime(0,t); lg.gain.linearRampToValueAtTime(f*.012,t+Math.min(.35,dur*.6));
-    lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
-    o.connect(g); o2.connect(o2g); o2g.connect(g);
-    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v*.14,t+.01);
-    g.gain.setValueAtTime(v*.14,t+Math.max(.02,dur-.05)); g.gain.exponentialRampToValueAtTime(.0001,t+dur+.08); g.connect(S.le);
-    for(const x of [o,o2,lfo]){ x.start(t); x.stop(t+dur+.12); }
-  }
-  function riser(S,t,dur,v){
-    const s=ctx.createBufferSource(), fl=ctx.createBiquadFilter(), g=ctx.createGain();
-    s.buffer=NOISE; s.loop=true; fl.type='bandpass'; fl.Q.value=1.2;
-    fl.frequency.setValueAtTime(300,t); fl.frequency.exponentialRampToValueAtTime(7000,t+dur);
-    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v*.22,t+dur*.98); g.gain.exponentialRampToValueAtTime(.0001,t+dur+.03);
-    s.connect(fl); fl.connect(g); g.connect(S.dr); s.start(t); s.stop(t+dur+.05);
-  }
-  function swell(S,t,dur,v){
-    const s=ctx.createBufferSource(), fl=ctx.createBiquadFilter(), g=ctx.createGain();
-    s.buffer=NOISE; s.loop=true; fl.type='highpass'; fl.frequency.value=3500;
-    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v*.3,t+dur); g.gain.linearRampToValueAtTime(0,t+dur+.02);
-    s.connect(fl); fl.connect(g); g.connect(S.dr); s.start(t); s.stop(t+dur+.05);
-  }
-
-  const hats=(S,t,v,open)=>{ for(let k=0;k<8;k++) hat(S,t+k*E8,v*(k%2?.7:1),open&&k===7); };
-  const half=(S,t,v,ghost)=>{ kick(S,t,v*.9); kick(S,t+BEAT*1.5,v*.7); snare(S,t+BEAT*2,v*.8); if(ghost) snare(S,t+BEAT*3.5,v*.18); };
-  const rock=(S,t,v)=>{ kick(S,t,v); kick(S,t+BEAT*1.5,v*.8); kick(S,t+BEAT*2,v*.9); snare(S,t+BEAT,v*.85); snare(S,t+BEAT*3,v*.9); };
-  const fill=(S,t,v)=>{ const f=[0,0,190,190,140,140,100,100]; for(let k=0;k<8;k++){ const tt=t+BEAT*2+k*S16; if(k<2) snare(S,tt,v*(.6+k*.1)); else tom(S,tt,f[k],v*(.6+k*.05)); } };
-  const roll=(S,t,dur,step,v0,v1)=>{ const n=Math.round(dur/step); for(let k=0;k<n;k++) snare(S,t+k*step,v0+(v1-v0)*k/Math.max(1,n-1)); };
-  const heart=(S,t,v)=>{ for(const b of [0,2]){ kick(S,t+b*BEAT,v*.55); kick(S,t+b*BEAT+.19,v*.38); } };
-  const arp=c=>[c.t[0]-12,c.t[0],c.t[1],c.t[2],c.t[0]+12], ARP=[0,1,2,3,4,3,2,1];
-  const cln=c=>[c.g,c.g+7,c.g+12,c.t[1],c.t[2],c.t[1],c.g+12,c.g+7];
-
-  const ST={
-    intro(S,t,c,i){
-      const n=arp(c); for(let k=0;k<8;k++) piano(S,t+k*E8,n[ARP[k]],k?.42:.55,1.8);
-      pad(S,t,c.t,BAR,.5+i*.06);
-      if(i>=4){ tone(t,2600); power(S,t,c.g,BAR-.05,.35+(i-4)*.08,BAR*.85); heart(S,t,.8); }
-      if(i===7){ swell(S,t,BAR,1); for(let k=0;k<4;k++) snare(S,t+BEAT*3+k*S16,.25+k*.12); }
-    },
-    verse1(S,t,c,i){
-      const n=cln(c); for(let k=0;k<8;k++) pluck(S,t+k*E8,n[k],k%2?.5:.62,1);
-      bass(S,t,c.b,BAR-.04,.4); hats(S,t,.7);
-      if(i<8){ kick(S,t,.6); kick(S,t+BEAT*1.5,.4); snare(S,t+BEAT*2,.22); }
-      else { half(S,t,.8,true); pad(S,t,c.t,BAR,.45); }
-      if(i===0) crash(S,t,.35);
-      if(i===15) fill(S,t,.7);
-    },
-    pre(S,t,c,i){
-      tone(t,3600); pad(S,t,c.t,BAR,.6);
-      for(let k=0;k<8;k++) bass(S,t+k*E8,c.b,E8-.03,k%2?.42:.52);
-      if(i<6){ power(S,t,c.g,BAR-.06,.75); if(i%2===0) piano(S,t,c.t[2]+12,.45,2.6); }
-      else for(let k=0;k<8;k++) power(S,t+k*E8,c.g,E8-.03,.75);
-      for(let k=0;k<4;k++) tom(S,t+k*BEAT,82,.55);
-      kick(S,t,.8); kick(S,t+BEAT*2,.7);
-      if(i<6) snare(S,t+BEAT*2,.6); else if(i===6) roll(S,t,BAR,E8,.4,.7); else roll(S,t,BAR,S16,.45,1);
-      if(i===0) crash(S,t,.45);
-      if(i===6) riser(S,t,BAR*2,1);
-    },
-    chorus(S,t,c,i,s){
-      tone(t,4300);
-      if(s.stop&&i===15){ power(S,t,c.g,BAR*1.4,.95); bass(S,t,c.b,BAR*1.3,.6); kick(S,t,1); crash(S,t,.8); pad(S,t,c.t,BAR,.5); return; }
-      for(let k=0;k<8;k++){ power(S,t+k*E8,c.g,E8-.025,k%2?.78:.95); bass(S,t+k*E8,c.b,E8-.03,k%2?.45:.55); }
-      pad(S,t,c.t,BAR,.7); rock(S,t,1); hats(S,t,.9,i%4===3);
-      if(i===0||i===8) crash(S,t,.7);
-      if(i===15) fill(S,t,.85);
-    },
-    inter(S,t,c,i){
-      tone(t,1700);
-      for(let k=0;k<8;k++){ power(S,t+k*E8,c.g,.11,.85); bass(S,t+k*E8,c.b,E8-.03,.5); }
-      half(S,t,.95,true); hats(S,t,.8); pad(S,t,c.t,BAR,.5);
-      for(const [b,m,d] of MEL[i]) lead(S,t+b*BEAT,m,d*BEAT-.02,1);
-      if(i===0) crash(S,t,.6);
-      if(i===3) for(let k=0;k<4;k++) snare(S,t+BEAT*3+k*S16,.4+k*.12);
-    },
-    verse2(S,t,c,i){
-      tone(t,1500);
-      for(let k=0;k<8;k++){ power(S,t+k*E8,c.g,k===0&&i>=8?BEAT*.9:.1,k?.75:.9); bass(S,t+k*E8,c.b,E8-.03,.48); }
-      half(S,t,.95,true); hats(S,t,.8,i>=8&&i%2===1);
-      if(i%2===0) piano(S,t,c.t[2]+12,.38,2.8);
-      if(i>=8) pad(S,t,c.t,BAR,.45);
-      if(i===0) crash(S,t,.5);
-      if(i===15) fill(S,t,.75);
-    },
-    bridge(S,t,c,i){
-      tone(t,3000);
-      piano(S,t,c.b+12,.5,3.2); for(const m of c.t) piano(S,t+.012,m,.36,3);
-      pad(S,t,c.t,BAR,.45);
-      if(i<8) heart(S,t,.75);
-      if(i>=4&&i<8){ const n=[c.t[0]+12,c.t[1]+12,c.t[2]+12,c.t[1]+12]; for(let k=0;k<4;k++) bell(S,t+k*BEAT,n[k],k?.75:.9); }
-      if(i>=4) bass(S,t,c.b,BAR-.05,.42);
-      if(i>=8){ const p=i-8; roll(S,t,BAR,p<2?E8:S16,.18+p*.12,.3+p*.14); for(let k=0;k<4;k++) kick(S,t+k*BEAT,.5+p*.1); power(S,t,c.g,BAR-.05,.45+p*.1,BAR*.7); }
-    },
-    build(S,t,c,i){
-      tone(t,4000);
-      const v=.55+i*.12, last=i===3, n8=last?6:8;
-      if(i<2) for(let k=0;k<4;k++) power(S,t+k*BEAT,c.g,BEAT-.04,v);
-      else for(let k=0;k<n8;k++) power(S,t+k*E8,c.g,E8-.03,v);
-      for(let k=0;k<n8;k++) bass(S,t+k*E8,c.b,E8-.03,.5);
-      for(let k=0;k<(last?3:4);k++) kick(S,t+k*BEAT,.85);
-      roll(S,t,last?BEAT*3:BAR,S16,.35+i*.15,.5+i*.15);
-      pad(S,t,c.t,last?BEAT*3:BAR,.6);
-      if(i===0||i===2) crash(S,t,.5+i*.1);
-      if(i===0) riser(S,t,BAR*4-BEAT,1.1);
-      if(last) swell(S,t+BEAT*2,BEAT,.9);
-    },
-    final(S,t,c,i){
-      tone(t,4600);
-      if(i===15){ power(S,t,c.g,BAR*1.6,1); bass(S,t,c.b,BAR*1.5,.6); kick(S,t,1); crash(S,t,.9); piano(S,t,c.b+12,.6,4); for(const m of c.t) piano(S,t,m+12,.4,3.6); pad(S,t,c.t,BAR,.6); return; }
-      for(let k=0;k<8;k++){ power(S,t+k*E8,c.g,E8-.025,k%2?.82:1); bass(S,t+k*E8,c.b,E8-.03,k%2?.48:.58); }
-      pad(S,t,c.t,BAR,.8);
-      for(const b of [0,2]) for(const m of c.t) piano(S,t+b*BEAT,m+12,.24,1.2);
-      rock(S,t,1.05); kick(S,t+BEAT*.5,.6); kick(S,t+BEAT*3.5,.7); hats(S,t,.9,true);
-      if(i%4===0) crash(S,t,.8);
-      if(i>=8) lead(S,t,c.t[2]+12,BAR-.05,.9);
-      if(i===14) fill(S,t,.9);
-    },
-    outro(S,t,c,i){
-      if(i<12){ const n=arp(c), f=1-i*.03; for(let k=0;k<8;k++) piano(S,t+k*E8,n[ARP[k]],(k?.55:.7)*f,1.8); }
-      else { piano(S,t,c.b+12,.7,3.4); for(const m of c.t) piano(S,t+.015,m,.5,3.2); }
-      if(i<14) pad(S,t,c.t,BAR,.6-i*.025);
-      if(i<8) heart(S,t,.45);
-      if(i>=8&&i<12){ const n=cln(c); for(let k=0;k<8;k+=2) pluck(S,t+k*E8,n[k]+12,.3,1.2); }
-      if(i===14) piano(S,t,c.b,.85,5);
-    },
-    end(){}
-  };
-  function schedule(S,bar,t){
-    const s=secAt(bar), i=bar-s.start, key=s.keys?s.keys[i]:(s.key||0), [b,g,tr]=CH[s.ch[i]];
-    D={k:[],s:[],h:[],g:[],b:[]};
-    ST[s.st](S,t,{b:b+key,g:g+key,t:tr.map(x=>x+key)},i,s);
-    kicksP(S,D.k); snaresP(S,D.s); hatsP(S,D.h); powersP(S,g+key,D.g); bassesP(S,b+key,D.b);
-  }
-  return {LEVEL,master,session,kill,schedule,B};
-}
-/*END ENGINE*/
-
-const MOOD={intro:'quiet',verse1:'verse',verse2:'verse',pre:'pre',chorus:'chorus',inter:'chorus',bridge:'bridge',build:'build',final:'final',outro:'outro',end:'outro'};
-const $=id=>document.getElementById(id);
-const art=$('art'), go=$('go'), goLabel=$('goLabel'), hint=$('hint'), pp=$('pp'), nowEl=$('now'), timeEl=$('time'), seek=$('seek');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DUR=TOTAL*BAR, END_BAR=SEC[SEC.length-1].start;
-const lines=[...document.querySelectorAll('.ln')].map(el=>({el,b:+el.dataset.b}));
-let ctx=null, eng=null, S=null, keep=null, state='idle', songStart=0, nextBar=0, timer=0, startBar=0, pendingBar=null,
-  dragging=false, followUntil=0, lastLine=-2, booted=false;
+const D=window.LAGU;
+const $=i=>document.getElementById(i), B=document.body, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const T=Object.fromEntries(D.secs), DUR=D.dur;
+/* warna lampu dan nama bagian menurut waktu */
+const LAMPU=[[0,'awal'],[T.v1a,'cermin'],[T.riff1,'dingin'],[T.pre1,'senja'],[T.cho1,'merah'],[T.riff2,'senja'],[T.v2a,'dingin'],[T.v2b,'lilin'],[T.v2c,'senja'],[T.cho2,'merah'],[T.bra,'luka'],[T.brb,'hening'],[T.brc,'bara'],[T.fin,'api'],[T.stop,'redup'],[T.out3,'lilin'],[T.out4,'padam']];
+const NAMA=[[0,'Pembuka'],[T.v1a,'Verse I — The Mirror'],[T.pre1,'Pre-Chorus — The Disappearance'],[T.cho1,'Chorus — The Lovers'],[T.riff2,'Interlude'],[T.v2a,'Verse II — The Disenchantment'],[T.pre2,'Pre-Chorus — The Disappearance'],[T.cho2,'Chorus — The Lovers'],[T.bra,'Bridge — December 31'],[T.build,'Final Chorus — The Last Confession'],[T.out1,'Outro — The Farewell']];
+const pada=(L,t)=>{ let r=L[0][1]; for(const x of L){ if(x[0]>t+.001) break; r=x[1]; } return r; };
 const fmt=s=>{ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
-seek.max=DUR.toFixed(1);
-$('ticks').innerHTML=SEC.slice(1,-1).map(s=>'<i style="left:calc(8px + (100% - 16px) * '+(s.start/TOTAL).toFixed(4)+')"></i>').join('');
 
-function silentWav(){
-  const n=800, buf=new ArrayBuffer(44+n), v=new DataView(buf), w=(o,s)=>{ for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i)); };
-  w(0,'RIFF'); v.setUint32(4,36+n,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
-  v.setUint32(24,8000,true); v.setUint32(28,8000,true); v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,'data'); v.setUint32(40,n,true);
-  for(let i=0;i<n;i++) v.setUint8(44+i,128);
-  return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
+/* pecah lirik menjadi kata; teksnya sendiri tidak diubah */
+const lines=[...document.querySelectorAll('.ln')].map((el,i)=>{
+  const w=[], tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.tanda')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}), tn=[];
+  while(tw.nextNode()) tn.push(tw.currentNode);
+  for(const n of tn){ const f=document.createDocumentFragment(); for(const p of n.data.split(/(\s+)/)){ if(!p) continue; if(/^\s+$/.test(p)){ f.append(p); continue; } const s=document.createElement('span'); s.className='k'; s.textContent=p; w.push(s); f.append(s); } n.replaceWith(f); }
+  const d=D.lines[i]; return {el,w,t0:d[0],t1:d[1],wt:d[2],n:d[3],lampu:pada(LAMPU,d[0]+.3)};
+});
+const AKHIR=lines.findIndex(l=>l.t0>=T.out1-.5), NYALA=lines.slice(0,AKHIR).reduce((s,l)=>s+l.n,0), SISA=lines.slice(AKHIR).reduce((s,l)=>s+l.n,0);
+/* setiap suku kata yang dinyanyikan menyalakan satu nisan; di outro semuanya padam lagi */
+function jumlah(t){
+  let a=0,b=0;
+  for(let i=0;i<lines.length;i++){ const l=lines[i]; if(t<=l.t0) break; const k=Math.min(1,(t-l.t0)/(l.t1-l.t0))*l.n; if(i<AKHIR) a+=k; else b+=k; }
+  return Math.round(t<T.out1?a:NYALA*Math.pow(1-b/SISA,1.4)+(b<SISA?1:0));
 }
-function ensure(){
-  if(ctx) return true;
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC){ hint.textContent='Browser ini tidak bisa memutar musiknya, tapi liriknya tetap bisa dibaca.'; return false; }
-  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
-  try{ ctx=new AC({latencyHint:'playback'}); }catch(e){ ctx=new AC(); }
-  try{ keep=new Audio(silentWav()); keep.loop=true; }catch(e){ keep=null; }
-  eng=makeEngine(ctx);
-  return true;
+function tenaga(t){ const x=Math.max(0,t*2), i=Math.min(D.energy.length-1,x|0), j=Math.min(D.energy.length-1,i+1); return D.energy[i]+(D.energy[j]-D.energy[i])*(x-i); }
+
+/* ---------- seribu nisan ---------- */
+const cv=$('makam'), g=cv.getContext('2d'); let kursi=[], dasar=null, W=0, H=0, dpr=1, nBaris=1;
+const acak=(s=>()=>(s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>14)>>>0)/4294967296))(1231);
+const glow=document.createElement('canvas'); { glow.width=glow.height=64; const c=glow.getContext('2d'), r=c.createRadialGradient(32,32,0,32,32,32); r.addColorStop(0,'rgba(255,205,130,.95)'); r.addColorStop(.18,'rgba(255,170,85,.5)'); r.addColorStop(.5,'rgba(255,130,60,.13)'); r.addColorStop(1,'rgba(255,120,50,0)'); c.fillStyle=r; c.fillRect(0,0,64,64); }
+function susun(){
+  dpr=Math.min(2,devicePixelRatio||1); W=cv.clientWidth; H=cv.clientHeight; if(!W||!H) return;
+  const n=Math.round(Math.max(13,Math.min(25,27-W/115))), rasio=W<600?5:4.2, q=Math.pow(rasio,1/(n-1));
+  let lo=1, hi=200; for(let k=0;k<40;k++){ const c=(lo+hi)/2; let s=0; for(let r=0;r<n;r++) s+=Math.floor(W/(c*q**r)); if(s>=1000) lo=c; else hi=c; }
+  const c=lo, isi=[]; let tot=0, tinggi=0; for(let r=0;r<n;r++){ isi[r]=Math.floor(W/(c*q**r)); tot+=isi[r]; tinggi+=q**r; }
+  for(let r=0;tot>1000;r=(r+1)%n){ isi[r]--; tot--; }
+  nBaris=n-1; kursi=[]; let y=26; const maks=c*q**(n-1), v=(H-26-maks*.25)/tinggi;
+  for(let r=0;r<n;r++){ const s=c*q**r; y+=v*q**r; const x0=W/2-(isi[r]-1)*s/2+(r%2?s/4:-s/4);
+    for(let k=0;k<isi[r];k++){ const x=x0+k*s+(acak()-.5)*s*.14; kursi.push({x,y:y+(acak()-.5)*s*.07,s,r,m:(acak()-.5)*.11,h:.9+acak()*.26,f:acak()*6.3,w:1.6+acak()*2.4,j:r/n*.6+Math.abs(x-W/2)/W*.35+acak()*.85}); } }
+  const urut=[...kursi].sort((a,b)=>a.j-b.j); urut.forEach((k,i)=>k.no=i);
+  dasar=document.createElement('canvas'); dasar.width=cv.width=Math.round(W*dpr); dasar.height=cv.height=Math.round(H*dpr);
+  const d=dasar.getContext('2d'); d.scale(dpr,dpr);
+  { const f=d.createLinearGradient(0,20,0,H); f.addColorStop(0,'rgba(9,4,6,0)'); f.addColorStop(.16,'rgba(9,4,6,.55)'); f.addColorStop(1,'rgba(9,4,6,.97)'); d.fillStyle=f; d.fillRect(0,20,W,H-20); }
+  for(const k of kursi){ const w=k.s*.68, h=k.s*1.05*k.h, dekat=k.r/(n-1); d.save(); d.translate(k.x,k.y); d.rotate(k.m);
+    const p=new Path2D(); p.moveTo(-w/2,h*.6); p.lineTo(-w/2,-h*.42+w*.42); p.quadraticCurveTo(-w/2,-h*.52,0,-h*.52); p.quadraticCurveTo(w/2,-h*.52,w/2,-h*.42+w*.42); p.lineTo(w/2,h*.6); p.closePath();
+    d.fillStyle=`rgba(${20-10*dekat},${9-5*dekat},${11-5*dekat},${.7+.28*dekat})`; d.fill(p); const a=Math.max(.09,.62-Math.abs(W*.7-k.x)/W*.72)*(1-.5*dekat);
+    d.strokeStyle=`rgba(255,205,150,${a})`; d.lineWidth=Math.max(.6,k.s*.035); d.beginPath(); d.moveTo(-w*.47,-h*.3); d.quadraticCurveTo(-w*.46,-h*.5,0,-h*.505); d.quadraticCurveTo(w*.3,-h*.5,w*.42,-h*.4); d.stroke(); d.restore(); }
+  gambar(waktu(),true);
 }
-function wake(){
-  try{ const p=ctx.resume(); if(p&&p.catch) p.catch(()=>{}); }catch(e){}
-  if(keep){ try{ const p=keep.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
+let lit=-1;
+function gambar(t,paksa){
+  if(!dasar) return; const n=state==='idle'?0:state==='ended'?0:jumlah(t); if(!paksa&&n===0&&lit===0) return; lit=n;
+  g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,cv.width,cv.height); g.drawImage(dasar,0,0); if(!n) return;
+  g.setTransform(dpr,0,0,dpr,0,0); g.globalCompositeOperation='lighter'; const e=.5+.5*tenaga(t);
+  for(const k of kursi){ if(k.no>=n) continue; const u=reduce?1:.82+.18*Math.sin(t*k.w+k.f), y=k.y-k.s*.62, r=k.s*(1.25+.75*e); g.globalAlpha=(.2+.42*e)*u*(.5+.5*k.r/nBaris); g.drawImage(glow,k.x-r,y-r,2*r,2*r); g.globalAlpha=(.55+.45*e)*u; g.fillStyle='#ffdca0'; const a=Math.max(.62,k.s*.07), b=Math.max(.9,k.s*.16); g.beginPath(); g.ellipse(k.x,y,a,b*u,0,0,6.283); g.fill(); }
+  g.globalAlpha=1; g.globalCompositeOperation='source-over';
 }
-function tick(){
-  if(state!=='playing') return;
-  const ahead=ctx.currentTime+2;
-  while(nextBar<TOTAL&&songStart+nextBar*BAR<ahead){ eng.schedule(S,nextBar,songStart+nextBar*BAR); nextBar++; }
-}
-function restart(bar){
-  eng.kill(S); S=eng.session();
-  const now=ctx.currentTime, m=eng.master.gain;
-  songStart=now+.1-bar*BAR; nextBar=bar;
-  m.cancelScheduledValues(now); m.setValueAtTime(.0001,now); m.exponentialRampToValueAtTime(eng.LEVEL,now+.25);
-  lastLine=-2; tick();
+
+/* ---------- pemutar ---------- */
+const A=$('a'), seek=$('seek'), go=$('go'), pp=$('pp'), gel=$('gel'), gg=gel.getContext('2d');
+let state='idle', mulai=0, seret=false, ikutLagi=0, kini=-2, naik=false, ct=0, cts=0, loop=0, lastG=0, putusWarn=false;
+seek.max=Math.floor(DUR);
+function waktu(){ if(state==='idle') return mulai; if(state==='ended') return DUR; const c=A.currentTime; if(c!==ct){ ct=c; cts=performance.now(); } return A.paused||A.seeking?c:Math.min(c+.35,ct+(performance.now()-cts)/1000); }
+function ukirGel(t){
+  const w=gel.clientWidth, h=gel.clientHeight, d=Math.min(2,devicePixelRatio||1); if(!w) return;
+  if(gel.width!==Math.round(w*d)){ gel.width=Math.round(w*d); gel.height=Math.round(h*d); }
+  gg.setTransform(d,0,0,d,0,0); gg.clearRect(0,0,w,h); const n=Math.floor(w/5), nm=NAMA.findIndex((x,i)=>t>=x[0]-.001&&(i===NAMA.length-1||t<NAMA[i+1][0]-.001)), a=NAMA[nm][0], b=nm+1<NAMA.length?NAMA[nm+1][0]:DUR;
+  for(let i=0;i<n;i++){ const s=i/n*DUR, e=(i+1)/n*DUR; let m=0,c=0; for(let k=Math.floor(s*2);k<=e*2&&k<D.energy.length;k++){ m+=D.energy[k]; c++; } m=c?m/c:0; const y=3+Math.pow(m,1.5)*(h-4);
+    gg.fillStyle=(s+e)/2<=t&&state!=='idle'?'#ffc873':(s+e)/2>=a&&(s+e)/2<b&&state!=='idle'?'rgba(245,234,219,.62)':'rgba(245,234,219,.32)'; gg.beginPath(); gg.moveTo(i*5,h); gg.lineTo(i*5,h-y+1.7); gg.quadraticCurveTo(i*5,h-y,i*5+1.75,h-y); gg.quadraticCurveTo(i*5+3.5,h-y,i*5+3.5,h-y+1.7); gg.lineTo(i*5+3.5,h); gg.fill(); }
 }
 function ui(){
-  const on=state==='playing';
-  pp.classList.toggle('on',on); go.classList.toggle('on',on);
-  pp.setAttribute('aria-label',on?'Jeda':'Putar');
-  goLabel.textContent=on?'Jeda':state==='paused'?'Lanjutkan':state==='ended'?'Putar lagi':'Putar lagu';
-  go.setAttribute('aria-label',goLabel.textContent);
-  hint.textContent=state==='ended'?'Lilinnya padam. Putar lagi?':'Nyalakan suara. Lirik menyala mengikuti musik.';
+  const on=state==='playing'; pp.classList.toggle('main',on); go.classList.toggle('main',on); B.classList.toggle('putar',on||state==='paused');
+  pp.setAttribute('aria-label',on?'Jeda':'Putar'); $('goLabel').textContent=on?'Jeda':state==='paused'?'Lanjutkan':state==='ended'?'Putar lagi':mulai>1?'Putar dari '+pada(NAMA,mulai+.2).split(' — ').pop():'Putar lagu';
 }
+function gagal(){ $('ket').textContent='Lagunya tidak bisa dimuat. Periksa koneksi, lalu tekan putar lagi.'; state='idle'; ui(); }
 function play(){
-  if(!ensure()) return;
-  wake();
-  const was=state, from=was==='paused'?pendingBar:(was==='ended'?0:startBar);
-  state='playing'; pendingBar=null;
-  if(was!=='paused'||from!=null) restart(from); else tick();
-  if(!timer) timer=setInterval(tick,200);
-  ui();
+  if(state==='ended'){ A.currentTime=0; mulai=0; } else if(state==='idle'&&mulai>0) setel(mulai);
+  state='playing'; naik=false; ui(); const p=A.play(); if(p) p.catch(e=>{ if(e.name!=='AbortError') gagal(); }); jalan(); media();
 }
-function pause(){
-  state='paused'; pendingBar=null; ui();
-  try{ const p=ctx.suspend(); if(p&&p.catch) p.catch(()=>{}); }catch(e){}
-  if(keep) keep.pause();
-}
+function pause(){ A.pause(); state='paused'; ui(); tampil(true); }
 const toggle=()=>state==='playing'?pause():play();
-function jump(bar){
-  bar=Math.max(0,Math.min(END_BAR-1,bar|0));
-  if(state==='playing') restart(bar);
-  else if(state==='paused'){ pendingBar=bar; play(); }
-  else { startBar=bar; state='idle'; play(); }
-}
-function seekTo(bar){
-  bar=Math.max(0,Math.min(END_BAR-1,bar|0));
-  if(state==='playing') restart(bar);
-  else if(state==='paused') pendingBar=bar;
-  else { state='idle'; startBar=bar; ui(); }
-  lastLine=-2;
-}
-function finish(){
-  state='ended'; startBar=0; pendingBar=null; ui();
-  try{ const p=ctx.suspend(); if(p&&p.catch) p.catch(()=>{}); }catch(e){}
-  if(keep) keep.pause();
-}
-function position(){
-  if(state==='playing') return Math.max(0,ctx.currentTime-songStart);
-  if(state==='paused') return pendingBar!=null?pendingBar*BAR:Math.max(0,ctx.currentTime-songStart);
-  if(state==='ended') return DUR;
-  return startBar*BAR;
-}
+function setel(t){ const f=()=>{ A.currentTime=t; }; if(A.readyState>=1) f(); else A.addEventListener('loadedmetadata',f,{once:true}); ct=t; cts=performance.now(); }
+function ke(t,main){ t=Math.max(0,Math.min(DUR-1,t)); kini=-2; naik=false; if(state==='idle'){ mulai=t; } else { if(state==='ended') state='paused'; setel(t); } if(main) play(); else { ui(); tampil(true); } }
+A.addEventListener('ended',()=>{ state='ended'; mulai=0; ui(); tampil(true); });
+A.addEventListener('pause',()=>{ if(state==='playing'&&!A.ended&&!A.seeking&&!ganti){ state='paused'; ui(); } });
+A.addEventListener('play',()=>{ if(state==='paused'){ state='playing'; ui(); jalan(); } });
+A.addEventListener('error',()=>{ if(state==='playing') gagal(); });
+function media(){ if(!('mediaSession' in navigator)||media.ok) return; media.ok=1; try{ navigator.mediaSession.metadata=new MediaMetadata({title:'Seribu Makam di Bawah Namaku',artwork:[{src:'og.jpg',sizes:'1200x630',type:'image/jpeg'}]}); navigator.mediaSession.setActionHandler('seekto',e=>ke(e.seekTime,state==='playing')); }catch(e){} }
+let ganti=false;
+for(const r of document.querySelectorAll('[name=versi]')) r.addEventListener('change',()=>{
+  const t=waktu(), on=state==='playing'; $('ket').textContent=r.value==='melodi'?'Vokalnya belum direkam. Untuk sementara melodinya dimainkan gitar.':'Tanpa melodi. Versi ini bisa dipakai untuk latihan atau merekam vokal.';
+  ganti=true; A.src='audio/'+(r.value==='melodi'?'demo-dengan-melodi':'demo-instrumental')+'.mp3'; if(state!=='idle'){ setel(t); } if(on){ const p=A.play(); if(p) p.then(()=>{ganti=false}).catch(e=>{ ganti=false; if(e.name!=='AbortError') gagal(); }); } else ganti=false;
+});
 
-const cv=$('fx'), g2=cv.getContext('2d'), P=[], WANT={quiet:0,verse:14,pre:26,chorus:34,bridge:12,build:28,final:46,outro:10};
-let W=0, H=0, lastTs=0, dirty=false;
-function size(){ const d=Math.min(2,window.devicePixelRatio||1); W=innerWidth; H=innerHeight; cv.width=Math.round(W*d); cv.height=Math.round(H*d); g2.setTransform(d,0,0,d,0,0); dirty=true; }
-addEventListener('resize',size); size();
-function spawn(m){
-  const r=Math.random(), kind=m==='chorus'?(r<.7?'petal':'ash'):m==='final'?(r<.55?'petal':'ember'):(m==='bridge'||m==='build')?'ember':'ash', up=kind==='ember';
-  P.push({kind,x:Math.random()*W,y:up?H+8:-8,s:kind==='petal'?4+Math.random()*4:up?1.1+Math.random()*1.5:1+Math.random()*1.8,
-    vx:(Math.random()-.5)*14,vy:up?-(22+Math.random()*34):kind==='petal'?26+Math.random()*30:12+Math.random()*20,
-    rot:Math.random()*6.3,vr:(Math.random()-.5)*2.4,ph:Math.random()*6.3,a:0});
+/* ---------- tampilan per saat ---------- */
+function gulir(el,rasio){ const r=el.getBoundingClientRect(), v=innerHeight-H-$('pp').closest('.bar').offsetHeight; scrollTo({top:Math.max(0,scrollY+r.top+r.height/2-v*(rasio||.47)),behavior:reduce?'auto':'smooth'}); }
+function tampil(paksa){
+  const t=waktu(), aktif=state!=='idle'; if(!seret){ seek.value=Math.round(t); $('time').textContent=fmt(t)+' / '+fmt(DUR); seek.setAttribute('aria-valuetext',fmt(t)+', '+pada(NAMA,t)); ukirGel(t); }
+  let nm=state==='idle'&&!mulai?'Siap diputar':state==='ended'?'Selesai':pada(NAMA,t+.2); if(W<520) nm=nm.split(' — ').pop(); if($('now').textContent!==nm) $('now').textContent=nm;
+  if(state==='playing'||state==='paused'){ const w=pada(LAMPU,t); if(B.dataset.lampu!==w) B.dataset.lampu=w; } else sorotGulir();
+  let li=-1; if(aktif&&state!=='ended') for(let i=0;i<lines.length;i++) if(t>=lines[i].t0-.12&&(i===lines.length-1?t<lines[i].t1+1.2:t<Math.max(lines[i].t1+.35,Math.min(lines[i+1].t0-.12,lines[i].t1+1.5)))){ li=i; if(i+1<lines.length&&t>=lines[i+1].t0-.12) continue; break; }
+  if(li!==kini){ kini=li; for(let i=0;i<lines.length;i++){ const l=lines[i]; l.el.classList.toggle('kini',i===li); l.el.classList.toggle('lalu',aktif&&t>l.t1&&i!==li); if(i!==li) for(const s of l.w) s.classList.remove('s'); }
+    if(li>=0&&state==='playing'&&performance.now()>ikutLagi) gulir(lines[li].el); }
+  if(li>=0){ const l=lines[li]; for(let k=0;k<l.w.length;k++) l.w[k].classList.toggle('s',t>=l.wt[k]-.05); }
+  if(state==='playing'&&t>=T.end&&!naik){ naik=true; if(performance.now()>ikutLagi) scrollTo({top:0,behavior:reduce?'auto':'smooth'}); }
+  $('panggung').classList.toggle('padam',state==='ended'||(state==='playing'||state==='paused')&&t>=T.end+5.2);
+  if(paksa) gambar(t,true);
 }
-function fx(ts,m){
-  const dt=Math.min(.05,Math.max(0,(ts-lastTs)/1000)); lastTs=ts;
-  if(reduce) return;
-  if(m&&P.length<(WANT[m]||0)&&Math.random()<.2) spawn(m);
-  if(!P.length&&!dirty) return;
-  g2.clearRect(0,0,W,H); dirty=P.length>0;
-  for(let k=P.length-1;k>=0;k--){
-    const p=P[k]; p.ph+=dt; p.x+=(p.vx+Math.sin(p.ph*1.3)*10)*dt; p.y+=p.vy*dt; p.rot+=p.vr*dt; p.a=Math.min(1,p.a+dt);
-    if(p.y>H+20||p.y<-24){ P.splice(k,1); continue; }
-    g2.save(); g2.translate(p.x,p.y); g2.rotate(p.rot);
-    if(p.kind==='petal'){ g2.fillStyle='rgba(150,18,40,'+(.75*p.a).toFixed(3)+')'; g2.beginPath(); g2.ellipse(0,0,p.s,p.s*.6,0,0,6.283); g2.fill(); }
-    else if(p.kind==='ember'){ g2.fillStyle='rgba(255,190,110,'+(.85*p.a*(.55+.45*Math.sin(p.ph*9))).toFixed(3)+')'; g2.beginPath(); g2.arc(0,0,p.s,0,6.283); g2.fill(); }
-    else { g2.fillStyle='rgba(196,184,178,'+(.4*p.a).toFixed(3)+')'; g2.fillRect(-p.s,-p.s*.5,p.s*2,p.s); }
-    g2.restore();
-  }
-}
+function jalan(){ if(loop) return; const f=ts=>{ if(state!=='playing'){ loop=0; tampil(true); return; } tampil(); if(ts-lastG>60){ lastG=ts; gambar(waktu()); } loop=requestAnimationFrame(f); }; loop=requestAnimationFrame(f); }
+/* saat tidak diputar, lampu mengikuti bagian yang sedang dibaca */
+function sorotGulir(){ if(state==='playing'||state==='paused') return; const m=(innerHeight-H-76)*.55; let w='awal'; for(const l of lines){ const r=l.el.getBoundingClientRect(); if(r.top<m) w=l.lampu; else break; } if(B.dataset.lampu!==w) B.dataset.lampu=w; }
+let tg=0; addEventListener('scroll',()=>{ if(!tg) tg=requestAnimationFrame(()=>{ tg=0; sorotGulir(); }); },{passive:true});
 
-function frame(ts){
-  const p=position(), bar=p/BAR, s=secAt(Math.min(TOTAL-1,Math.floor(bar)));
-  if(!dragging){ seek.value=p.toFixed(1); seek.style.setProperty('--p',(p/DUR*100).toFixed(2)+'%'); timeEl.textContent=fmt(p)+' / '+fmt(DUR); }
-  const label=state==='idle'&&p===0?'Siap diputar':state==='ended'?'Selesai':s.name;
-  if(nowEl.textContent!==label) nowEl.textContent=label;
-  const mood=MOOD[s.st]; if(document.body.dataset.mood!==mood) document.body.dataset.mood=mood;
-  let li=-1;
-  if(state!=='idle'||p>0) for(let k=0;k<lines.length;k++){ const b=lines[k].b; if(b<=bar&&bar<b+2){ li=k; break; } }
-  if(li!==lastLine){
-    const live=state==='playing'||state==='paused';
-    for(let k=0;k<lines.length;k++){ const L=lines[k]; L.el.classList.toggle('on',k===li); L.el.classList.toggle('past',live&&L.b+2<=bar); }
-    if(li>=0&&state==='playing'&&performance.now()>followUntil) lines[li].el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
-    lastLine=li;
-  }
-  art.classList.toggle('out',state==='ended'||(state==='playing'&&bar>=END_BAR));
-  if(state==='playing'&&p>=DUR) finish();
-  fx(ts,state==='playing'?mood:null);
-  requestAnimationFrame(frame);
-}
-
-go.addEventListener('click',toggle);
-pp.addEventListener('click',toggle);
-$('again').addEventListener('click',()=>jump(0));
-for(const b of document.querySelectorAll('.jump')) b.addEventListener('click',()=>jump(+b.dataset.b));
-seek.addEventListener('input',()=>{ dragging=true; const v=+seek.value; seek.style.setProperty('--p',(v/DUR*100).toFixed(2)+'%'); timeEl.textContent=fmt(v)+' / '+fmt(DUR); });
-seek.addEventListener('change',()=>{ dragging=false; seekTo(Math.floor(+seek.value/BAR)); });
-for(const ev of ['wheel','touchmove']) addEventListener(ev,()=>{ followUntil=performance.now()+5000; },{passive:true});
-addEventListener('keydown',e=>{ if(e.code==='Space'&&e.target===document.body){ e.preventDefault(); toggle(); } });
-
-const hot=window.claude&&window.claude.hot;
-try{ if(hot&&hot.snapshot) hot.snapshot(()=>({b:state==='playing'||state==='paused'?Math.floor(position()/BAR):startBar})); }catch(e){}
-const boot=d=>{ if(booted) return; booted=true; startBar=Math.max(0,Math.min(END_BAR-1,(d&&d.b)|0)); ui(); requestAnimationFrame(frame); };
-try{ if(hot&&hot.ready) hot.ready(boot); else boot((hot&&hot.data)||{}); }catch(e){ boot({}); }
-setTimeout(()=>boot({}),1500);
+go.addEventListener('click',toggle); pp.addEventListener('click',toggle);
+for(const b of document.querySelectorAll('.jump')) b.addEventListener('click',()=>{ ikutLagi=0; ke(+b.dataset.t,true); });
+seek.addEventListener('input',()=>{ seret=true; const v=+seek.value; $('time').textContent=fmt(v)+' / '+fmt(DUR); $('now').textContent=pada(NAMA,v); ukirGel(v); });
+seek.addEventListener('change',()=>{ seret=false; ikutLagi=0; ke(+seek.value,state==='playing'); if(state!=='playing'){ const l=lines.findLast?lines.findLast(l=>l.t0<=+seek.value+.5):null; if(l) gulir(l.el); } });
+for(const ev of ['wheel','touchmove']) addEventListener(ev,()=>{ ikutLagi=performance.now()+5000; },{passive:true});
+addEventListener('keydown',e=>{ if(e.code==='Space'&&e.target===B){ e.preventDefault(); toggle(); } });
+$('arah').addEventListener('click',e=>{ const on=B.classList.toggle('arahan'); e.currentTarget.setAttribute('aria-pressed',on); e.currentTarget.textContent=on?'Sembunyikan arahan musik':'Tampilkan arahan musik'; });
+new ResizeObserver(()=>{ if(cv.clientWidth!==W||cv.clientHeight!==H) susun(); ukirGel(waktu()); }).observe(cv);
+{ const j=location.hash&&document.querySelector('[id="'+CSS.escape(location.hash.slice(1))+'"] .jump'); if(j) mulai=+j.dataset.t; }
+susun(); ui(); tampil(true); if(document.fonts) document.fonts.ready.then(()=>ukirGel(waktu()));
 }
 </script>
 </body>
