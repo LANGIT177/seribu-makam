@@ -291,7 +291,8 @@ const $=i=>document.getElementById(i), B=document.body, reduce=matchMedia('(pref
 const T=Object.fromEntries(D.secs), DUR=D.dur;
 /* warna lampu dan nama bagian menurut waktu */
 const LAMPU=[[0,'awal'],[T.v1a,'cermin'],[T.riff1,'dingin'],[T.pre1,'senja'],[T.cho1,'merah'],[T.riff2,'senja'],[T.v2a,'dingin'],[T.v2b,'lilin'],[T.v2c,'senja'],[T.cho2,'merah'],[T.bra,'luka'],[T.brb,'hening'],[T.brc,'bara'],[T.fin,'api'],[T.stop,'redup'],[T.out3,'lilin'],[T.out4,'padam']];
-const NAMA=[[0,'Pembuka'],[T.v1a,'Verse I — The Mirror'],[T.pre1,'Pre-Chorus — The Disappearance'],[T.cho1,'Chorus — The Lovers'],[T.riff2,'Interlude'],[T.v2a,'Verse II — The Disenchantment'],[T.pre2,'Pre-Chorus — The Disappearance'],[T.cho2,'Chorus — The Lovers'],[T.bra,'Bridge — December 31'],[T.build,'Final Chorus — The Last Confession'],[T.out1,'Outro — The Farewell']];
+const awal=i=>D.lines[i][0]-.15;   /* bagian dimulai dari suku kata pertamanya, yang sering jatuh sebelum ketukan satu */
+const NAMA=[[0,'Pembuka'],[awal(0),'Verse I — The Mirror'],[awal(8),'Pre-Chorus — The Disappearance'],[awal(12),'Chorus — The Lovers'],[T.riff2,'Interlude'],[awal(20),'Verse II — The Disenchantment'],[awal(28),'Pre-Chorus — The Disappearance'],[awal(32),'Chorus — The Lovers'],[T.bra,'Bridge — December 31'],[T.build,'Final Chorus — The Last Confession'],[T.out1,'Outro — The Farewell']];
 const pada=(L,t)=>{ let r=L[0][1]; for(const x of L){ if(x[0]>t+.001) break; r=x[1]; } return r; };
 const fmt=s=>{ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
 
