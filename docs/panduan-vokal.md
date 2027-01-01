@@ -146,5 +146,5 @@ Kalau suara serak tidak membaik setelah dua minggu, periksakan ke dokter ([anjur
 ## Menemukan suara sendiri
 
 - Dengarkan referensinya untuk keberanian dan dinamikanya, lalu jangan didengar lagi seminggu sebelum rekaman.
-- Nyanyikan dengan pelafalan Indonesia yang wajar. Jangan memakai logat Inggris.
+- Nyanyikan versi Indonesia dengan pelafalan Indonesia yang wajar. Jangan memakai logat Inggris. Pengucapan versi Inggris ada di [Versi Inggris](https://langit177.github.io/seribu-makam/produksi.html#inggris).
 - Kalau sebuah baris terdengar seperti orang lain, ucapkan dulu baris itu sebagai kalimat biasa, lalu nyanyikan dengan tekanan yang sama.

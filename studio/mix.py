@@ -1,123 +1,99 @@
 # -*- coding: utf-8 -*-
-import numpy as np, sys, json, gc, subprocess
-from scipy.signal import resample_poly
-from numba import njit
+"""Mix dan master. Prinsip versi ini: pukulan drum dibiarkan bernapas.
+Kompresor drum hanya dua dan ringan: snare 2:1, lalu seluruh drum 1,5:1, keduanya dengan ambang tinggi dan serangan lambat.
+Drum tidak diberi saturasi, dan limiter di akhir hanya menjaga puncak supaya tidak pecah."""
+import numpy as np, sys, gc, json
+from lokasi import KERJA, STEM
+from dsp import SR, hp, lp, bp, peq, shelf, pan, db, kompresor, limiter, aula, pelat, lufs
 import lagu as S
 from lagu import B, at
-from rekam import SR, N, OUT, hp, lp, bp, peq, shelf, reverb_ir, wet
-from lokasi import KERJA
-W = KERJA+'/'
-def st(n, stereo=False):
-    x = np.load(OUT+n+'.npy').astype(np.float64)
-    if stereo and x.ndim == 1: x = np.stack([x, x], 1)
-    return x
-db = lambda d: 10**(d/20)
-def pan(x, p): a = (p+1)*np.pi/4; return np.stack([x*np.cos(a), x*np.sin(a)], 1)*np.sqrt(2)*.7071*1.414
-_k = None
-def kw(x):                                                 # bobot K (BS.1770)
-    y = shelf(x, 1681, 4.0, True); return hp(y, 38, 2)
-def lufs(x, t0, t1):
-    s = kw(x[int(t0*SR):int(t1*SR)]); s = s if s.ndim == 2 else np.stack([s, s], 1); return -.691+10*np.log10((s**2).mean(0).sum()+1e-12)
-CH = (S.sec_t('cho1'), S.sec_t('cho1')+27)
-def lvl(x, target, win=CH):
-    return x*db(target-lufs(x, *win))
-def auto(points):
-    """points: [(kunci bagian atau detik, dB)] -> kurva penguatan"""
-    t = []; g = []
-    for k, d in points:
-        tt = S.sec_t(k) if isinstance(k, str) else k
-        if t: t.append(tt-.03); g.append(g[-1])
-        t.append(tt); g.append(d)
-    return np.interp(np.arange(N)/SR, t, np.array(g)).astype(np.float32)
-def ap(x, points): a = 10**(auto(points)/20); return x*(a[:, None] if x.ndim == 2 else a)
-@njit
-def comp(x, thr, ratio, att, rel, knee=6.0):
-    n = len(x); g = np.empty(n); e = 0.0; aa = np.exp(-1/(att*44100)); ar = np.exp(-1/(rel*44100))
-    for i in range(n):
-        d = 20*np.log10(x[i]+1e-9)-thr
-        o = 0.0 if d < -knee/2 else (d*(1-1/ratio) if d > knee/2 else (1-1/ratio)*(d+knee/2)**2/(2*knee))
-        e = aa*e+(1-aa)*o if o > e else ar*e+(1-ar)*o; g[i] = 10**(-e/20)
-    return g
-@njit
-def limiter(pk, ceil, look, rel):
-    n = len(pk); g = np.ones(n); a = np.exp(-1/(rel*44100)); need = np.minimum(1.0, ceil/np.maximum(pk, 1e-9)); m = np.ones(n);
-    dq = np.empty(look+1, np.int64); h = 0; t = 0; q = np.empty(n+1, np.int64)
-    for i in range(n+look):                                # minimum geser (lihat ke depan)
-        if i < n:
-            while t > h and need[q[t-1]] >= need[i]: t -= 1
-            q[t] = i; t += 1
-        j = i-look
-        if j >= 0:
-            while q[h] < j: h += 1
-            m[j] = need[q[h]]
-    e = 1.0
-    for i in range(n): e = min(m[i], 1-(1-e)*a) if m[i] < e else 1-(1-e)*a if 1-(1-e)*a < m[i] else m[i]; g[i] = e
-    return g
-def smooth(g, w): c = np.cumsum(np.concatenate([[0], g, np.full(w, g[-1])])); return (c[w:]-c[:-w])[:len(g)]/w
-# potongan keras: band benar-benar diam
-HARD = [(at(B['v1b']+7, .75), at(B['pre1'], -2), .07), (at(B['pre1']+7, 5.0), at(B['cho1'], -.02), .05), (at(B['pre2']+7, 5.0), at(B['cho2'], -.02), .05),
-        (at(B['bra']+7, 5.6), at(B['brb'], 0), .30), (at(B['brb']+8, 0), at(B['brc'], -.02), .25), (at(B['build']+3, 6.0), at(B['fin'], -.02), .05), (at(B['fin2'], 1.6), at(B['fin3'], -.02), .06),
-        (at(B['riff1'], -.45), at(B['riff1'], -.02), .03)]
-def hard(x):
-    g = np.ones(N)
-    for a, b, f in HARD:
-        i, j, m = int(a*SR), int(b*SR), int(f*SR); g[i:i+m] = np.minimum(g[i:i+m], np.linspace(1, 0, m)); g[i+m:j] = 0
-    return x*(g[:, None] if x.ndim == 2 else g)
-
-def build():
-    plate = reverb_ir(1.5, .018, 7500, 8, 1); hall = reverb_ir(3.0, .032, 5200, 10, 2); room = reverb_ir(.55, .004, 6500, 12, 3, .9)
-    band = np.zeros((N, 2), np.float32); send_p = np.zeros((N, 2), np.float32); send_h = np.zeros((N, 2), np.float32); rep = {}
-    # drum
-    K = st('kick'); K = shelf(peq(peq(K, 64, 1.1, 4), 340, .9, -8), 3200, 7); K = lvl(K, -20.3)+lvl(st('ksub'), -18.6)
-    K = np.tanh(K*1.6)/1.6
-    s = st('snare'); s = shelf(peq(peq(hp(s, 95), 205, 1.2, 3), 520, 1.1, -5), 4200, 7); s = lvl(s, -18.6)+lvl(st('ssnap'), -24.5); s = np.tanh(s*1.35)/1.35
-    D = pan(K, 0)+pan(s, .04); send_p += (pan(s, 0)*.16).astype(np.float32); del K, s; gc.collect()
-    t = st('toms'); t = shelf(peq(peq(hp(t, 55), 95, 1, 4), 430, .9, -8), 4000, 6); t = t*db(-1.5); D += t; send_p += (t*.10).astype(np.float32); del t
-    o = st('oh'); o = shelf(hp(o, 260), 8000, 1.0); o = lvl(o, -25); D += o; del o
-    cy = st('cym'); cy = peq(hp(cy, 420), 3300, .8, -2.5); cy = lvl(cy, -21.8); cy = ap(cy, [(0, 0), ('v1b', 3.5), ('pre1', 2.5), ('cho1', 0), ('v2a', 2), ('v2c', 0), ('pre2', 1.5), ('cho2', 0)]); D += cy; send_h += (cy*.05).astype(np.float32); del cy
-    r = st('room'); r = lp(hp(r, 85), 9000); g = comp(np.abs(r).max(1), -34, 5, .004, .12); r = lvl(r*g[:, None], -22.5); D += r; del r, g; gc.collect()
-    g = comp(np.abs(D).max(1), -16, 2.5, .018, .11); D = D*(.55+.45*g)[:, None]*1.1; D = np.tanh(D*1.15)/1.15
-    D = ap(hard(D), [(0, -5), ('v1a', -5), ('riff1', 0), ('v1b', -2.5), ('pre1', -1.5), ('cho1', 0), ('riff2', 0), ('v2a', -.8), ('v2c', 0), ('pre2', -.5), ('cho2', .4), ('bra', .8), ('brc', .6), ('build', .6), ('fin', 1.0), ('fin3', .8)])
-    rep['drum'] = lufs(D, *CH); band += D.astype(np.float32); send_p += (D*.05).astype(np.float32); del D; gc.collect()
-    # bas
-    b = lvl(st('bassd'), -16.4)+lvl(st('bassg'), -24.5); b = peq(peq(b, 85, 1, 2.5), 260, 1, -3); b = np.tanh(b*1.3)/1.3
-    b = ap(hard(b), [(0, 0), ('v1b', -1.5), ('pre1', -1), ('cho1', 0), ('v2a', -.5), ('v2c', 0), ('cho2', 0), ('bra', .5), ('fin', .5)]); rep['bas'] = lufs(b, *CH); band += pan(b, 0).astype(np.float32); del b
-    # gitar ritme
-    G = np.zeros((N, 2))
-    for n, p, q in [('gL', -.92, -18.6), ('gR', .92, -18.6), ('gL2', -.72, -22.5), ('gR2', .72, -22.5)]:
-        x = st(n); x = peq(peq(hp(x, 90), 320, .9, -2), 2700, .8, 1); G += pan(lvl(x, q), p); del x
-    G = peq(G, 125, .8, 2.2); G = ap(hard(G), [(0, -9), ('v1a', -8), ('riff1', -1.5), ('v1b', -7.5), ('pre1', -4), ('cho1', 0), ('riff2', -.3), ('v2a', -3), ('v2c', -1.5), ('pre2', -2), ('cho2', .3), ('bra', 1), ('brc', .3), ('build', 0), ('fin', .8), ('fin3', .6)])
-    rep['gitar'] = lufs(G, *CH); band += G.astype(np.float32); send_p += (G*.045).astype(np.float32); del G; gc.collect()
-    x = lvl(st('gC'), -24.5); d = int(.011*SR); m = np.arange(N)/SR; x2 = np.interp(np.arange(N)-d-.0028*SR*(1+np.sin(2*np.pi*.7*m)), np.arange(N), x)
-    x = np.stack([x*.95+x2*.35, x*.35+x2*.95], 1); x = ap(hard(x), [(0, 0), ('v1b', 5), ('pre1', 4.5), ('cho1', 0), ('cho2', 0)]); rep['gitar bersih'] = lufs(x, S.sec_t('v1b'), S.sec_t('v1b')+10); band += x.astype(np.float32); send_h += (x*.14).astype(np.float32); del x, x2, m
-    x = lvl(st('gLD'), -21.5, (S.sec_t('cho2'), S.sec_t('cho2')+12)); x = ap(hard(x), [(0, 0), ('riff2', 2.5), ('cho2', 0), ('bra', 0), ('brc', -.5), ('build', -1.5), ('fin', .5), (at(B['fin']+12), 3), ('fin3', 0)])
-    d = int(.29*SR); e = np.zeros(N); e[d:] = lp(x[:-d], 2600)*.28; X = pan(x, .22)+pan(e, -.55); rep['gitar lead'] = lufs(X, S.sec_t('cho2'), S.sec_t('cho2')+12); band += X.astype(np.float32); send_p += (X*.14).astype(np.float32); del x, X, e; gc.collect()
-    # organ, piano, kotak musik
-    x = st('organ'); x = peq(hp(x, 34), 300, .8, -1.5); x = lvl(x, -25, CH); x = ap(hard(x), [(0, 5), ('v1a', 4.5), ('riff1', 0), ('pre1', 2.5), ('cho1', 0), ('v2b', 1), ('pre2', 1.5), ('cho2', .5), ('bra', 2.5), ('brc', 1), ('build', 0), ('fin3', .5), ('out1', 4)])
-    rep['organ prolog'] = lufs(x, 1, 20); band += x.astype(np.float32); send_h += (x*.40).astype(np.float32); del x
-    x = st('piano'); x = shelf(peq(x, 260, .8, -2), 5000, 3); x = lvl(x, -22.5, (S.sec_t('v1a'), S.sec_t('v1a')+17)); x = ap(x, [(0, 1.0), ('v1a', 0), ('v2b', 2), ('brb', 2), ('out1', 2.5), ('out2', 3), ('out3', 3), ('end', 5)]); band += x.astype(np.float32); send_h += (x*.30).astype(np.float32); del x
-    x = lvl(st('mbox'), -23.5, (S.sec_t('v2b'), S.sec_t('v2b')+8)); x = ap(x, [(0, 0), ('brb', .5), ('out3', -1)]); band += x.astype(np.float32); send_h += (x*.42).astype(np.float32); del x
-    x = pan(st('fb'), -.25)*db(-7.5); band += x.astype(np.float32); send_h += (x*.35).astype(np.float32); x = st('swell')*db(6); band += x.astype(np.float32); del x; gc.collect()
-    band += (wet(send_p, plate)*.55).astype(np.float32); hw = wet(hp(send_h, 160, 1), hall)
-    band += (hw*.62).astype(np.float32); del send_p, send_h, hw; gc.collect()
-    # pemandu melodi
-    v = lvl(st('vox'), -14.6); v = ap(v, [(0, -5.0), ('v1a', -5.0), (at(B['v1a']+8), -4.0), (at(B['v1a']+12), -2.8), ('v1b', -1.8), ('pre1', -.8), ('cho1', 0), ('v2a', -.8), ('v2b', -3.6), ('v2c', -.6), ('pre2', -.6), ('cho2', 0), ('bra', .3), ('brb', -4.0), ('brc', .2), ('build', 0), ('fin', .6), ('fin3', .6), ('stop', -3.4), ('out1', -3.6), ('out2', -4.4), ('out3', -4.4), ('out4', -4.0), ('out5', -2.0)])
-    wetness = 10**(auto([(0, -9), ('v1b', -13), ('cho1', -15), ('v2a', -14), ('v2b', -8), ('v2c', -14), ('bra', -13), ('brb', -7), ('brc', -13), ('fin', -15), ('stop', -9), ('out1', -10), ('out4', -9)])/20)
-    d = int(60/S.BASE*.75*SR); e = np.zeros(N); e[d:] = lp(hp(v[:-d], 350), 3000)*.16; sv = v*wetness
-    V = pan(v, 0)+pan(e, .5); rep['vokal panduan'] = lufs(V, *CH); V += wet(sv, plate)*.5+wet(hp(sv, 200, 1), hall)*.55; V = V.astype(np.float32)
-    print({k: round(float(x), 1) for k, x in rep.items()}); np.save(W+'band.npy', band); np.save(W+'voxbus.npy', V)
-
-def master(band, V, name, cfg=dict(push=0.0)):
-    x = band.astype(np.float64)
-    if V is not None: x = peq(x, 1900, .7, -1.8)+V
-    x = hp(x, 27, 2); x = shelf(x, 9500, .5); g = comp(np.abs(x).max(1), -11.5, 2.0, .03, .16); x = x*g[:, None]
-    x *= db(cfg['push']); x = np.where(np.abs(x) > .7, np.sign(x)*(.7+.3*np.tanh((np.abs(x)-.7)/.3)), x)
-    pk = np.zeros(N)
-    for c in range(2): u = np.abs(resample_poly(x[:, c].astype(np.float32), 4, 1))[:N*4].reshape(N, 4).max(1); pk = np.maximum(pk, u)
-    g2 = limiter(pk, db(-1.2), int(.004*SR), .09); g2 = smooth(g2, int(.002*SR)); x = x*g2[:, None]
-    f = int(.02*SR); x[:f] *= np.linspace(0, 1, f)[:, None]; f = int(1.0*SR); x[-f:] *= np.linspace(1, 0, f)[:, None]
-    np.save(W+name+'.npy', x.astype(np.float32)); print(name, 'pengurangan limiter maks %.1f dB, rata2 chorus %.2f dB' % (20*np.log10(g2.min()), 20*np.log10(g2[int(CH[0]*SR):int(CH[1]*SR)].mean())), '| kompresor chorus %.1f dB' % (20*np.log10(g[int(CH[0]*SR):int(CH[1]*SR)].mean()))); return x
+N = int((S.TOTAL+1.2)*SR)
+class Mix:
+    def __init__(m, a=0.0, b=None):
+        """a, b: potongan waktu (detik) untuk mencoba cepat; kosong = seluruh lagu"""
+        m.i = int(a*SR); m.j = N if b is None else min(N, int(b*SR)); m.n = m.j-m.i; m.a = a; m.lap = {}; m.gr = {}
+    def st(m, n): return np.load(f'{STEM}/{n}.npy', mmap_mode='r')[m.i:m.j].astype(np.float64)
+    def kurva(m, titik):
+        """[(bagian atau detik, dB)] menjadi kurva penguatan dengan peralihan 40 ms"""
+        t, g = [], []
+        for k, d in titik:
+            tt = S.sec_t(k) if isinstance(k, str) else k
+            if t: t.append(tt-.04); g.append(g[-1])
+            t.append(tt); g.append(d)
+        return db(np.interp(m.i/SR+np.arange(m.n)/SR, t, g))
+    def ot(m, x, titik): g = m.kurva(titik); return x*(g if x.ndim == 1 else g[:, None])
+    def potong(m, x, akhir=0.0):
+        """band berhenti serempak: simbal dipegang, senar diredam"""
+        g = np.ones(m.n)
+        for a, b, f in HARD:
+            i, j, q = int((a+akhir)*SR)-m.i, int(b*SR)-m.i, int(f*SR)
+            if j <= 0 or i >= m.n: continue
+            k = np.arange(max(0, i), min(m.n, max(i+1, j))); g[k] = np.minimum(g[k], np.cos(np.clip((k-i)/q, 0, 1)*np.pi/2)**2)
+        return x*(g if x.ndim == 1 else g[:, None])
+    def ukur(m, nama, x, a=None, b=None):
+        """kekerasan stem pada chorus pertama (atau a..b), dicatat untuk laporan"""
+        a = CH[0] if a is None else a; b = CH[1] if b is None else b; i, j = int(a*SR)-m.i, int(b*SR)-m.i
+        if i >= 0 and j <= m.n: m.lap[nama] = round(float(lufs(x[i:j])), 1)
+# titik band benar-benar diam: (mulai, sampai, lama redam)
+HARD = [(at(B['riff1'], -.45), at(B['riff1'], -.03), .04), (at(B['v1b']+7, .8), at(B['pre1'], -2), .09), (at(B['pre1']+7, 5.1), at(B['cho1'], -.03), .07), (at(B['v2c']+4, 5.2), at(B['pre2'], -.03), .20), (at(B['pre2']+7, 5.1), at(B['cho2'], -.03), .07),
+        (at(B['bra']+7, 5.6), at(B['brb'], 0), .32), (at(B['brb']+8, 0), at(B['brc'], -.03), .25), (at(B['build']+3, 6.0), at(B['fin'], -.03), .06), (at(B['fin2'], 1.7), at(B['fin3'], -.03), .07), (at(B['stop'], -.10), at(B['stop'], 14), .30)]
+CH = (S.sec_t('cho1')+.1, S.sec_t('cho1')+27)
+# keras dasar tiap stem (dB dari nilai rekaman)
+G = dict(kick_in=4.5, kick_sub=-1.0, snare_atas=3.1, snare_bawah=-3.8, tom=1.7, hihat=-7.3, oh_simbal=0, oh_kulit=-1.8, ruang_dekat=-1.6, ruang_ms=-4.9, ruang_jauh=1.6,
+         bas_bawah=1.6, bas_kotor=-16.0, gL=-13.1, gR=-7.0, gL2=-15.1, gR2=-18.9, gC=-7.6, gLD=-10, dengung=0, organ_q=3, organ_l=-3.6, organ_p=0, piano=-5, pedal=-10, kotak=3, mengembang=-9, melodi=0)
+def drum(m):
+    """mengembalikan (drum stereo, kiriman gema)"""
+    k = m.st('kick_in'); k = lp(peq(peq(peq(hp(k, 32), 62, 1.1, 2.0), 360, .9, -6.5), 4300, 1.0, 5.5), 12500, 1)*db(G['kick_in']); k += lp(hp(m.st('kick_sub'), 30), 190, 2)*db(G['kick_sub'])
+    s = m.st('snare_atas'); s = shelf(peq(peq(hp(s, 85), 185, 1.2, 1.5), 520, 1.2, -3.0), 5200, 4.0)*db(G['snare_atas']); s += shelf(hp(m.st('snare_bawah'), 260), 6000, 2.5)*db(G['snare_bawah'])
+    s, g = kompresor(s, -13, 2.0, .014, .09, 8); m.gr['snare'] = g
+    t = m.st('tom'); t = shelf(peq(peq(hp(t, 48), 88, 1, 2.0), 420, .9, -6.0), 4200, 4.5)*db(G['tom'])
+    D = pan(k, 0)+pan(s, .03)+t; kirim = (pan(s, 0)*.13+t*.08).astype(np.float32); del k, s, t
+    o = m.st('oh_simbal'); o = shelf(peq(hp(o, 300), 3300, .9, -2.0), 9500, 1.5)*db(G['oh_simbal']); o += pan(hp(m.st('hihat'), 600), -.42)*db(G['hihat'])
+    o = m.ot(o, [(0, 0), ('v1b', 3.0), ('pre1', 2.0), ('cho1', 0), ('v2a', 2.0), ('v2c', .5), ('cho2', 0), ('fin', -.6)]); o += hp(m.st('oh_kulit'), 130)*db(G['oh_kulit']); D += o; del o
+    r = pan(m.st('ruang_dekat'), 0)*db(G['ruang_dekat'])+m.st('ruang_ms')*db(G['ruang_ms']); r = peq(hp(r, 75), 420, .8, -2.5); f = hp(m.st('ruang_jauh'), 90)*db(G['ruang_jauh']); D += r+f; del r, f; gc.collect()
+    D = m.potong(D); D, g = kompresor(D, -15, 1.5, .028, .13, 8, kunci_hp=70); m.gr['drum'] = g                                                                      # kompresor bus drum: 1,5:1
+    D = m.ot(D, [(0, -3.0), ('v1a', -3.0), ('riff1', .3), ('v1b', -1.0), ('pre1', -.6), ('cho1', 0), ('riff2', .2), ('v2a', -.4), ('v2c', 0), ('pre2', 0), ('cho2', .4), ('bra', .7), ('brc', 0), ('build', .2), ('fin', .6), ('fin3', .6)])
+    m.ukur('drum', D); return D, kirim
+def band(m):
+    """semua instrumen tanpa melodi"""
+    out = np.zeros((m.n, 2), np.float32); kp = np.zeros((m.n, 2), np.float32); kh = np.zeros((m.n, 2), np.float32)
+    D, kirim = drum(m); out += D.astype(np.float32); kp += kirim; del D, kirim; gc.collect()
+    # bas: bagian bawah bersih dan rata, bagian atas lewat preamp kotor
+    b = m.st('bas_di'); b = lp(peq(hp(b, 32), 90, .9, 1.5), 260, 2); b, g = kompresor(b, -22, 3.0, .012, .14, 8); m.gr['bas'] = g; b = b*db(G['bas_bawah']); b += lp(hp(peq(peq(m.st('bas_kotor'), 620, .6, 8.0), 4000, 1.1, -7.0), 200, 2), 5000, 1)*db(G['bas_kotor'])
+    b = m.ot(m.potong(b), [(0, 0), ('v1b', -1.0), ('pre1', -.5), ('cho1', 0), ('v2a', -.3), ('cho2', 0), ('bra', .5), ('fin', .5)]); m.ukur('bas', b); out += pan(b, 0).astype(np.float32); del b
+    # gitar ritme: dua gitar di ujung kiri dan kanan, lapisan kedua menebalkan chorus
+    X = np.zeros((m.n, 2)); tebal = [(0, -60), ('riff1', -3), ('v1b', -60), ('pre1', -6), ('cho1', 0), ('riff2', 0), ('v2a', -8), ('v2c', -3), ('cho2', .5), ('bra', 1), ('brb', 0), ('brc', .5), ('fin', 1), ('fin3', 1)]
+    for n, p in (('gL', -1), ('gR', 1), ('gL2', -.78), ('gR2', .78)):
+        x = m.st(n); x = shelf(peq(peq(peq(hp(x, 82), 155, .9, -3.2), 760, .7, 2.0), 2800, .75, -4.0), 6000, -1.0)
+        x = x*db(G[n]); X += pan(m.ot(x, tebal) if n[-1] == '2' else x, p)
+    X = m.ot(m.potong(X), [(0, -4), ('v1a', -4), ('riff1', -.4), ('v1b', -4.0), ('pre1', -2.2), ('cho1', 0), ('riff2', 0), ('v2a', -2.4), ('v2c', -1.0), ('pre2', -1.2), ('cho2', .4), ('bra', 1.1), ('brc', .6), ('build', .3), ('fin', .8), ('fin3', .8)])
+    m.ukur('gitar', X); out += X.astype(np.float32); kp += (X*.035).astype(np.float32); del X; gc.collect()
+    x = m.st('gC')*db(G['gC']); x = shelf(hp(x, 140), 6000, 2.0); x = m.ot(m.potong(x), [(0, 0), ('v1b', 4.0), ('pre1', 3.0), ('cho1', -1.5), ('cho2', -1.5), ('fin3', -1)]); m.ukur('gitar bersih (verse)', x, S.sec_t('v1b'), S.sec_t('v1b')+10); out += x.astype(np.float32); kh += (x*.16).astype(np.float32); del x
+    x = hp(m.st('gLD'), 180)*db(G['gLD']); x = m.ot(m.potong(x), [(0, 0), ('riff2', 2.5), ('cho2', 0), ('bra', -.5), ('brc', -1), ('build', -2), ('fin', 0), (at(B['fin']+12), 3), ('fin3', -.5)]); d = int(.288*SR); e = np.zeros(m.n); e[d:] = lp(hp(x[:-d], 400), 2600)*.24; X = pan(x, .25)+pan(e, -.6); m.ukur('gitar lead (chorus 2)', X, S.sec_t('cho2'), S.sec_t('cho2')+12); out += X.astype(np.float32); kp += (X*.13).astype(np.float32); del x, X, e
+    x = pan(m.ot(m.st('dengung'), [(0, -2), ('cho2', 0), ('build', -4), (at(B['stop'], -1), -9)]), -.25)*db(G['dengung']); out += x.astype(np.float32); kh += (x*.35).astype(np.float32); del x
+    # organ, piano, kotak musik, simbal membesar
+    x = m.st('organ_q')*db(G['organ_q'])+m.st('organ_l')*db(G['organ_l'])+lp(m.st('organ_p'), 1200, 1)*db(G['organ_p']); x = peq(hp(x, 34), 320, .8, -1.5); x = m.ot(m.potong(x, .05), [(0, 3.5), ('v1a', 3.5), ('riff1', 0), ('pre1', 1.5), ('cho1', 0), ('v2b', 2), ('v2c', 0), ('pre2', .5), ('cho2', .3), ('bra', 1.8), ('brc', .8), ('build', 0), ('fin3', .3), ('out1', 3)])
+    m.ukur('organ (pembuka)', x, 1, 20); m.ukur('organ', x); out += x.astype(np.float32); kh += (x*.30).astype(np.float32); del x
+    x = shelf(peq(m.st('piano'), 250, .8, -2.0), 5000, 1.5)*db(G['piano']); x = m.ot(x, [(0, .5), ('v1a', 0), ('v2b', 2), ('brb', 2), ('out1', 1.5), ('out2', 2.5), ('out3', 3), ('end', 5)]); x += m.st('pedal')*db(G['pedal']); m.ukur('piano (outro)', x, S.sec_t('out1'), S.sec_t('out1')+9); out += x.astype(np.float32); kh += (x*.20).astype(np.float32); del x
+    x = m.ot(shelf(m.st('kotak'), 2600, -7.0)*db(G['kotak']), [(0, 0), ('brb', .8), ('out3', 0)]); m.ukur('kotak musik', x, S.sec_t('v2b'), S.sec_t('v2b')+8); out += x.astype(np.float32); kh += (x*.34).astype(np.float32); del x
+    x = m.st('mengembang')*db(G['mengembang']); out += x.astype(np.float32); kh += (x*.1).astype(np.float32); del x; gc.collect()
+    out += pelat(kp, 1.9, .014, .7, .3)*.9; kh = hp(kh, 170, 1); out += aula(kh, 2.7, .03, 1.1, 5200)*.9; return out
+def melodi(m, bahasa):
+    v = peq(peq(m.st('melodi_'+bahasa), 850, .9, -3.0), 2400, .8, 2.0)*db(G['melodi']); v = m.ot(v, [(0, -3.2), ('v1a', -3.2), (at(B['v1a']+8), -2.4), (at(B['v1a']+12), -1.2), ('v1b', -1.0), ('pre1', -.6), ('cho1', 0), ('v2a', -.6), ('v2b', 3.0), ('v2c', -.4), ('pre2', -.4), ('cho2', .2), ('bra', .3), ('brb', 1.0), ('brc', .2), ('build', 0), ('fin', .8), ('fin3', .5), ('stop', 3.0), ('out1', 3.2), ('out2', 3.0), ('out3', 3.0), ('out4', 2.5), ('out5', 4.0)])
+    basah = m.kurva([(0, -7), ('v1b', -12), ('cho1', -13), ('v2b', -6), ('v2c', -13), ('bra', -12), ('brb', -5), ('brc', -12), ('fin', -14), ('stop', -6), ('out1', -7), ('out4', -6)]); d = int(60/S.BASE*.75*SR); e = np.zeros(m.n); e[d:] = lp(hp(v[:-d], 350), 2800)*.15; k = v*basah; m.ukur('melodi', v)
+    return (pan(v, 0)+pan(e, .45)+pelat(k, 1.9, .02, .7, .3)*.8+aula(hp(k, 200, 1), 2.7, .03, 1.1, 5200)*.8).astype(np.float32)
+def master(m, band_, V, keras=0.0, batas=-1.0):
+    x = band_.astype(np.float64)
+    if V is not None: x = peq(x, 1900, .7, -1.5)+V
+    x = shelf(hp(x, 26, 2), 10500, .8)*db(keras); y, g = limiter(x, batas); m.gr['limiter'] = g; f = int(.02*SR)
+    if m.i == 0: y[:f] *= np.linspace(0, 1, f)[:, None]
+    if m.j == N: f = int(1.0*SR); y[-f:] *= np.linspace(1, 0, f)[:, None]
+    return y
+def ringkas_gr(g): d = -20*np.log10(np.maximum(g, 1e-6)); a = d[d > .05]; return 'maks %.1f dB, rata-rata saat bekerja %.1f dB, bekerja %.0f%% waktu' % (d.max(), a.mean() if len(a) else 0, 100*len(a)/len(d))
 if __name__ == '__main__':
-    push = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0
-    if 'b' in (sys.argv[1] if len(sys.argv) > 1 else 'bm'): build()
-    b = np.load(W+'band.npy'); V = np.load(W+'voxbus.npy'); master(b, None, 'instrumental', dict(push=push)); master(b, V, 'panduan', dict(push=push))
+    import soundfile as sf
+    keras = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0; m = Mix(); b = band(m); print('stem (LUFS chorus 1):', m.lap)
+    for k in ('snare', 'drum', 'bas'): print('kompresor', k, ringkas_gr(m.gr[k]))
+    for nama, bhs in (('instrumental', None), ('melodi-indonesia', 'id'), ('melodi-inggris', 'en')):
+        V = melodi(m, bhs) if bhs else None; y = master(m, b, V, keras); print(nama, '| limiter', ringkas_gr(m.gr['limiter'])); sf.write(f'{KERJA}/{nama}.wav', y.astype(np.float32), SR, subtype='PCM_24'); del y, V; gc.collect()
+    json.dump({k: float(v) for k, v in m.lap.items()}, open(KERJA+'/lapor.json', 'w'))

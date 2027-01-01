@@ -1,6 +1,6 @@
 # Evaluasi
 
-Penilaian terhadap lagu ini di tahap demo instrumental. Lirik tidak diubah. Semua catatan lirik di bawah menunggu keputusan penulis.
+Penilaian terhadap lagu ini di tahap demo. Lirik Indonesianya tidak diubah. Semua catatan lirik di bawah menunggu keputusan penulis.
 
 ## Apakah lirik dan konsep musiknya saling mendukung?
 
@@ -34,7 +34,7 @@ Yang paling rawan adalah Final. Band yang belum hafal akan otomatis memainkannya
 
 - **Akor Chorus (B♭, C, Dm, F) dipakai di banyak lagu.** Ciri khasnya harus datang dari melodi dan ruang dua birama setelah “namaku”, bukan dari akornya.
 - **Gagasannya banyak.** Pendengar biasa kemungkinan hanya menangkap dua: kata “nama” dan kotak musik. Itu cukup. Gagasan lain bekerja diam-diam dan tidak perlu ditonjolkan.
-- **Bagian kerasnya hampir sama keras.** Chorus, Bridge, dan Final hanya terpaut sekitar satu desibel. Bedanya harus terasa dari tempo, beat, dan vokal.
+- **Bagian kerasnya hampir sama keras.** Chorus, Bridge, dan Final hanya terpaut sekitar satu setengah desibel. Bedanya harus terasa dari tempo, beat, dan vokal.
 
 ## Catatan lirik
 
@@ -60,6 +60,7 @@ Tidak ada yang diubah. Urutannya dari yang paling penting.
 
 ## Batas demo ini
 
-- **Belum ada vokal.** Melodi yang terdengar dimainkan gitar. Belum ada bukti bahwa melodinya enak di mulut seorang penyanyi.
+- **Belum ada vokal.** Melodi yang terdengar dimainkan gitar. Belum ada bukti bahwa melodinya enak di mulut seorang penyanyi, baik versi Indonesia maupun Inggris.
 - **Belum ada manusia yang bermain.** Drum, gitar, bas, organ, dan piano memakai sampel rekaman asli, tapi permainannya diprogram.
 - **Diperiksa dengan pengukuran, belum dengan telinga.** Nada, akor, volume, dan keseimbangan frekuensi sudah diukur. Rasa groove, warna gitar, dan panjang jeda harus dinilai dengan mendengarkan.
+- **Lebih pelan dari rilisan jadi.** Drumnya sengaja tidak dipadatkan, jadi demo ini terdengar lebih pelan daripada lagu rock yang sudah dirilis. Naikkan volumenya saat membandingkan.

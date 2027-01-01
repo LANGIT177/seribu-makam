@@ -225,7 +225,7 @@ b = B['brb']; pn(b, 0, 11, ['F2'], .3); pn(b+2, 0, 11, ['D2'], .3); pn(b+4, 0, 1
 # ---------- BRIDGE c: "Namun" ----------
 b = B['brc']
 def slam(bar, u, r, d, v=1.0, low=True):
-    both(bar, u, d, pw(r, low), v); ba(bar, u, d, 26 if r == 'D' else r, v); crash(bar, u, v, 'C'); crash(bar, u, v*.85, 'D'); DR.append((at(bar, u), 'K', v)); DR.append((at(bar, u), 'S', v)); DR.append((at(bar, u), 'F', v*.9))
+    both(bar, u, d, pw(r, low), v); ba(bar, u, d, 26 if r == 'D' else r, v); crash(bar, u, v, 'C'); crash(bar, u, v*.85, 'D'); DR.append((at(bar, u), 'K', v)); DR.append((at(bar, u), 'S', v)); DR.append((at(bar, u), 'F', v*.7))
 slam(b, 0, 'D', 3.2); slam(b, 4, 'D', 3.0)
 CL2 = ['Dm','Bb','Gm','A','Dm','C','Bb','A']
 for i, c in enumerate(CL2):

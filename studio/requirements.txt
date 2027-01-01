@@ -4,3 +4,4 @@ numba
 soundfile
 soxr
 mido
+py7zr

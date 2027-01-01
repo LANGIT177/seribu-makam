@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catatan produksi: Seribu Makam di Bawah Namaku</title>
-<meta name="description" content="Arah musikal, blueprint aransemen, dan panduan vokal.">
+<meta name="description" content="Arah musikal, blueprint aransemen, panduan vokal, dan versi Inggris.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Catatan produksi: Seribu Makam di Bawah Namaku">
-<meta property="og:description" content="Arah musikal, blueprint aransemen, dan panduan vokal.">
+<meta property="og:description" content="Arah musikal, blueprint aransemen, panduan vokal, dan versi Inggris.">
 <meta property="og:url" content="https://langit177.github.io/seribu-makam/produksi.html">
 <meta property="og:image" content="https://langit177.github.io/seribu-makam/og.jpg">
 <meta name="theme-color" content="#1d0c12">
@@ -77,21 +77,24 @@ figcaption{font-size:16px;line-height:1.45;color:var(--redup);margin-top:10px}
 <h1>Catatan produksi</h1>
 <p>Untuk penyanyi, pemain, dan produser <em>Seribu Makam di Bawah Namaku</em>. Tombol waktu di dalam dokumen memutar bagian lagunya.</p>
 <ul class="unduh">
-<li><a href="audio/demo-instrumental.mp3" download>Unduh instrumental</a> <span>MP3, 6 MB, untuk latihan dan merekam vokal</span></li>
-<li><a href="audio/demo-dengan-melodi.mp3" download>Unduh demo dengan melodi</a> <span>MP3, 6 MB</span></li>
-<li><a href="audio/seribu-makam.mid" download>Unduh MIDI lengkap</a> <span>semua instrumen, melodi vokal, dan lirik per suku kata</span></li>
+<li><a href="audio/seribu-makam-instrumental.mp3" download>Unduh instrumental</a> <span>MP3, 10&nbsp;MB, untuk latihan dan merekam vokal</span></li>
+<li><a href="audio/seribu-makam-melodi-indonesia.mp3" download>Unduh demo melodi Indonesia</a> <span>MP3, 10&nbsp;MB</span></li>
+<li><a href="audio/seribu-makam-melodi-english.mp3" download>Unduh demo melodi Inggris</a> <span>MP3, 10&nbsp;MB</span></li>
+<li><a href="audio/seribu-makam.mid" download>Unduh MIDI Indonesia</a> <span>semua instrumen, melodi vokal, dan lirik</span></li>
+<li><a href="audio/seribu-makam-english.mid" download>Unduh MIDI Inggris</a> <span>isinya sama, dengan lirik Inggris</span></li>
 </ul>
 </header>
 <nav class="tab" aria-label="Dokumen"><div class="wadah" role="tablist">
 <button role="tab" id="t-arah" data-f="arah-musikal" aria-controls="isi">Arah musikal</button>
 <button role="tab" id="t-blueprint" data-f="blueprint-aransemen" aria-controls="isi">Aransemen</button>
 <button role="tab" id="t-vokal" data-f="panduan-vokal" aria-controls="isi">Panduan vokal</button>
+<button role="tab" id="t-inggris" data-f="versi-inggris" aria-controls="isi">Versi Inggris</button>
 </div></nav>
 <main class="wadah" id="isi" role="tabpanel" tabindex="-1"></main>
 <div class="pemutar" role="region" aria-label="Pemutar demo"><div>
 <button class="pp" id="pp" type="button" aria-label="Putar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="ip1" d="M8 5.5v13l11-6.5z"/><path class="ip2" d="M7 5h3.600v14H7zM13.400 5H17v14h-3.6z"/></svg></button>
 <input id="pos" type="range" min="0" max="300" step="1" value="0" aria-label="Posisi demo"><span id="wkt">0:00</span></div></div>
-<audio id="a" preload="none" src="audio/demo-dengan-melodi.mp3"></audio>
+<audio id="a" preload="none" src="audio/seribu-makam-melodi-indonesia.mp3"></audio>
 <script src="aset/lagu.js"></script>
 <script>
 {
@@ -101,7 +104,9 @@ const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 pos.max=Math.floor(D.dur);
 /* ---------- pemutar ---------- */
 let seret=false;
-function dari(t){ const f=()=>{ A.currentTime=t; }; if(A.readyState>=1) f(); else A.addEventListener('loadedmetadata',f,{once:true}); A.play().catch(()=>{}); }
+/* dokumen Versi Inggris memutar demo dengan melodi Inggris, dokumen lain yang Indonesia */
+const melodi=b=>{ const f='audio/seribu-makam-melodi-'+(b==='t-inggris'?'english':'indonesia')+'.mp3'; if(A.getAttribute('src')===f) return; const t=A.currentTime; A.src=f; if(t) A.addEventListener('loadedmetadata',()=>{ A.currentTime=t; },{once:true}); };
+function dari(t){ melodi((tab.find(b=>b.getAttribute('aria-selected')==='true')||tab[0]).id); const f=()=>{ A.currentTime=t; }; if(A.readyState>=1) f(); else A.addEventListener('loadedmetadata',f,{once:true}); A.play().catch(()=>{}); }
 pp.onclick=()=>A.paused?A.play().catch(()=>{}):A.pause();
 for(const e of ['play','pause','ended']) A.addEventListener(e,()=>{ pp.classList.toggle('on',!A.paused); pp.setAttribute('aria-label',A.paused?'Putar':'Jeda'); });
 A.addEventListener('timeupdate',()=>{ if(!seret) pos.value=A.currentTime; $('wkt').textContent=fmt(A.currentTime); garis(A.currentTime); });
@@ -109,7 +114,7 @@ pos.oninput=()=>{ seret=true; $('wkt').textContent=fmt(+pos.value); }; pos.oncha
 /* ---------- markdown sederhana ---------- */
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const IK='<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M3 1.8v8.400L10 6z"/></svg>';
-const inl=s=>esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>{ const w=/#t=(\d+)$/.exec(u); return w?`<button type="button" class="main-dari" data-t="${w[1]}" aria-label="Putar dari ${t==='Dengar'?fmt(+w[1]):t}">${IK}<span>${t}</span></button>`:`<a href="${u}"${/^https?:/.test(u)?' rel="noopener"':''}>${t}</a>`; })
+const inl=s=>esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>{ const w=/#t=(\d+)$/.exec(u), d=/produksi\.html#(arah|blueprint|vokal|inggris)$/.exec(u); return d?`<a href="#${d[1]}" data-buka="t-${d[1]}">${t}</a>`:w?`<button type="button" class="main-dari" data-t="${w[1]}" aria-label="Putar dari ${t==='Dengar'?fmt(+w[1]):t}">${IK}<span>${t}</span></button>`:`<a href="${u}"${/^https?:/.test(u)?' rel="noopener"':''}>${t}</a>`; })
   .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[\s(])\*([^*]+)\*/g,'$1<em>$2</em>');
 function md(s){
   const L=s.replace(/\r/g,'').split('\n'), o=[]; let i=0;
@@ -173,13 +178,14 @@ async function buka(b,gulir){
   for(const x of tab){ x.setAttribute('aria-selected',x===b); x.tabIndex=x===b?0:-1; } isi.setAttribute('aria-labelledby',b.id); const f='docs/'+b.dataset.f+'.md';
   try{ if(!simpan[f]){ const r=await fetch(f); if(!r.ok) throw 0; simpan[f]=await r.text(); } if(b.getAttribute('aria-selected')!=='true') return; isi.innerHTML=md(simpan[f]); grafik(); }
   catch(e){ isi.innerHTML='<p>Dokumen ini tidak bisa dimuat. <a href="https://github.com/langit177/seribu-makam/blob/main/'+f+'">Baca di GitHub</a>.</p>'; }
-  if(gulir){ const y=document.querySelector('.tab').offsetTop; if(scrollY>y) scrollTo(0,y); }
+  if(A.paused) melodi(b.id); if(gulir){ const y=document.querySelector('.tab').offsetTop; if(scrollY>y) scrollTo(0,y); } b.parentElement.scrollLeft=b.offsetLeft-b.parentElement.offsetLeft-24;
 }
 for(const b of tab){ b.onclick=()=>{ history.replaceState(null,'','#'+b.id.slice(2)); buka(b,true); }; b.onkeydown=e=>{ const k={ArrowRight:1,ArrowLeft:-1}[e.key]; if(k){ const n=tab[(tab.indexOf(b)+k+tab.length)%tab.length]; n.focus(); n.click(); } }; }
-isi.addEventListener('click',e=>{ const b=e.target.closest('.main-dari'); if(b) dari(+b.dataset.t); });
+isi.addEventListener('click',e=>{ const b=e.target.closest('.main-dari'), d=e.target.closest('[data-buka]'); if(b) dari(+b.dataset.t); if(d){ e.preventDefault(); $(d.dataset.buka).click(); } });
 let rz=0, lw=innerWidth; addEventListener('resize',()=>{ if(innerWidth===lw) return; lw=innerWidth; clearTimeout(rz); rz=setTimeout(grafik,150); });
-const m=/^#t=(\d+)$/.exec(location.hash); if(m){ pos.value=m[1]; $('wkt').textContent=fmt(+m[1]); A.preload='metadata'; A.addEventListener('loadedmetadata',()=>{ A.currentTime=+m[1]; },{once:true}); }
-buka(tab.find(b=>'#'+b.id.slice(2)===location.hash)||tab[0]);
+const mula=tab.find(b=>'#'+b.id.slice(2)===location.hash)||(/[?&]lang=en\b/.test(location.search)?$('t-inggris'):tab[0]);
+const m=/^#t=(\d+)$/.exec(location.hash); if(m){ melodi(mula.id); pos.value=m[1]; $('wkt').textContent=fmt(+m[1]); A.preload='metadata'; A.addEventListener('loadedmetadata',()=>{ A.currentTime=+m[1]; },{once:true}); }
+buka(mula);
 }
 </script>
 </body>

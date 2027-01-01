@@ -17,9 +17,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a0c18'/%3E%3Cpath d='M9 28V16a7 7 0 0 1 14 0v12z' fill='%23170a0e'/%3E%3Cpath d='M16 3c2.6 4.2 3.4 6.6 2.6 8.4s-4.4 1.8-5.2 0S13.4 7.2 16 3z' fill='%23ffc873'/%3E%3C/svg%3E">
 <link rel="preload" href="aset/huruf/limelight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="aset/gaya.css">
+<script>if(/[?&]lang=en\b/.test(location.search))document.documentElement.lang='en'</script>
 <style>
 :root{--bar:76px;--kursi:150px;--tepi:max(24px,calc((100vw - 1060px)/2))}
 @supports (height:1svh){:root{--kursi:clamp(112px,19svh,190px)}}
+/* dua bahasa: yang tidak dipilih disembunyikan */
+html[lang=id] [data-b=en],html[lang=en] [data-b=id]{display:none!important}
 body{transition:--lampu 1s linear}
 /* lampu panggung per bagian */
 body[data-lampu=cermin]{--lampu:#26120f}
@@ -37,13 +40,19 @@ body[data-lampu=padam]{--lampu:#0a0607}
 #makam{position:fixed;left:0;right:0;bottom:calc(var(--bar) + env(safe-area-inset-bottom,0px));width:100%;height:var(--kursi);z-index:2;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--lampu) 30px)}
 
 /* panggung */
-.panggung{position:relative;z-index:1;min-height:560px;min-height:calc(100svh - var(--kursi) - var(--bar) - env(safe-area-inset-bottom,0px));padding:calc(env(safe-area-inset-top,0px) + clamp(30px,6.5svh,72px)) var(--tepi) 22px;overflow:clip;display:grid;align-content:start;justify-items:start}
+.panggung{position:relative;z-index:1;min-height:560px;min-height:calc(100svh - var(--kursi) - var(--bar) - env(safe-area-inset-bottom,0px));padding:calc(env(safe-area-inset-top,0px) + clamp(4px,5svh - 32px,26px)) var(--tepi) 22px;overflow:clip;display:grid;align-content:start;justify-items:start}
 #sorot{position:absolute;right:calc(var(--tepi) - 60px);bottom:-6px;height:min(100%,720px);width:auto;z-index:-1;overflow:visible}
 .panggung h1{font-size:min(11.3vw,8.8svh);line-height:1.02}
 .panggung h1 span{display:block}
 .panggung h1 .nama{font-size:1.72em;line-height:.98;margin-left:-.03em}
-.en{margin:.55em 0 0;font-style:italic;font-size:19px;color:var(--redup)}
-.aksi{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:0 30px}
+html[lang=en] .panggung h1{font-size:min(10vw,8.6svh)}
+.lain{margin:.55em 0 0;font-style:italic;font-size:19px;color:var(--redup)}
+.bahasa{display:flex;gap:22px;margin:0 0 clamp(2px,4svh - 26px,18px)}
+.bahasa button{border:0;background:none;padding:0;min-height:44px;font-size:18px;line-height:1.3;color:var(--redup)}
+[data-ke] span{padding-bottom:2px;border-bottom:2px solid transparent}
+[data-ke][aria-pressed=true]{color:var(--tulang)}[data-ke][aria-pressed=true] span{border-color:var(--api)}
+@media (hover:hover){.bahasa button:hover,.bhs button:hover{color:var(--tulang)}}
+.aksi{margin-top:clamp(12px,5svh - 18px,22px);display:flex;flex-wrap:wrap;align-items:center;gap:0 30px}
 .go b{font-weight:600}
 .go{margin:0 0 0 -6px;display:inline-flex;align-items:center;gap:14px;border:0;background:none;padding:6px 14px 6px 6px;border-radius:40px;font-size:21px;font-weight:600}
 .go i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--merah)}
@@ -106,10 +115,10 @@ body[data-lampu=merah],body[data-lampu=bara],body[data-lampu=api]{--nanti:.8;--l
  .ln{font-size:calc(var(--u)*1.18)}
  .arahan .cue{position:absolute;left:calc(100% + 48px);top:58px;width:min(22rem,calc(100vw - 2*var(--tepi) - 41rem - 48px));margin:0}
 }
-@media (min-width:640px){.panggung h1{font-size:clamp(40px,min(7vw,10svh),96px)}}
+@media (min-width:640px){.panggung h1{font-size:clamp(40px,min(7vw,10svh),96px)}html[lang=en] .panggung h1{font-size:clamp(38px,min(6.4vw,10svh),90px)}}
 @media (max-width:639px){
  #sorot{right:-52px;height:min(100%,600px)}
- .aksi{display:block;margin-top:16px}.versi{margin-top:12px;flex-direction:column}.versi label{min-height:38px}
+ .aksi{display:block;margin-top:clamp(8px,4svh - 20px,16px)}.versi{margin-top:12px;flex-direction:column}.versi label{min-height:38px}
  .ket{max-width:11.4em}
  .jump{display:grid;grid-template-columns:auto 1fr;gap:2px 11px}.jump span{grid-column:2}
 }
@@ -119,8 +128,11 @@ body[data-lampu=merah],body[data-lampu=bara],body[data-lampu=api]{--nanti:.8;--l
 .kaki p{max-width:34em;margin-bottom:14px}
 
 /* pemutar */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;min-height:calc(var(--bar) + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:center;padding:8px max(16px,env(safe-area-inset-right,0px),calc((100vw - 1060px)/2)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px),calc((100vw - 1060px)/2));background:#12070b}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;min-height:calc(var(--bar) + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:center;padding:8px max(16px,env(safe-area-inset-right,0px),calc((100vw - 1060px)/2)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px),calc((100vw - 1060px)/2));background:#12070b}
 .pp{width:48px;height:48px;border:0;border-radius:50%;background:var(--merah);display:grid;place-items:center}
+.bhs{display:flex;margin-right:-8px}
+.bhs button{width:42px;height:48px;border:0;background:none;padding:0;font-size:16px;font-weight:600;letter-spacing:.02em;color:var(--redup)}
+@media (max-width:420px){.bar{column-gap:12px}.bhs button{width:38px}}
 .baris{display:flex;justify-content:space-between;gap:12px;font-size:16px;line-height:1.3}
 #now{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 #time{color:var(--redup);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
@@ -160,19 +172,23 @@ body[data-lampu=merah],body[data-lampu=bara],body[data-lampu=api]{--nanti:.8;--l
 <g id="asap" fill="none" stroke="#d6c8be" stroke-width="1.3" stroke-linecap="round"><path d="M40 645c-5-7 5-13 0-20s5-13 0-20"/></g></g>
 <g transform="translate(262 128) scale(.98)"><path d="M56 577c-18 2-34 1-49-6" stroke="#33482a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M38 577c7-8 2-14-6-12 1 7 2 10 6 12z" fill="#3d5531"/><circle cx="2" cy="567" r="9" fill="#97122c"/><path d="M-5 564c3.500-6 12-6 14.5 0-3.5-2.6-9.5-2.6-14.5 0z" fill="#cf2a45"/><path d="M-3 570c2.600 3.4 8.6 4.2 12 0-4.2 1.7-8.6 1.7-12 0z" fill="#650a1c"/><ellipse cx="-20" cy="577" rx="3.2" ry="1.6" fill="#8f1029" transform="rotate(-18 -20 577)"/></g>
 </svg>
-<h1><span>Seribu Makam</span> <span>di Bawah</span> <span class="nama">Namaku</span></h1>
-<p class="en" lang="en">A Thousand Graves Beneath My Name</p>
+<div class="bahasa" role="group" aria-label="Bahasa / Language"><button type="button" data-ke="id" lang="id" aria-pressed="true"><span>Indonesia</span></button><button type="button" data-ke="en" lang="en" aria-pressed="false"><span>English</span></button></div>
+<h1 data-b="id" lang="id"><span>Seribu Makam</span> <span>di Bawah</span> <span class="nama">Namaku</span></h1>
+<p class="lain" data-b="id" lang="en">A Thousand Graves Beneath My Name</p>
+<h1 data-b="en" lang="en"><span>A Thousand</span> <span>Graves Beneath</span> <span class="nama">My Name</span></h1>
+<p class="lain" data-b="en" lang="id">Seribu Makam di Bawah Namaku</p>
 <div class="aksi"><button class="go" id="go" type="button"><i><svg class="ik" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path class="ip1" d="M8 5.5v13l11-6.5z"/><path class="ip2" d="M7 5h3.600v14H7zM13.400 5H17v14h-3.6z"/></svg></i><b id="goLabel">Putar lagu</b></button>
-<fieldset class="versi"><legend class="sr">Pilih versi demo</legend>
-<label><input type="radio" name="versi" value="melodi" checked>Dengan melodi vokal</label>
-<label><input type="radio" name="versi" value="instrumental">Instrumental saja</label></fieldset></div>
+<fieldset class="versi"><legend class="sr"><span data-b="id">Pilih versi demo</span><span data-b="en">Choose a demo version</span></legend>
+<label><input type="radio" name="versi" value="melodi" checked><span data-b="id">Dengan melodi vokal</span><span data-b="en">With vocal melody</span></label>
+<label><input type="radio" name="versi" value="instrumental"><span data-b="id">Instrumental saja</span><span data-b="en">Instrumental only</span></label></fieldset></div>
 <p class="ket" id="ket">Vokalnya belum direkam. Untuk sementara melodinya dimainkan gitar.</p>
 </header>
 
 <main id="lirik">
 <div class="opsi"><button class="tombol" id="arah" type="button" aria-pressed="false">Tampilkan arahan musik</button></div>
 <section class="sec" id="verse-1">
-<h2><button class="jump" type="button" data-t="4.82" aria-label="Putar dari Verse I, The Mirror"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Mirror</b> <span>Verse I</span></button></h2>
+<h2><button class="jump" type="button" data-t="4.82"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Mirror</b> <span>Verse I</span></button></h2>
+<div data-b="id" lang="id">
 <dl class="cue"><div><dt>Tempo</dt><dd>Hitungan 3, 156 BPM. Pindah ke hitungan 4 mulai “Kusimpan namamu”.</dd></div><div><dt>Band</dt><dd>Organ dan piano saja. Gitar baru terdengar di “balas menatap”, lalu band masuk dengan gitar diredam.</dd></div><div><dt>Vokal</dt><dd>Empat baris pertama tinggi tapi ditahan, seperti bicara ke cermin. Setelah itu rendah, dekat, sedikit serak.</dd></div></dl>
 <p class="ln">Ada yang membusuk di ujung lidahku,<span class="tanda">tinggi, tapi ditahan</span></p>
 <p class="ln">Seribu kata yang mati sebelum terucap.</p>
@@ -182,17 +198,39 @@ body[data-lampu=merah],body[data-lampu=bara],body[data-lampu=api]{--nanti:.8;--l
 <p class="ln n1">Rahasia yang takut menjadi doa.</p>
 <p class="ln n1">Di kamar yang terkunci dari dalam,</p>
 <p class="ln n1">Kueja namamu <small>tanpa suara.</small><span class="tanda">band berhenti, “tanpa suara” dibisikkan</span></p>
+</div>
+<div data-b="en" lang="en">
+<dl class="cue"><div><dt>Tempo</dt><dd>Three to the bar, 156 BPM. Switches to four at “I’m keeping your name”.</dd></div><div><dt>Band</dt><dd>Organ and piano only. The guitar first appears at “holding my gaze”, then the band comes in with muted guitars.</dd></div><div><dt>Vocals</dt><dd>The first four lines are high but held back, like talking to a mirror. After that, low, close, slightly hoarse.</dd></div></dl>
+<p class="ln">Something has been rotting on the tip of my tongue,<span class="tanda">high, but held back</span></p>
+<p class="ln">A thousand words that died there long before they were sung.</p>
+<p class="ln">In the mirror, someone has been wearing my face,<span class="tanda">leave a gap before “someone”</span></p>
+<p class="ln">He’s learned my sins by heart, now he’s holding my gaze.<span class="tanda">hold “gaze” until the band comes in</span></p>
+<p class="ln n1">I’m keeping your name in the gaps of my teeth,<span class="tanda">close to the mic, slightly hoarse</span></p>
+<p class="ln n1">A secret afraid to become a prayer.</p>
+<p class="ln n1">In a room that is locked from the inside,</p>
+<p class="ln n1">I spell out your name <small>without a sound.</small><span class="tanda">the band stops, “without a sound” is whispered</span></p>
+</div>
 </section>
 <section class="sec" id="pre-chorus-1">
-<h2><button class="jump" type="button" data-t="41.38" aria-label="Putar dari Pre-Chorus, The Disappearance"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Disappearance</b> <span>Pre-Chorus</span></button></h2>
+<h2><button class="jump" type="button" data-t="41.38"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Disappearance</b> <span>Pre-Chorus</span></button></h2>
+<div data-b="id" lang="id">
 <dl class="cue"><div><dt>Tempo</dt><dd>Hitungan 4, 156 BPM.</dd></div><div><dt>Band</dt><dd>Tom dan bas mendorong, gitar membesar tiap baris. Di baris keempat semuanya mundur.</dd></div><div><dt>Vokal</dt><dd>Makin terbuka tiap baris, lalu turun lagi. Jangan berteriak dulu.</dd></div></dl>
 <p class="ln">Jika aku lenyap sebelum pagi tiba,</p>
 <p class="ln">Akankah kau ingat siapa aku dahulu?</p>
 <p class="ln">Saat foto-fotoku luruh menjadi abu,<span class="tanda">makin terbuka</span></p>
 <p class="ln">Masihkah kau mengenali wajah di baliknya?<span class="tanda">mundur, hampir seperti bicara</span></p>
+</div>
+<div data-b="en" lang="en">
+<dl class="cue"><div><dt>Tempo</dt><dd>Four to the bar, 156 BPM.</dd></div><div><dt>Band</dt><dd>Toms and bass push forward, and the guitars grow with every line. On the fourth line it all pulls back.</dd></div><div><dt>Vocals</dt><dd>Open up more with each line, then come back down. No shouting yet.</dd></div></dl>
+<p class="ln">If I disappear before the morning comes,</p>
+<p class="ln">Will you still remember who I used to be?</p>
+<p class="ln">When the photos of me have crumbled into ashes,<span class="tanda">opening up</span></p>
+<p class="ln">Would you even recognize the face that lies beneath?<span class="tanda">pull back, almost spoken</span></p>
+</div>
 </section>
 <section class="sec" id="chorus-1">
-<h2><button class="jump" type="button" data-t="53.69" aria-label="Putar dari Chorus, The Lovers"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Lovers</b> <span>Chorus</span></button></h2>
+<h2><button class="jump" type="button" data-t="53.69"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Lovers</b> <span>Chorus</span></button></h2>
+<div data-b="id" lang="id">
 <dl class="cue"><div><dt>Tempo</dt><dd>Hitungan 4, 156 BPM. Cepat, bukan ballad.</dd></div><div><dt>Band</dt><dd>Dua gitar penuh, drum lurus. Di “namaku” band memukul sekali lalu memberi ruang dua birama.</dd></div><div><dt>Vokal</dt><dd>Terang dan lantang, seperti merayakan. Nada panjang ada di “mawar”, “dengar”, dan “namaku”.</dd></div></dl>
 <p class="ln c">Oh, kuburkan aku di bawah mawar,<span class="tanda">belting di “Oh”, panjang di “mawar”</span></p>
 <p class="ln c">Biar akarnya tumbuh dari dosaku.</p>
@@ -202,9 +240,22 @@ body[data-lampu=merah],body[data-lampu=bara],body[data-lampu=api]{--nanti:.8;--l
 <p class="ln c2">Simpanlah sekeping hatiku yang tersisa.</p>
 <p class="ln c2">Aku ’kan jadi gema di rumah yang kau huni,</p>
 <p class="ln c2">Suara yang tak tahu kapan harus pergi.<span class="tanda">belting di “harus”, jatuh di “pergi”</span></p>
+</div>
+<div data-b="en" lang="en">
+<dl class="cue"><div><dt>Tempo</dt><dd>Four to the bar, 156 BPM. Fast, not a ballad.</dd></div><div><dt>Band</dt><dd>Two full guitars, straight drums. On “name” the band hits once, then leaves two bars of space.</dd></div><div><dt>Vocals</dt><dd>Bright and loud, like a celebration. The long notes are “roses”, “now”, and “name”.</dd></div></dl>
+<p class="ln c">Oh, bury me beneath the roses,<span class="tanda">belt the “Oh”, stretch “roses”</span></p>
+<p class="ln c">And let the roots grow deep into my shame.</p>
+<p class="ln c">Oh, Aisyah, darling, can you hear me now?<span class="tanda">call her name brightly</span></p>
+<p class="ln c">There are a thousand graves beneath my name.<span class="tanda">long belt on “name”</span></p>
+<p class="ln c2">And if Heaven decides to close its doors to us,<span class="tanda">start from the bottom again</span></p>
+<p class="ln c2">Then hold the very last piece of my heart.</p>
+<p class="ln c2">I will be the echo inside the house you live in,</p>
+<p class="ln c2">A voice that never knows the right time to leave.<span class="tanda">belt “time”, fall on “leave”</span></p>
+</div>
 </section>
 <section class="sec" id="verse-2">
-<h2><button class="jump" type="button" data-t="87.54" aria-label="Putar dari Verse II, The Disenchantment"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Disenchantment</b> <span>Verse II</span></button></h2>
+<h2><button class="jump" type="button" data-t="87.54"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Disenchantment</b> <span>Verse II</span></button></h2>
+<div data-b="id" lang="id">
 <dl class="cue"><div><dt>Tempo</dt><dd>Hitungan 4. Mulai “Dulu kau tiup lilin” pindah ke hitungan 3, lalu kembali.</dd></div><div><dt>Band</dt><dd>Gitar diredam, lebih rapat dari Verse I. Di “Kutatah namamu” drum dan gitar memukul seperti pahat. Di bagian lilin tinggal kotak musik.</dd></div><div><dt>Vokal</dt><dd>Lebih tegang dari Verse I. Bagian lilin hampir seperti berbisik.</dd></div></dl>
 <p class="ln">Aku tak pernah pandai mengucap selamat tinggal,<span class="tanda">lebih tegang dari Verse I</span></p>
 <p class="ln">Kubiarkan hari-hari menguburnya.</p>
@@ -214,17 +265,39 @@ body[data-lampu=merah],body[data-lampu=bara],body[data-lampu=api]{--nanti:.8;--l
 <p class="ln l">Berbisik doa yang tak pernah kau ceritakan.<span class="tanda">rapuh, hampir bisik</span></p>
 <p class="ln">Adakah namaku di dalamnya,<span class="tanda">band kembali</span></p>
 <p class="ln">Atau kau hapus, seolah kita tak pernah ada?<span class="tanda">belting di “ada”, lalu hening</span></p>
+</div>
+<div data-b="en" lang="en">
+<dl class="cue"><div><dt>Tempo</dt><dd>Four to the bar. Switches to three at “You used to blow out candles”, then back.</dd></div><div><dt>Band</dt><dd>Muted guitars, tighter than in Verse I. On “carved your name” the drums and guitars strike like a chisel. Under the candle lines only a music box is left.</dd></div><div><dt>Vocals</dt><dd>More tense than Verse I. The candle lines are almost whispered.</dd></div></dl>
+<p class="ln">I was never good at the art of saying goodbye,<span class="tanda">more tense than Verse I</span></p>
+<p class="ln">So I let the passing days do all the burying.</p>
+<p class="ln">I built the wall that keeps the two of us apart,</p>
+<p class="ln">And carved your name into every last stone.<span class="tanda">lean on every hit: carved, name, ev-ery, stone</span></p>
+<p class="ln l">You used to blow out candles beside me,<span class="tanda">fragile</span></p>
+<p class="ln l">And whisper prayers you never once let me hear.<span class="tanda">fragile, almost a whisper</span></p>
+<p class="ln">And was my name in any of them,<span class="tanda">the band returns</span></p>
+<p class="ln">Or did you wipe it out, as if we had never been at all?<span class="tanda">belt “at all”, then silence</span></p>
+</div>
 </section>
 <section class="sec" id="pre-chorus-2">
-<h2><button class="jump" type="button" data-t="116.77" aria-label="Putar dari Pre-Chorus, The Disappearance"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Disappearance</b> <span>Pre-Chorus</span></button></h2>
+<h2><button class="jump" type="button" data-t="116.77"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Disappearance</b> <span>Pre-Chorus</span></button></h2>
+<div data-b="id" lang="id">
 <dl class="cue"><div><dt>Tempo</dt><dd>Hitungan 4, 156 BPM.</dd></div><div><dt>Band</dt><dd>Seperti yang pertama, tapi gitar sudah berat sejak awal.</dd></div><div><dt>Vokal</dt><dd>Lebih mendesak. Baris keempat tetap turun.</dd></div></dl>
 <p class="ln">Jika aku lenyap sebelum pagi tiba,<span class="tanda">lebih mendesak</span></p>
 <p class="ln">Akankah kau ingat siapa aku dahulu?</p>
 <p class="ln">Saat foto-fotoku luruh menjadi abu,</p>
 <p class="ln">Masihkah kau mengenali wajah di baliknya?<span class="tanda">mundur lagi</span></p>
+</div>
+<div data-b="en" lang="en">
+<dl class="cue"><div><dt>Tempo</dt><dd>Four to the bar, 156 BPM.</dd></div><div><dt>Band</dt><dd>Like the first one, but the guitars are heavy from the start.</dd></div><div><dt>Vocals</dt><dd>More urgent. The fourth line still comes down.</dd></div></dl>
+<p class="ln">If I disappear before the morning comes,<span class="tanda">more urgent</span></p>
+<p class="ln">Will you still remember who I used to be?</p>
+<p class="ln">When the photos of me have crumbled into ashes,</p>
+<p class="ln">Would you even recognize the face that lies beneath?<span class="tanda">pull back again</span></p>
+</div>
 </section>
 <section class="sec" id="chorus-2">
-<h2><button class="jump" type="button" data-t="129.08" aria-label="Putar dari Chorus, The Lovers"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Lovers</b> <span>Chorus</span></button></h2>
+<h2><button class="jump" type="button" data-t="129.08"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Lovers</b> <span>Chorus</span></button></h2>
+<div data-b="id" lang="id">
 <dl class="cue"><div><dt>Tempo</dt><dd>Hitungan 4, 156 BPM.</dd></div><div><dt>Band</dt><dd>Ditambah gitar oktaf yang menjawab vokal.</dd></div><div><dt>Vokal</dt><dd>Suara mulai serak. Masih bernyanyi, belum berteriak.</dd></div></dl>
 <p class="ln c">Oh, kuburkan aku di bawah mawar,<span class="tanda">suara mulai serak</span></p>
 <p class="ln c">Biar akarnya tumbuh dari dosaku.</p>
@@ -234,9 +307,22 @@ body[data-lampu=merah],body[data-lampu=bara],body[data-lampu=api]{--nanti:.8;--l
 <p class="ln c2">Simpanlah sekeping hatiku yang tersisa.</p>
 <p class="ln c2">Aku ’kan jadi gema di rumah yang kau huni,</p>
 <p class="ln c2">Suara yang tak tahu kapan harus pergi.<span class="tanda">belting di “harus”, biarkan band berdengung</span></p>
+</div>
+<div data-b="en" lang="en">
+<dl class="cue"><div><dt>Tempo</dt><dd>Four to the bar, 156 BPM.</dd></div><div><dt>Band</dt><dd>An octave guitar joins in and answers the vocal.</dd></div><div><dt>Vocals</dt><dd>The voice starts to rasp. Still singing, not screaming yet.</dd></div></dl>
+<p class="ln c">Oh, bury me beneath the roses,<span class="tanda">the voice starts to rasp</span></p>
+<p class="ln c">And let the roots grow deep into my shame.</p>
+<p class="ln c">Oh, Aisyah, darling, can you hear me now?</p>
+<p class="ln c">There are a thousand graves beneath my name.<span class="tanda">long belt on “name”</span></p>
+<p class="ln c2">And if Heaven decides to close its doors to us,</p>
+<p class="ln c2">Then hold the very last piece of my heart.</p>
+<p class="ln c2">I will be the echo inside the house you live in,</p>
+<p class="ln c2">A voice that never knows the right time to leave.<span class="tanda">belt “time”, let the band ring out</span></p>
+</div>
 </section>
 <section class="sec" id="bridge">
-<h2><button class="jump" type="button" data-t="160.20" aria-label="Putar dari Bridge, December 31"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">December 31</b> <span>Bridge</span></button></h2>
+<h2><button class="jump" type="button" data-t="160.20"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">December 31</b> <span>Bridge</span></button></h2>
+<div data-b="id" lang="id">
 <dl class="cue"><div><dt>Tempo</dt><dd>156 BPM. Drum setengah tempo, lalu hitungan 3, lalu hitungan 4 lagi.</dd></div><div><dt>Band</dt><dd>Penuh dengan organ, lalu hilang total di “Selamat ulang tahun”. Di “Namun” semuanya menghantam bersamaan.</dd></div><div><dt>Vokal</dt><dd>Belting, lalu pecah pelan, lalu memanjat sampai “berdiri” jadi teriakan.</dd></div></dl>
 <p class="ln f">Mungkin akulah monsternya.<span class="tanda">belting, warna gelap</span></p>
 <p class="ln f">Mungkin kaulah cahayanya.<span class="tanda">nada tertinggi di bagian ini: “ca-ha-YA-nya”</span></p>
@@ -244,9 +330,20 @@ body[data-lampu=merah],body[data-lampu=bara],body[data-lampu=api]{--nanti:.8;--l
 <p class="ln l">Andai aku bisa di sana.<span class="tanda">pecah di “sana”, lalu diam satu birama</span></p>
 <p class="ln f">Namun tak ada tempat di sisi lilinmu,<span class="tanda">“Na-mun” menghantam bersama band</span></p>
 <p class="ln f">Untuk hantu sepertiku berdiri.<span class="tanda">memanjat, “berdiri” jadi scream</span></p>
+</div>
+<div data-b="en" lang="en">
+<dl class="cue"><div><dt>Tempo</dt><dd>156 BPM. Half-time drums, then three to the bar, then four again.</dd></div><div><dt>Band</dt><dd>Full, with organ, then gone completely at “Happy birthday”. On “And yet” everything strikes at once.</dd></div><div><dt>Vocals</dt><dd>Belting, then breaking quietly, then climbing until “stand” becomes a scream.</dd></div></dl>
+<p class="ln f">Maybe I’m the monster after all.<span class="tanda">belt, in a dark tone</span></p>
+<p class="ln f">Maybe you were all the light.<span class="tanda">highest note of this section: “light”</span></p>
+<p class="ln l">Happy birthday to you, darling,<span class="tanda">very quiet, the voice may crack</span></p>
+<p class="ln l">How I wish that I could be there.<span class="tanda">crack on “there”, then one bar of silence</span></p>
+<p class="ln f">And yet there is no place beside your candlelight<span class="tanda">“And yet” lands with the band</span></p>
+<p class="ln f">For a ghost like me to come and stand.<span class="tanda">climb, then scream “stand”</span></p>
+</div>
 </section>
 <section class="sec" id="final-chorus">
-<h2><button class="jump" type="button" data-t="195.35" aria-label="Putar dari Final Chorus, The Last Confession"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Last Confession</b> <span>Final Chorus</span></button></h2>
+<h2><button class="jump" type="button" data-t="195.35"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Last Confession</b> <span>Final Chorus</span></button></h2>
+<div data-b="id" lang="id">
 <dl class="cue"><div><dt>Tempo</dt><dd>Dipercepat dari 156 ke 190 selama teriakan “Oh”.</dd></div><div><dt>Band</dt><dd>Beat punk, akor turun setengah nada demi setengah nada. Baris lima dan enam jatuh ke setengah tempo. Band berhenti mendadak setelah “namamu”.</dd></div><div><dt>Vokal</dt><dd>Campuran clean, belting, dan scream. “Sekali lagi” dinyanyikan sendirian.</dd></div></dl>
 <p class="ln ff">Oh, kuburkan aku di bawah mawar,<span class="tanda">scream di “Oh”, sisanya diteriakkan bernada</span></p>
 <p class="ln ff">Biar bunganya mekar dari dosaku.<span class="tanda">teriak pendek di “bunganya”</span></p>
@@ -256,9 +353,22 @@ body[data-lampu=merah],body[data-lampu=bara],body[data-lampu=api]{--nanti:.8;--l
 <p class="ln c2">Kau boleh simpan hatiku yang tersisa.<span class="tanda">naik perlahan ke “tersisa”</span></p>
 <p class="ln ff">Aku ’kan tetap jadi gema hingga akhir,<span class="tanda">scream di “akhir”</span></p>
 <p class="ln ff">Hanya ’tuk dengar namamu <small>sekali lagi.</small><span class="tanda">belting sampai “namamu”, lalu band putus</span></p>
+</div>
+<div data-b="en" lang="en">
+<dl class="cue"><div><dt>Tempo</dt><dd>Speeds up from 156 to 190 during the screamed “Oh”.</dd></div><div><dt>Band</dt><dd>Punk beat, with chords falling one half step at a time. Lines five and six drop to half-time. The band cuts out right after “your name”.</dd></div><div><dt>Vocals</dt><dd>A mix of clean singing, belting, and screaming. “One more time” is sung alone.</dd></div></dl>
+<p class="ln ff">Oh, bury me beneath the roses,<span class="tanda">scream the “Oh”, shout the rest on pitch</span></p>
+<p class="ln ff">And let the flowers bloom out of my shame.<span class="tanda">short shout on “flowers”</span></p>
+<p class="ln ff">Oh, Aisyah, darling, can you hear me now?<span class="tanda">scream “Oh, Aisyah”, then the voice breaks</span></p>
+<p class="ln ff">There are a thousand graves beneath my name.<span class="tanda">scream “name”</span></p>
+<p class="ln c2">And if Heaven decides to close its doors to us,<span class="tanda">suddenly clean, half-time</span></p>
+<p class="ln c2">You can keep whatever’s left of my heart.<span class="tanda">rise slowly to “heart”</span></p>
+<p class="ln ff">And I will remain the echo till the end,<span class="tanda">scream “end”</span></p>
+<p class="ln ff">Just so I can hear your name <small>one more time.</small><span class="tanda">belt up to “name”, then the band cuts out</span></p>
+</div>
 </section>
 <section class="sec" id="outro">
-<h2><button class="jump" type="button" data-t="244.35" aria-label="Putar dari Outro, The Farewell"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Farewell</b> <span>Outro</span></button></h2>
+<h2><button class="jump" type="button" data-t="244.35"><svg class="ik" viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 1.800v8.400L10 6z"/></svg><b lang="en">The Farewell</b> <span>Outro</span></button></h2>
+<div data-b="id" lang="id">
 <dl class="cue"><div><dt>Tempo</dt><dd>Hitungan 3, dari 144 terus melambat. Dua baris terakhir tanpa hitungan.</dd></div><div><dt>Band</dt><dd>Piano yang makin jarang. Kotak musik kembali di “Di kehidupan lain”, lalu mati di tengah jalan.</dd></div><div><dt>Vokal</dt><dd>Rapuh, napas pendek. Jeda antarbaris makin panjang.</dd></div></dl>
 <p class="ln r">Jika kelak namaku singgah di bibirmu,<span class="tanda">rapuh, nada rendah</span></p>
 <p class="ln r">Biarkan ia berlalu, jangan kau tahan.</p>
@@ -268,20 +378,41 @@ body[data-lampu=merah],body[data-lampu=bara],body[data-lampu=api]{--nanti:.8;--l
 <p class="ln r l">Yang menyalakan lilinmu.</p>
 <p class="ln r h1">Namun bukan kali ini.<span class="tanda">tanpa musik</span></p>
 <p class="ln r h2">Bukan kali ini.<span class="tanda">bisik</span></p>
+</div>
+<div data-b="en" lang="en">
+<dl class="cue"><div><dt>Tempo</dt><dd>Three to the bar, slowing down from 144. The last two lines have no count.</dd></div><div><dt>Band</dt><dd>Piano, thinning out. The music box returns at “In another lifetime”, then stops midway.</dd></div><div><dt>Vocals</dt><dd>Fragile, with short breaths. The gaps between the lines keep growing.</dd></div></dl>
+<p class="ln r">If one day my name should wander to your lips,<span class="tanda">fragile, low notes</span></p>
+<p class="ln r">Then let it pass on by, don’t you hold it back.</p>
+<p class="ln r">Please, just pretend that you and I had never met,<span class="tanda">pleading</span></p>
+<p class="ln r">As though we never had to learn the way to lose each other.<span class="tanda">one breath; if it runs out, let it break</span></p>
+<p class="ln r l">In another lifetime, maybe I’m the one<span class="tanda">the music box plays along</span></p>
+<p class="ln r l">Who gets to light your candles.</p>
+<p class="ln r h1">And yet, not this time.<span class="tanda">no music</span></p>
+<p class="ln r h2">Not this time.<span class="tanda">whisper</span></p>
+</div>
 </section>
 </main>
 
 <footer class="kaki">
+<div data-b="id" lang="id">
 <p>Musik di halaman ini demo. Drum, gitar, bas, organ, dan pianonya memakai rekaman instrumen asli yang disusun lewat komputer, belum dimainkan band.</p>
-<p><a href="produksi.html">Catatan produksi</a> berisi arah musik, aransemen, dan panduan vokal, lengkap dengan unduhan instrumentalnya.</p>
+<p><a href="produksi.html">Catatan produksi</a> berisi arah musik, aransemen, panduan vokal, dan catatan versi Inggris, lengkap dengan unduhannya.</p>
+<p>Sampel: <a href="https://github.com/sfzinstruments/WilkinsonAudio.NakedDrums">Naked Drums</a> oleh Wilkinson Audio (<a href="https://creativecommons.org/licenses/by/4.0/deed.id">CC BY 4.0</a>), <a href="https://github.com/sfzinstruments/SalamanderGrandPiano">Salamander Grand Piano</a> oleh Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/deed.id">CC BY 3.0</a>), dan <a href="https://github.com/langit177/seribu-makam/blob/main/studio/README.md#sampel">yang lainnya</a>.</p>
+</div>
+<div data-b="en" lang="en">
+<p>The music on this page is a demo. The drums, guitars, bass, organ, and piano are recordings of real instruments arranged on a computer. No band has played it yet.</p>
+<p>The <a href="produksi.html">production notes</a> cover the musical direction, the arrangement, and a vocal guide, with downloads. They are in Indonesian.</p>
+<p>Samples: <a href="https://github.com/sfzinstruments/WilkinsonAudio.NakedDrums">Naked Drums</a> by Wilkinson Audio (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <a href="https://github.com/sfzinstruments/SalamanderGrandPiano">Salamander Grand Piano</a> by Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), and <a href="https://github.com/langit177/seribu-makam/blob/main/studio/README.md#sampel">others</a>.</p>
+</div>
 </footer>
 
-<div class="bar" role="region" aria-label="Pemutar lagu">
+<div class="bar" id="bar" role="region" aria-label="Pemutar lagu">
 <button class="pp" id="pp" type="button" aria-label="Putar"><svg class="ik" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="ip1" d="M8 5.5v13l11-6.5z"/><path class="ip2" d="M7 5h3.600v14H7zM13.400 5H17v14h-3.6z"/></svg></button>
 <div><div class="baris"><span id="now">Siap diputar</span><span id="time">0:00 / 0:00</span></div>
 <div class="gel"><canvas id="gel" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="300" step="1" value="0" aria-label="Posisi lagu"></div></div>
+<div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" data-ke="id" aria-label="Indonesia" lang="id" aria-pressed="true"><span>ID</span></button><button type="button" data-ke="en" aria-label="English" lang="en" aria-pressed="false"><span>EN</span></button></div>
 </div>
-<audio id="a" preload="metadata" src="audio/demo-dengan-melodi.mp3"></audio>
+<audio id="a" preload="metadata" src="audio/seribu-makam-melodi-indonesia.mp3"></audio>
 
 <script src="aset/lagu.js"></script>
 <script>
@@ -289,21 +420,31 @@ body[data-lampu=merah],body[data-lampu=bara],body[data-lampu=api]{--nanti:.8;--l
 const D=window.LAGU;
 const $=i=>document.getElementById(i), B=document.body, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const T=Object.fromEntries(D.secs), DUR=D.dur;
+const KATA={
+ id:{judul:'Seribu Makam di Bawah Namaku',putar:'Putar',jeda:'Jeda',lagu:'Putar lagu',lanjut:'Lanjutkan',lagi:'Putar lagi',dari:'Putar dari ',siap:'Siap diputar',selesai:'Selesai',pembuka:'Pembuka',lihat:'Tampilkan arahan musik',tutup:'Sembunyikan arahan musik',pemutar:'Pemutar lagu',posisi:'Posisi lagu',
+  melodi:'Vokalnya belum direkam. Untuk sementara melodinya dimainkan gitar.',instrumental:'Tanpa melodi. Versi ini bisa dipakai untuk latihan atau merekam vokal.',gagal:'Lagunya tidak bisa dimuat. Periksa koneksi, lalu tekan putar lagi.'},
+ en:{judul:'A Thousand Graves Beneath My Name',putar:'Play',jeda:'Pause',lagu:'Play song',lanjut:'Resume',lagi:'Play again',dari:'Play from ',siap:'Ready to play',selesai:'Finished',pembuka:'Opening',lihat:'Show music directions',tutup:'Hide music directions',pemutar:'Song player',posisi:'Song position',
+  melodi:'The vocals haven’t been recorded yet. For now, a guitar plays the melody.',instrumental:'No melody. Use this version to rehearse or to record vocals.',gagal:'The song couldn’t be loaded. Check your connection, then press play again.'}};
+let bhs=document.documentElement.lang==='en'?'en':'id', K=KATA[bhs];
 /* warna lampu dan nama bagian menurut waktu */
 const LAMPU=[[0,'awal'],[T.v1a,'cermin'],[T.riff1,'dingin'],[T.pre1,'senja'],[T.cho1,'merah'],[T.riff2,'senja'],[T.v2a,'dingin'],[T.v2b,'lilin'],[T.v2c,'senja'],[T.cho2,'merah'],[T.bra,'luka'],[T.brb,'hening'],[T.brc,'bara'],[T.fin,'api'],[T.stop,'redup'],[T.out3,'lilin'],[T.out4,'padam']];
-const awal=i=>D.lines[i][0]-.15;   /* bagian dimulai dari suku kata pertamanya, yang sering jatuh sebelum ketukan satu */
-const NAMA=[[0,'Pembuka'],[awal(0),'Verse I — The Mirror'],[awal(8),'Pre-Chorus — The Disappearance'],[awal(12),'Chorus — The Lovers'],[T.riff2,'Interlude'],[awal(20),'Verse II — The Disenchantment'],[awal(28),'Pre-Chorus — The Disappearance'],[awal(32),'Chorus — The Lovers'],[T.bra,'Bridge — December 31'],[T.build,'Final Chorus — The Last Confession'],[T.out1,'Outro — The Farewell']];
+const awal=i=>D.lines.id[i][0]-.15;   /* bagian dimulai dari suku kata pertamanya, yang sering jatuh sebelum ketukan satu */
+const NAMA=[[0,K.pembuka],[awal(0),'Verse I — The Mirror'],[awal(8),'Pre-Chorus — The Disappearance'],[awal(12),'Chorus — The Lovers'],[T.riff2,'Interlude'],[awal(20),'Verse II — The Disenchantment'],[awal(28),'Pre-Chorus — The Disappearance'],[awal(32),'Chorus — The Lovers'],[T.bra,'Bridge — December 31'],[T.build,'Final Chorus — The Last Confession'],[T.out1,'Outro — The Farewell']];
 const pada=(L,t)=>{ let r=L[0][1]; for(const x of L){ if(x[0]>t+.001) break; r=x[1]; } return r; };
 const fmt=s=>{ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
 
 /* pecah lirik menjadi kata; teksnya sendiri tidak diubah */
-const lines=[...document.querySelectorAll('.ln')].map((el,i)=>{
-  const w=[], tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.tanda')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}), tn=[];
-  while(tw.nextNode()) tn.push(tw.currentNode);
-  for(const n of tn){ const f=document.createDocumentFragment(); for(const p of n.data.split(/(\s+)/)){ if(!p) continue; if(/^\s+$/.test(p)){ f.append(p); continue; } const s=document.createElement('span'); s.className='k'; s.textContent=p; w.push(s); f.append(s); } n.replaceWith(f); }
-  const d=D.lines[i]; return {el,w,t0:d[0],t1:d[1],wt:d[2],n:d[3],lampu:pada(LAMPU,d[0]+.3)};
-});
-const AKHIR=lines.findIndex(l=>l.t0>=T.out1-.5), NYALA=lines.slice(0,AKHIR).reduce((s,l)=>s+l.n,0), SISA=lines.slice(AKHIR).reduce((s,l)=>s+l.n,0);
+const LIRIK={};
+for(const b in KATA){
+  const lines=[...document.querySelectorAll('[data-b='+b+'] .ln')].map((el,i)=>{
+    const w=[], tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.tanda')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}), tn=[];
+    while(tw.nextNode()) tn.push(tw.currentNode);
+    for(const n of tn){ const f=document.createDocumentFragment(); for(const p of n.data.split(/(\s+)/)){ if(!p) continue; if(/^\s+$/.test(p)){ f.append(p); continue; } const s=document.createElement('span'); s.className='k'; s.textContent=p; w.push(s); f.append(s); } n.replaceWith(f); }
+    const d=D.lines[b][i]; return {el,w,t0:d[0],t1:d[1],wt:d[2],n:d[3],lampu:pada(LAMPU,d[0]+.3)};
+  });
+  LIRIK[b]={lines,NYALA:lines.reduce((s,l)=>s+(l.t0<T.out1-.5?l.n:0),0),SISA:lines.reduce((s,l)=>s+(l.t0<T.out1-.5?0:l.n),0)};
+}
+let {lines,NYALA,SISA}=LIRIK[bhs]; const AKHIR=lines.findIndex(l=>l.t0>=T.out1-.5);
 /* setiap suku kata yang dinyanyikan menyalakan satu nisan; di outro semuanya padam lagi */
 function jumlah(t){
   let a=0,b=0;
@@ -346,9 +487,9 @@ function gambar(t,paksa){
 
 /* ---------- pemutar ---------- */
 const A=$('a'), seek=$('seek'), go=$('go'), pp=$('pp'), gel=$('gel'), gg=gel.getContext('2d');
-let state='idle', mulai=0, seret=false, ikutLagi=0, kini=-2, naik=false, ct=0, cts=0, loop=0, lastG=0, putusWarn=false;
+let state='idle', mulai=0, seret=false, ikutLagi=0, kini=-2, naik=false, ct=0, cts=0, loop=0, lastG=0, tunda=null;
 seek.max=Math.floor(DUR);
-function waktu(){ if(state==='idle') return mulai; if(state==='ended') return DUR; const c=A.currentTime; if(c!==ct){ ct=c; cts=performance.now(); } return A.paused||A.seeking?c:Math.min(c+.35,ct+(performance.now()-cts)/1000); }
+function waktu(){ if(state==='idle') return mulai; if(state==='ended') return DUR; if(tunda!==null) return tunda; const c=A.currentTime; if(c!==ct){ ct=c; cts=performance.now(); } return A.paused||A.seeking?c:Math.min(c+.35,ct+(performance.now()-cts)/1000); }
 function ukirGel(t){
   const w=gel.clientWidth, h=gel.clientHeight, d=Math.min(2,devicePixelRatio||1); if(!w) return;
   if(gel.width!==Math.round(w*d)){ gel.width=Math.round(w*d); gel.height=Math.round(h*d); }
@@ -358,33 +499,51 @@ function ukirGel(t){
 }
 function ui(){
   const on=state==='playing'; pp.classList.toggle('main',on); go.classList.toggle('main',on); B.classList.toggle('putar',on||state==='paused');
-  pp.setAttribute('aria-label',on?'Jeda':'Putar'); $('goLabel').textContent=on?'Jeda':state==='paused'?'Lanjutkan':state==='ended'?'Putar lagi':mulai>1?'Putar dari '+pada(NAMA,mulai+.2).split(' — ').pop():'Putar lagu';
+  pp.setAttribute('aria-label',on?K.jeda:K.putar); $('goLabel').textContent=on?K.jeda:state==='paused'?K.lanjut:state==='ended'?K.lagi:mulai>1?K.dari+pada(NAMA,mulai+.2).split(' — ').pop():K.lagu;
 }
-function gagal(){ $('ket').textContent='Lagunya tidak bisa dimuat. Periksa koneksi, lalu tekan putar lagi.'; state='idle'; ui(); }
+function gagal(){ $('ket').textContent=K.gagal; tunda=null; state='idle'; ui(); }
 function play(){
   if(state==='ended'){ A.currentTime=0; mulai=0; } else if(state==='idle'&&mulai>0) setel(mulai);
   state='playing'; naik=false; ui(); const p=A.play(); if(p) p.catch(e=>{ if(e.name!=='AbortError') gagal(); }); jalan(); media();
 }
 function pause(){ A.pause(); state='paused'; ui(); tampil(true); }
 const toggle=()=>state==='playing'?pause():play();
-function setel(t){ const f=()=>{ A.currentTime=t; }; if(A.readyState>=1) f(); else A.addEventListener('loadedmetadata',f,{once:true}); ct=t; cts=performance.now(); }
+/* selama berpindah posisi atau berganti file, tampilan tetap di saat yang dituju */
+function setel(t){ tunda=t; const f=()=>{ A.currentTime=t; }; if(A.readyState>=1) f(); else A.addEventListener('loadedmetadata',f,{once:true}); ct=t; cts=performance.now(); }
 function ke(t,main){ t=Math.max(0,Math.min(DUR-1,t)); kini=-2; naik=false; if(state==='idle'){ mulai=t; } else { if(state==='ended') state='paused'; setel(t); } if(main) play(); else { ui(); tampil(true); } }
+A.addEventListener('seeked',()=>{ tunda=null; });
 A.addEventListener('ended',()=>{ state='ended'; mulai=0; ui(); tampil(true); });
 A.addEventListener('pause',()=>{ if(state==='playing'&&!A.ended&&!A.seeking&&!ganti){ state='paused'; ui(); } });
 A.addEventListener('play',()=>{ if(state==='paused'){ state='playing'; ui(); jalan(); } });
 A.addEventListener('error',()=>{ if(state==='playing') gagal(); });
-function media(){ if(!('mediaSession' in navigator)||media.ok) return; media.ok=1; try{ navigator.mediaSession.metadata=new MediaMetadata({title:'Seribu Makam di Bawah Namaku',artwork:[{src:'og.jpg',sizes:'1200x630',type:'image/jpeg'}]}); navigator.mediaSession.setActionHandler('seekto',e=>ke(e.seekTime,state==='playing')); }catch(e){} }
+function media(){ if(!('mediaSession' in navigator)||media.ok) return; media.ok=1; try{ navigator.mediaSession.metadata=new MediaMetadata({title:K.judul,artwork:[{src:'og.jpg',sizes:'1200x630',type:'image/jpeg'}]}); navigator.mediaSession.setActionHandler('seekto',e=>ke(e.seekTime,state==='playing')); }catch(e){} }
 let ganti=false;
-for(const r of document.querySelectorAll('[name=versi]')) r.addEventListener('change',()=>{
-  const t=waktu(), on=state==='playing'; $('ket').textContent=r.value==='melodi'?'Vokalnya belum direkam. Untuk sementara melodinya dimainkan gitar.':'Tanpa melodi. Versi ini bisa dipakai untuk latihan atau merekam vokal.';
-  ganti=true; A.src='audio/'+(r.value==='melodi'?'demo-dengan-melodi':'demo-instrumental')+'.mp3'; if(state!=='idle'){ setel(t); } if(on){ const p=A.play(); if(p) p.then(()=>{ganti=false}).catch(e=>{ ganti=false; if(e.name!=='AbortError') gagal(); }); } else ganti=false;
+const versi=()=>document.querySelector('[name=versi]:checked').value, sumber=()=>'audio/seribu-makam-'+(versi()==='instrumental'?'instrumental':bhs==='en'?'melodi-english':'melodi-indonesia')+'.mp3';
+function gantiAudio(){
+  const t=waktu(), on=state==='playing', f=sumber(); if(A.getAttribute('src')===f) return;
+  ganti=true; A.src=f; if(state!=='idle'&&state!=='ended') setel(t); if(on){ const p=A.play(); if(p) p.then(()=>{ganti=false}).catch(e=>{ ganti=false; if(e.name!=='AbortError') gagal(); }); } else ganti=false;
+}
+for(const r of document.querySelectorAll('[name=versi]')) r.addEventListener('change',()=>{ $('ket').textContent=K[versi()]; gantiAudio(); });
+
+/* ---------- bahasa: posisi lagu dan baris yang sedang dibaca tidak bergeser ---------- */
+function bahasa(b){
+  bhs=b; K=KATA[b]; document.documentElement.lang=b; ({lines,NYALA,SISA}=LIRIK[b]); document.title=K.judul; NAMA[0][1]=K.pembuka; $('ket').textContent=K[versi()];
+  $('arah').textContent=B.classList.contains('arahan')?K.tutup:K.lihat; $('bar').setAttribute('aria-label',K.pemutar); seek.setAttribute('aria-label',K.posisi);
+  for(const x of document.querySelectorAll('[data-ke]')) x.setAttribute('aria-pressed',x.dataset.ke===b);
+  for(const x of document.querySelectorAll('.jump')) x.setAttribute('aria-label',K.dari+x.querySelector('span').textContent+', '+x.querySelector('b').textContent);
+}
+for(const x of document.querySelectorAll('[data-ke]')) x.addEventListener('click',()=>{
+  const b=x.dataset.ke; if(b===bhs) return; const v=innerHeight-H-$('bar').offsetHeight, i=kini>=0?kini:scrollY>innerHeight*.5?lines.findIndex(l=>l.el.getBoundingClientRect().bottom>v*.35):-1, y=i<0?0:lines[i].el.getBoundingClientRect().top;
+  bahasa(b); if(i>=0) scrollBy({top:lines[i].el.getBoundingClientRect().top-y,behavior:'instant'}); gantiAudio(); kini=-2; ui(); tampil(true); media.ok=0; if(state==='playing') media();
+  try{ const u=new URL(location.href); if(b==='en') u.searchParams.set('lang','en'); else u.searchParams.delete('lang'); history.replaceState(null,'',u); }catch(e){}
 });
 
 /* ---------- tampilan per saat ---------- */
-function gulir(el,rasio){ const r=el.getBoundingClientRect(), v=innerHeight-H-$('pp').closest('.bar').offsetHeight; scrollTo({top:Math.max(0,scrollY+r.top+r.height/2-v*(rasio||.47)),behavior:reduce?'auto':'smooth'}); }
+const jam=t=>W<400?fmt(t):fmt(t)+' / '+fmt(DUR);
+function gulir(el,rasio){ const r=el.getBoundingClientRect(), v=innerHeight-H-$('bar').offsetHeight; scrollTo({top:Math.max(0,scrollY+r.top+r.height/2-v*(rasio||.47)),behavior:reduce?'auto':'smooth'}); }
 function tampil(paksa){
-  const t=waktu(), aktif=state!=='idle'; if(!seret){ seek.value=Math.round(t); $('time').textContent=fmt(t)+' / '+fmt(DUR); seek.setAttribute('aria-valuetext',fmt(t)+', '+pada(NAMA,t)); ukirGel(t); }
-  let nm=state==='idle'&&!mulai?'Siap diputar':state==='ended'?'Selesai':pada(NAMA,t+.2); if(W<520) nm=nm.split(' — ').pop(); if($('now').textContent!==nm) $('now').textContent=nm;
+  const t=waktu(), aktif=state!=='idle'; if(!seret){ seek.value=Math.round(t); $('time').textContent=jam(t); seek.setAttribute('aria-valuetext',fmt(t)+', '+pada(NAMA,t)); ukirGel(t); }
+  let nm=state==='idle'&&!mulai?K.siap:state==='ended'?K.selesai:pada(NAMA,t+.2); if(W<520) nm=nm.split(' — ').pop(); if($('now').textContent!==nm) $('now').textContent=nm;
   if(state==='playing'||state==='paused'){ const w=pada(LAMPU,t); if(B.dataset.lampu!==w) B.dataset.lampu=w; } else sorotGulir();
   let li=-1; if(aktif&&state!=='ended') for(let i=0;i<lines.length;i++) if(t>=lines[i].t0-.12&&(i===lines.length-1?t<lines[i].t1+1.2:t<Math.max(lines[i].t1+.35,Math.min(lines[i+1].t0-.12,lines[i].t1+1.5)))){ li=i; if(i+1<lines.length&&t>=lines[i+1].t0-.12) continue; break; }
   if(li!==kini){ kini=li; for(let i=0;i<lines.length;i++){ const l=lines[i]; l.el.classList.toggle('kini',i===li); l.el.classList.toggle('lalu',aktif&&t>l.t1&&i!==li); if(i!==li) for(const s of l.w) s.classList.remove('s'); }
@@ -401,14 +560,14 @@ let tg=0; addEventListener('scroll',()=>{ if(!tg) tg=requestAnimationFrame(()=>{
 
 go.addEventListener('click',toggle); pp.addEventListener('click',toggle);
 for(const b of document.querySelectorAll('.jump')) b.addEventListener('click',()=>{ ikutLagi=0; ke(+b.dataset.t,true); });
-seek.addEventListener('input',()=>{ seret=true; const v=+seek.value; $('time').textContent=fmt(v)+' / '+fmt(DUR); $('now').textContent=pada(NAMA,v); ukirGel(v); });
+seek.addEventListener('input',()=>{ seret=true; const v=+seek.value; $('time').textContent=jam(v); $('now').textContent=pada(NAMA,v); ukirGel(v); });
 seek.addEventListener('change',()=>{ seret=false; ikutLagi=0; ke(+seek.value,state==='playing'); if(state!=='playing'){ const l=lines.findLast?lines.findLast(l=>l.t0<=+seek.value+.5):null; if(l) gulir(l.el); } });
 for(const ev of ['wheel','touchmove']) addEventListener(ev,()=>{ ikutLagi=performance.now()+5000; },{passive:true});
 addEventListener('keydown',e=>{ if(e.code==='Space'&&e.target===B){ e.preventDefault(); toggle(); } });
-$('arah').addEventListener('click',e=>{ const on=B.classList.toggle('arahan'); e.currentTarget.setAttribute('aria-pressed',on); e.currentTarget.textContent=on?'Sembunyikan arahan musik':'Tampilkan arahan musik'; });
+$('arah').addEventListener('click',e=>{ const on=B.classList.toggle('arahan'); e.currentTarget.setAttribute('aria-pressed',on); e.currentTarget.textContent=on?K.tutup:K.lihat; });
 new ResizeObserver(()=>{ if(cv.clientWidth!==W||cv.clientHeight!==H) susun(); ukirGel(waktu()); }).observe(cv);
 { const j=location.hash&&document.querySelector('[id="'+CSS.escape(location.hash.slice(1))+'"] .jump'); if(j) mulai=+j.dataset.t; }
-susun(); ui(); tampil(true); if(document.fonts) document.fonts.ready.then(()=>ukirGel(waktu()));
+bahasa(bhs); if(A.getAttribute('src')!==sumber()) A.src=sumber(); susun(); ui(); tampil(true); if(document.fonts) document.fonts.ready.then(()=>ukirGel(waktu()));
 }
 </script>
 </body>

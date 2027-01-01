@@ -66,9 +66,9 @@ Hanya tujuh, supaya semua bagian terdengar dari ruangan yang sama.
 
 - **Dua gitar listrik.** Tebal di kiri dan kanan. Distorsinya kasar, bukan licin.
 - **Bas.** Dimainkan dengan pick, sedikit pecah.
-- **Drum.** Bunyi ruangan asli, bukan drum elektronik.
+- **Drum.** Drum akustik di ruangan asli, bukan drum elektronik. Kompresinya ringan, supaya beda pukulan pelan dan keras tetap terasa.
 - **Organ gereja.** Memimpin pembuka, lalu tipis di belakang gitar di Pre-Chorus, Chorus, dan Bridge. Ini warna teatrikalnya.
-- **Piano tegak.** Awal dan akhir lagu.
+- **Piano.** Awal dan akhir lagu.
 - **Kotak musik.** Hanya muncul bersama lilin, tiga kali.
 - **Satu suara pria.** Tidak ada suara perempuan yang menjawab. Aisyah tidak pernah menjawab, dan lagu ini bertumpu pada ketiadaan jawaban itu.
 
